@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tupã Anhangá — Guardião da Floresta</title>
+<meta name="description" content="Tupã Anhangá — guardião da floresta. Plataforma de inteligência ambiental para a Amazônia Legal, em desenvolvimento.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:#06171a;color:#fff}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:url(floresta.svg) center bottom/cover;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,23,26,.72) 0%,rgba(6,23,26,.25) 45%,rgba(6,23,26,0) 70%)}
+.top{position:relative;padding:22px 0}
+.top .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Fraunces",Georgia,serif;font-size:1.35rem;font-weight:600;text-decoration:none;color:#fff}
+.logo span{color:var(--ochre)}
+.content{position:relative;flex:1;display:flex;align-items:flex-start;padding-top:8vh}
+.badge{display:inline-flex;align-items:center;gap:10px;background:rgba(201,146,74,.18);border:1px solid rgba(244,208,140,.55);color:#f4d08c;padding:8px 16px;border-radius:999px;font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:26px;backdrop-filter:blur(4px)}
+.dot{width:8px;height:8px;border-radius:50%;background:#f4d08c;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+h1{font-size:clamp(3rem,9vw,6.5rem);text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.sub{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:clamp(1.2rem,2.4vw,1.6rem);color:#f6e3b8;margin:10px 0 22px}
+.lead{max-width:56ch;font-size:1.12rem;color:rgba(255,255,255,.9);text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.actions{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+.sobre{background:#06171a;padding:80px 0 90px}
+.sobre h2{font-size:2rem;color:#f6e3b8;margin-bottom:28px}
+.pilares{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.pilar{background:#0d2a2b;border:1px solid #1d4440;border-radius:18px;padding:24px}
+.pilar h3{font-size:1.15rem;color:#fff;margin-bottom:8px;font-family:"Inter",sans-serif}
+.pilar p{color:#a9c2bb;font-size:.95rem}
+footer{background:#06171a;color:#7f9a94;padding:30px 0 40px;font-size:.9rem}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="top"><div class="wrap">
+    <span class="logo">Tupã <span>Anhangá</span></span>
+    <a class="btn btn-ghost" href="index.html">← Cognita Labs</a>
+  </div></div>
+  <div class="content"><div class="wrap">
+    <span class="badge"><span class="dot" aria-hidden="true"></span>Em desenvolvimento</span>
+    <h1>Tupã Anhangá</h1>
+    <p class="sub">Guardião da Floresta</p>
+    <p class="lead">Uma plataforma aberta de inteligência ambiental que une satélites, inteligência artificial e as comunidades da floresta para detectar queimadas e desmatamento na Amazônia Legal em horas, não em semanas.</p>
+    <div class="actions"><a class="btn btn-light" href="#sobre">Saiba mais <span aria-hidden="true">↓</span></a></div>
+  </div></div>
+</section>
+<div class="grafismo" role="presentation"></div>
+<section class="sobre" id="sobre"><div class="wrap">
+  <h2>O que estamos construindo</h2>
+  <div class="pilares">
+    <div class="pilar"><h3>Monitoramento por satélite</h3><p>Focos de calor e alertas de perda florestal reunidos em um só painel.</p></div>
+    <div class="pilar"><h3>IA no próprio aparelho</h3><p>Análise de imagens direto no navegador, funcionando mesmo sem internet.</p></div>
+    <div class="pilar"><h3>Inteligência comunitária</h3><p>Moradores e fiscais reportam ocorrências e fortalecem a rede de proteção.</p></div>
+    <div class="pilar"><h3>Alertas rápidos</h3><p>Do sinal à resposta em horas, para quem precisa agir na floresta.</p></div>
+  </div>
+</div></section>
+<footer><div class="wrap">© 2026 Tupã Anhangá — em desenvolvimento · Apresentado por <a href="index.html">Cognita Labs</a></div></footer>
+</body>
+</html>
