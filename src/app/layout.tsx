@@ -1,0 +1,54 @@
+import type { Metadata, Viewport } from "next"
+import { Bricolage_Grotesque, Instrument_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google"
+import "./globals.css"
+import { cn } from "@/lib/utils"
+import { site } from "@/content/site"
+import { scriptTema } from "@/components/tema-toggle"
+
+const instrumentSans = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument-sans" })
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+})
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage" })
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" })
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: {
+    default: "Cognita Labs: hub de inovação aberto",
+    template: "%s | Cognita Labs",
+  },
+  description: site.descricao,
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: site.url,
+    siteName: site.nome,
+    title: "Cognita Labs: hub de inovação aberto",
+    description: site.descricao,
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Cognita Labs, hub de inovação aberto" }],
+  },
+  twitter: { card: "summary_large_image" },
+}
+
+export const viewport: Viewport = {
+  themeColor: "#0b1222",
+}
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="pt-BR"
+      suppressHydrationWarning
+      className={cn("antialiased", instrumentSans.variable, instrumentSerif.variable, bricolage.variable, jetbrains.variable)}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: scriptTema }} />
+      </head>
+      <body className="min-h-svh">{children}</body>
+    </html>
+  )
+}

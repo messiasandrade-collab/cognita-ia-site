@@ -1,0 +1,32 @@
+[
+  {
+    "titulo": "Roda de conversa: nuvem, carreira e certificações AWS",
+    "quando": "12 dez 2026",
+    "onde": "Online",
+    "foto": {
+      "src": "/img/eventos/roda-conversa-12-dez.jpg",
+      "alt": "Roda de conversa online: turma na chamada, Josilene Silva, Guga na Nuvem e Fábio Brasileiro, e slides da apresentação"
+    },
+    "projeto": "aws-sbg-fametro"
+  },
+  {
+    "titulo": "Primeira apresentação do AWS Student Builder Group",
+    "quando": "2026",
+    "onde": "Auditório da Fametro",
+    "foto": {
+      "src": "/img/aws-sbg-auditorio.jpg",
+      "alt": "Auditório da Fametro lotado com estudantes na primeira apresentação do grupo"
+    },
+    "projeto": "aws-sbg-fametro"
+  },
+  {
+    "titulo": "Tupã Anhangá no Desafio Bemol",
+    "quando": "2026",
+    "onde": "Manaus",
+    "foto": {
+      "src": "/img/tupa-equipe-bemol.jpg",
+      "alt": "Equipe do Tupã Anhangá com o troféu de 2º lugar no Desafio Bemol"
+    },
+    "projeto": "tupa-anhanga"
+  }
+]

@@ -1,0 +1,40 @@
+# Changelog
+
+Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
+
+## [Não lançado]
+
+### Adicionado
+- Site reconstruído em Next.js (export estático) com Tailwind CSS 4, shadcn/ui e Motion.
+- Identidade própria: logo, paleta "noite amazônica", tipografia e página `/marca` com o design system.
+- Posicionamento como hub de inovação da Fametro: projetos, "Da ideia ao projeto", públicos, parceiros e chamada para envio de ideias.
+- AWS Student Builder Group da Fametro como projeto parceiro.
+- Página `/enviar` com formulário de ideia, projeto ou proposta de parceria, enviado por e-mail via FormSubmit.
+- Cena de scroll "Da ideia ao projeto": planeta, órbita em C e cinco etapas.
+- Cartões de projeto em grade bento com cor por projeto, temas e badge de prêmio.
+- Paleta estendida com tucumã e açaí; tipografia com Instrument Sans e Instrument Serif.
+- Deploy no GitHub Pages por GitHub Actions, com lint e build em todo pull request.
+- Open Graph, sitemap e robots.
+
+- Paleta Rio Negro (açaí, rio, tucumã, igapó) e modo claro com botão de lua e sol.
+- Hero com a palavra "ideias" gigante e fotos reais dos projetos por dentro.
+- Cena "Da ideia ao projeto" com uma pessoa caminhando numa trilha, no lugar da órbita.
+- Página própria por projeto em `/projetos/<slug>`.
+- Carrossel de eventos com Embla e efeito de escala.
+- Logo animado no topo, em homenagem ao Luxo Jr. da Pixar.
+- Conteúdo em arquivos JSON (`src/content/*.json`) até existir uma API.
+- Hero "Traga a ideia. A gente constrói junto." com frase que se completa e faixa de fotos em carrossel.
+- Nuvem de pensamento na caminhada e luz que cresce no fim da página.
+- PDF da marca e do processo em `docs/marca/`.
+
+### Alterado
+- Página do Tupã Anhangá agora usa o modelo de página de projeto, mantendo o endereço `/tupa-anhanga.html`.
+- Hub posicionado como aberto a qualquer pessoa, não só a estudantes da Fametro.
+- A constelação do hero e a órbita do planeta foram substituídas após revisão do moodboard.
+- Imagens que estavam em base64 dentro do HTML viraram arquivos em `public/img/`.
+
+### Decisões
+- Site escuro por padrão para dar o tom cinematográfico; contraste de texto verificado contra AA.
+- Envio por e-mail (FormSubmit) em vez de issue pública, para ideias de startup não ficarem expostas.
+- Inter substituído por Instrument Sans para fugir da cara de template.
+- Texto revisado com as regras do unslop-ui (sem rótulos decorativos, legendas que narram a tela ou travessões).

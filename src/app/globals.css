@@ -1,0 +1,172 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-acento: var(--font-instrument-serif), Georgia, serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* Marca Cognita */
+  --color-noite: var(--noite);
+  --color-mata: var(--mata);
+  --color-papel: var(--papel);
+  --color-rio: var(--rio);
+  --color-jenipapo: var(--jenipapo);
+  --color-tucuma: var(--tucuma);
+  --color-acai: var(--acai);
+  --color-igapo: var(--igapo);
+  --color-tinta: var(--tinta);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/*
+ * Tokens de marca, paleta Rio Negro. Escuro por padrão; html.claro liga o modo claro.
+ * noite: fundo; mata: superfícies; papel: texto; açaí: ação; rio: estado e dados;
+ * tucumã: prêmios; igapó: profundidade em ilustrações; jenipapo: linhas; tinta: texto sobre cores claras.
+ * .escuro força o tema escuro num trecho (ex.: hero do Tupã sobre a floresta).
+ */
+:root,
+.escuro {
+  --noite: oklch(0.155 0.03 265);
+  --mata: oklch(0.205 0.035 265);
+  --papel: oklch(0.945 0.012 260);
+  --acai: oklch(0.72 0.15 290);
+  --rio: oklch(0.82 0.11 210);
+  --tucuma: oklch(0.84 0.13 80);
+  --igapo: oklch(0.38 0.14 285);
+  --jenipapo: oklch(0.31 0.035 265);
+  --tinta: oklch(0.2 0.03 265);
+  --muted-foreground: oklch(0.76 0.025 260);
+  --secondary: oklch(0.26 0.035 265);
+  --muted: oklch(0.24 0.035 265);
+}
+
+html.claro {
+  --noite: oklch(0.975 0.006 250);
+  --mata: oklch(0.945 0.012 255);
+  --papel: oklch(0.2 0.03 265);
+  --acai: oklch(0.5 0.17 290);
+  --rio: oklch(0.5 0.1 215);
+  --igapo: oklch(0.62 0.13 285);
+  --jenipapo: oklch(0.86 0.015 260);
+  --muted-foreground: oklch(0.44 0.03 262);
+  --secondary: oklch(0.92 0.014 258);
+  --muted: oklch(0.93 0.012 258);
+  color-scheme: light;
+}
+
+html.claro .escuro {
+  --noite: oklch(0.155 0.03 265);
+  --mata: oklch(0.205 0.035 265);
+  --papel: oklch(0.945 0.012 260);
+  --acai: oklch(0.72 0.15 290);
+  --rio: oklch(0.82 0.11 210);
+  --jenipapo: oklch(0.31 0.035 265);
+  --muted-foreground: oklch(0.76 0.025 260);
+  color-scheme: dark;
+}
+
+:root,
+.escuro,
+html.claro {
+  --background: var(--noite);
+  --foreground: var(--papel);
+  --card: var(--mata);
+  --card-foreground: var(--papel);
+  --popover: var(--mata);
+  --popover-foreground: var(--papel);
+  --primary: var(--acai);
+  --primary-foreground: var(--noite);
+  --secondary-foreground: var(--papel);
+  --accent: var(--secondary);
+  --accent-foreground: var(--papel);
+  --destructive: oklch(0.65 0.2 22);
+  --border: color-mix(in oklch, var(--papel) 13%, transparent);
+  --input: color-mix(in oklch, var(--papel) 18%, transparent);
+  --ring: var(--acai);
+  --radius: 0.75rem;
+}
+
+@layer base {
+  .escuro {
+    color: var(--papel);
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    transition: background-color 0.4s ease;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading;
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--acai);
+    color: var(--noite);
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--acai);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Grão de filme sobre o hero: dá textura de cinema sem pesar. */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}

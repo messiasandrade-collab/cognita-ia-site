@@ -1,0 +1,32 @@
+[
+  {
+    "curto": "Ideia",
+    "titulo": "A ideia",
+    "texto": "Tudo começa com um problema que incomoda. Conte qual é e para quem. Um parágrafo basta.",
+    "pensamento": "E se desse para resolver isso?"
+  },
+  {
+    "curto": "Orientação",
+    "titulo": "Orientação",
+    "texto": "Um professor do laboratório avalia a ideia com você e define o primeiro passo.",
+    "pensamento": "Por onde eu começo?"
+  },
+  {
+    "curto": "Equipe",
+    "titulo": "Equipe",
+    "texto": "Você encontra colegas de outros cursos e períodos para formar o time do projeto.",
+    "pensamento": "Quem topa construir junto?"
+  },
+  {
+    "curto": "Protótipo",
+    "titulo": "Protótipo",
+    "texto": "O time constrói a primeira versão com apoio do laboratório e das comunidades parceiras.",
+    "pensamento": "A primeira versão já roda."
+  },
+  {
+    "curto": "Projeto",
+    "titulo": "Projeto no mundo",
+    "texto": "O time apresenta o projeto no Inovatech Fametro. Depois ele entra nesta vitrine e pode virar pesquisa ou startup.",
+    "pensamento": "Agora é de verdade."
+  }
+]
