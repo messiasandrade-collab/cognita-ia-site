@@ -7,9 +7,10 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-acento: var(--font-instrument-serif), Georgia, serif;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -34,6 +35,8 @@
   --color-urucum: var(--urucum);
   --color-rio: var(--rio);
   --color-jenipapo: var(--jenipapo);
+  --color-tucuma: var(--tucuma);
+  --color-acai: var(--acai);
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -48,7 +51,8 @@
 
 /*
  * Tokens de marca. O site é escuro por padrão ("noite amazônica").
- * noite: fundo; mata: superfícies; papel: texto; urucum: ação; rio: estado; jenipapo: linhas.
+ * noite: fundo; mata: superfícies; papel: texto; urucum: ação; rio: estado; jenipapo: linhas;
+ * tucumã: conquistas e prêmios; açaí: profundidade em ilustrações.
  */
 :root {
   --noite: oklch(0.16 0.014 170);
@@ -57,6 +61,8 @@
   --urucum: oklch(0.68 0.16 40);
   --rio: oklch(0.74 0.1 180);
   --jenipapo: oklch(0.3 0.02 170);
+  --tucuma: oklch(0.84 0.13 80);
+  --acai: oklch(0.52 0.13 335);
 
   --background: var(--noite);
   --foreground: var(--papel);

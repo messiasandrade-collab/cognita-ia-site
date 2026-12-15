@@ -85,8 +85,10 @@ export default function Marca() {
           <div className="flex flex-col gap-8">
             {tipos.map((t) => (
               <div key={t.nome} className="grid gap-2 md:grid-cols-[220px_1fr] md:items-baseline">
-                <p className="text-sm text-muted-foreground">{t.uso}</p>
-                <p className={t.classe}>{t.nome}: ideias que viram projetos</p>
+                <p className="text-sm text-muted-foreground">
+                  {t.nome}, {t.uso.toLowerCase()}
+                </p>
+                <p className={t.classe}>Ideias de estudantes viram projetos</p>
               </div>
             ))}
           </div>

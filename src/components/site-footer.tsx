@@ -1,4 +1,3 @@
-import Link from "next/link"
 import { LogoMark } from "@/components/brand/logo"
 
 export function SiteFooter() {
@@ -10,9 +9,10 @@ export function SiteFooter() {
           Cognita Labs, Centro Universitário Fametro, Manaus
         </span>
         <span className="flex gap-6">
-          <Link href="/marca" className="hover:text-papel">
-            Marca e design system
-          </Link>
+          <a href="https://www.fabiobrasileiro.me" target="_blank" rel="noreferrer" className="hover:text-papel">
+            Criado por fabiobrasileiro.me
+            <span className="sr-only"> (abre em nova aba)</span>
+          </a>
           <span>© 2026</span>
         </span>
       </div>

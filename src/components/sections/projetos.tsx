@@ -1,54 +1,74 @@
-import Link from "next/link"
 import Image from "next/image"
+import Link from "next/link"
 import { ArrowUpRightIcon } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { projetos, site, statusLabel, type Projeto } from "@/content/site"
 import { cn } from "@/lib/utils"
 
-function CardProjeto({ projeto, invertido }: { projeto: Projeto; invertido: boolean }) {
+// Classes estáticas por cor para o Tailwind encontrar no build.
+const acento = {
+  urucum: { texto: "text-urucum", borda: "border-urucum/40", fundo: "bg-urucum", hover: "hover:border-urucum/60" },
+  rio: { texto: "text-rio", borda: "border-rio/40", fundo: "bg-rio", hover: "hover:border-rio/60" },
+  tucuma: { texto: "text-tucuma", borda: "border-tucuma/40", fundo: "bg-tucuma", hover: "hover:border-tucuma/60" },
+  acai: { texto: "text-acai", borda: "border-acai/40", fundo: "bg-acai", hover: "hover:border-acai/60" },
+}
+
+function CardProjeto({ projeto, grande }: { projeto: Projeto; grande: boolean }) {
+  const cor = acento[projeto.cor]
   return (
-    <article className="group grid overflow-hidden rounded-3xl border bg-card md:grid-cols-[1.15fr_1fr]">
-      <div className={cn("relative aspect-[4/3] overflow-hidden md:aspect-auto", invertido && "md:order-2")}>
+    <article
+      className={cn(
+        "group relative flex overflow-hidden rounded-3xl border bg-card transition-colors duration-300",
+        cor.hover,
+        grande ? "flex-col md:col-span-6 md:grid md:grid-cols-[1.2fr_1fr]" : "flex-col md:col-span-4"
+      )}
+    >
+      <div className={cn("relative overflow-hidden", grande ? "aspect-[4/3] md:aspect-auto md:min-h-[460px]" : "aspect-[16/9]")}>
         <Image
           src={projeto.imagem.src}
           alt={projeto.imagem.alt}
           fill
-          sizes="(min-width: 768px) 55vw, 100vw"
+          sizes={grande ? "(min-width: 768px) 60vw, 100vw" : "(min-width: 768px) 66vw, 100vw"}
           className="object-cover transition-transform duration-[1.2s] ease-(--ease-cinema) group-hover:scale-[1.04]"
         />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-noite/60 to-transparent"
-        />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-card via-card/10 to-transparent md:via-transparent" />
+        {projeto.destaque && (
+          <Badge className="absolute top-4 left-4 h-7 gap-1.5 rounded-full border-0 bg-tucuma px-3 text-[12px] text-noite">
+            {projeto.destaque}
+          </Badge>
+        )}
       </div>
-      <div className="flex flex-col justify-center gap-5 p-8 md:p-12">
+
+      <div className="relative flex flex-1 flex-col gap-4 p-7 md:p-10">
         <div className="flex flex-wrap items-center gap-2">
-          <Badge
-            variant="outline"
-            className={cn(
-              "h-6 rounded-full px-2.5 font-mono text-[11px]",
-              projeto.status === "comunidade-ativa" ? "border-rio/40 text-rio" : "border-urucum/40 text-urucum"
-            )}
-          >
+          <Badge variant="outline" className={cn("h-6 gap-1.5 rounded-full bg-noite/50 px-2.5 font-mono text-[11px]", cor.borda, cor.texto)}>
+            <span aria-hidden="true" className={cn("size-1.5 rounded-full", cor.fundo)} />
             {statusLabel[projeto.status]}
           </Badge>
           <span className="font-mono text-[11px] text-muted-foreground">{projeto.area}</span>
         </div>
-        <h3 className="text-3xl font-semibold md:text-4xl">{projeto.nome}</h3>
+        <h3 className={cn("font-semibold", grande ? "text-3xl md:text-5xl" : "text-2xl md:text-3xl")}>{projeto.nome}</h3>
         <p className="text-muted-foreground">{projeto.resumo}</p>
-        {projeto.destaque && <p className="text-sm text-papel">{projeto.destaque}</p>}
-        <Button asChild variant="outline" className="mt-2 h-11 self-start rounded-full bg-transparent px-5">
-          {projeto.externo ? (
-            <a href={projeto.href} target="_blank" rel="noreferrer">
-              {projeto.acao}
-              <ArrowUpRightIcon aria-hidden="true" />
-              <span className="sr-only">(abre em nova aba)</span>
-            </a>
-          ) : (
-            <Link href={projeto.href}>{projeto.acao}</Link>
+        <ul className="flex flex-wrap gap-2" aria-label="Temas">
+          {projeto.tags.map((t) => (
+            <li key={t} className="rounded-full border bg-secondary/60 px-3 py-1 text-xs text-papel/85">
+              {t}
+            </li>
+          ))}
+        </ul>
+        <a
+          href={projeto.href}
+          target="_blank"
+          rel="noreferrer"
+          className={cn(
+            "mt-auto inline-flex h-11 items-center gap-2 self-start rounded-full border px-5 pt-px text-sm font-medium transition-colors hover:bg-papel hover:text-noite",
+            grande && "md:mt-4"
           )}
-        </Button>
+        >
+          {projeto.acao}
+          <ArrowUpRightIcon aria-hidden="true" className="size-4" />
+          <span className="sr-only">(abre em nova aba)</span>
+        </a>
       </div>
     </article>
   )
@@ -65,27 +85,29 @@ export function Projetos() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-6">
+        <div className="grid gap-5 md:grid-cols-6">
           {projetos.map((p, i) => (
-            <CardProjeto key={p.slug} projeto={p} invertido={i % 2 === 1} />
+            <CardProjeto key={p.slug} projeto={p} grande={i === 0} />
           ))}
 
-          <a
+          <Link
             href={site.enviarIdeia}
-            target="_blank"
-            rel="noreferrer"
-            className="group flex flex-col items-start justify-between gap-6 rounded-3xl border border-dashed border-papel/25 p-8 transition-colors hover:border-urucum hover:bg-urucum/5 md:flex-row md:items-center md:p-12"
+            className="group relative flex flex-col justify-between gap-8 overflow-hidden rounded-3xl border border-dashed border-papel/25 p-7 transition-colors hover:border-urucum hover:bg-urucum/5 md:col-span-2 md:p-8"
           >
-            <div>
-              <h3 className="text-3xl font-semibold md:text-4xl">O próximo pode ser o seu.</h3>
-              <p className="mt-3 max-w-xl text-muted-foreground">
+            <div
+              aria-hidden="true"
+              className="absolute -right-16 -bottom-16 size-48 rounded-full bg-[radial-gradient(circle_at_35%_30%,var(--tucuma),var(--urucum)_45%,var(--acai))] opacity-80 transition-transform duration-700 ease-(--ease-cinema) group-hover:scale-110"
+            />
+            <div className="relative">
+              <h3 className="text-2xl font-semibold md:text-3xl">O próximo pode ser o seu.</h3>
+              <p className="mt-3 text-muted-foreground">
                 Ideias fora da curva são bem-vindas, mesmo que ainda sejam só um rascunho.
               </p>
             </div>
-            <span className="inline-flex h-11 items-center rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground">
+            <span className="relative inline-flex h-11 items-center self-start rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground">
               Enviar minha ideia
             </span>
-          </a>
+          </Link>
         </div>
       </div>
     </section>

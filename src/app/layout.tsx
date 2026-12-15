@@ -1,10 +1,16 @@
 import type { Metadata, Viewport } from "next"
-import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google"
+import { Bricolage_Grotesque, Instrument_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
 import { cn } from "@/lib/utils"
 import { site } from "@/content/site"
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
+const instrumentSans = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument-sans" })
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+})
 const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage" })
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" })
 
@@ -35,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={cn("antialiased", inter.variable, bricolage.variable, jetbrains.variable)}
+      className={cn("antialiased", instrumentSans.variable, instrumentSerif.variable, bricolage.variable, jetbrains.variable)}
     >
       <body className="min-h-svh">{children}</body>
     </html>

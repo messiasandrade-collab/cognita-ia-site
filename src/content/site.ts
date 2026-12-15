@@ -5,9 +5,9 @@ export const site = {
   url: "https://cognita-ia.com",
   descricao:
     "Hub de inovação da Fametro, em Manaus. Estudantes, professores e parceiros do Inovatech transformam ideias em protótipos, pesquisas e startups.",
-  // Primeira versão do envio de ideias: formulário de issue no GitHub do laboratório.
-  enviarIdeia:
-    "https://github.com/messiasandrade-collab/cognita-ia-site/issues/new?template=ideia.yml",
+  enviarIdeia: "/enviar",
+  // Os envios do formulário chegam neste e-mail via FormSubmit (formsubmit.co).
+  email: "Messias.andrade@cognita-ia.com",
 }
 
 export type StatusProjeto = "em-desenvolvimento" | "comunidade-ativa" | "concluido"
@@ -25,6 +25,9 @@ export type Projeto = {
   status: StatusProjeto
   area: string
   destaque?: string
+  tags: string[]
+  // Cor de acento do projeto: um dos tokens da paleta.
+  cor: "urucum" | "rio" | "tucuma" | "acai"
   imagem: { src: string; alt: string }
   href: string
   externo?: boolean
@@ -40,6 +43,8 @@ export const projetos: Projeto[] = [
     status: "em-desenvolvimento",
     area: "IA ambiental",
     destaque: "2º lugar no Desafio Bemol",
+    tags: ["Satélites", "IA no navegador", "Ciência cidadã"],
+    cor: "urucum",
     imagem: {
       src: "/img/tupa-equipe-bemol.jpg",
       alt: "Equipe do Tupã Anhangá com o troféu de 2º lugar no Desafio Bemol",
@@ -54,6 +59,8 @@ export const projetos: Projeto[] = [
       "Comunidade de estudantes que aprendem nuvem e inteligência artificial construindo, com encontros práticos e gratuitos junto às comunidades de tecnologia de Manaus.",
     status: "comunidade-ativa",
     area: "Nuvem e comunidade",
+    tags: ["AWS", "Certificações", "Encontros gratuitos"],
+    cor: "rio",
     imagem: {
       src: "/img/aws-sbg-auditorio.jpg",
       alt: "Auditório da Fametro lotado na primeira apresentação do AWS Student Builder Group",
@@ -66,20 +73,29 @@ export const projetos: Projeto[] = [
 
 export const etapas = [
   {
-    titulo: "Envie a ideia",
-    texto: "Conte qual problema você quer resolver e para quem. Um parágrafo basta.",
+    curto: "Ideia",
+    titulo: "A ideia",
+    texto: "Tudo começa com um problema que incomoda você. Conte qual é e para quem. Um parágrafo basta.",
   },
   {
-    titulo: "Converse com um orientador",
+    curto: "Orientação",
+    titulo: "Orientação",
     texto: "Um professor do laboratório avalia a ideia com você e define o primeiro passo.",
   },
   {
-    titulo: "Construa o protótipo",
-    texto: "Você desenvolve com apoio do laboratório, dos colegas e das comunidades parceiras.",
+    curto: "Equipe",
+    titulo: "Equipe",
+    texto: "Você encontra colegas de outros cursos e períodos para formar o time do projeto.",
   },
   {
-    titulo: "Apresente",
-    texto: "Projetos prontos são apresentados no Inovatech Fametro e entram nesta vitrine.",
+    curto: "Protótipo",
+    titulo: "Protótipo",
+    texto: "O time constrói a primeira versão com apoio do laboratório e das comunidades parceiras.",
+  },
+  {
+    curto: "Projeto",
+    titulo: "Projeto no mundo",
+    texto: "O projeto é apresentado no Inovatech Fametro, entra nesta vitrine e pode virar pesquisa ou startup.",
   },
 ]
 
