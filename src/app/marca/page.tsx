@@ -14,7 +14,7 @@ const cores = [
   { nome: "Noite", token: "--noite", uso: "Fundo do site" },
   { nome: "Mata", token: "--mata", uso: "Superfícies e cartões" },
   { nome: "Papel", token: "--papel", uso: "Texto principal" },
-  { nome: "Urucum", token: "--urucum", uso: "Ações e destaque" },
+  { nome: "Urucum", token: "--acai", uso: "Ações e destaque" },
   { nome: "Rio", token: "--rio", uso: "Estado e dados" },
   { nome: "Jenipapo", token: "--jenipapo", uso: "Linhas e divisórias" },
 ]
@@ -55,7 +55,7 @@ export default function Marca() {
                 <LogoMark className="size-12" />
               </span>
             </div>
-            <div className="grid aspect-video place-items-center rounded-2xl border bg-urucum text-noite">
+            <div className="grid aspect-video place-items-center rounded-2xl border bg-acai text-noite">
               <LogoMark className="size-12 [&_circle]:fill-noite" />
             </div>
           </div>
@@ -100,7 +100,7 @@ export default function Marca() {
             <Button variant="outline" className="h-11 rounded-full bg-transparent px-5">
               Ação secundária
             </Button>
-            <Badge variant="outline" className="h-6 rounded-full border-urucum/40 px-2.5 font-mono text-[11px] text-urucum">
+            <Badge variant="outline" className="h-6 rounded-full border-acai/40 px-2.5 font-mono text-[11px] text-acai">
               Em desenvolvimento
             </Badge>
             <Badge variant="outline" className="h-6 rounded-full border-rio/40 px-2.5 font-mono text-[11px] text-rio">

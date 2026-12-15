@@ -15,20 +15,25 @@ npm run lint
 
 ## Onde editar
 
+O conteúdo fica em arquivos JSON em `src/content/`. Enquanto não existe uma API, é só editar esses arquivos e abrir um pull request. `src/content/site.ts` tem os tipos de cada campo.
+
 | O que | Arquivo |
 |---|---|
-| Projetos, etapas, públicos, parceiros, link de envio de ideia | `src/content/site.ts` |
-| Página inicial (seções) | `src/components/sections/` |
-| Página do Tupã Anhangá | `src/app/tupa-anhanga/page.tsx` |
+| Projetos (cards e página de cada um) | `src/content/projetos.json` |
+| Eventos (carrossel e "Momentos" do projeto) | `src/content/eventos.json` |
+| Etapas de "Da ideia ao projeto" | `src/content/etapas.json` |
+| Públicos e parceiros | `src/content/publicos.json`, `src/content/parceiros.json` |
+| Nome, URL, e-mail do formulário | `src/content/site.json` |
+| Seções da página inicial | `src/components/sections/` |
 | Cores, fontes e tokens | `src/app/globals.css` |
-| Logo | `src/components/brand/logo.tsx` e `src/app/icon.svg` |
-| Formulário de ideia, projeto ou parceria | `src/components/formulario-envio.tsx` (página `/enviar`) |
+| Logo | `src/components/brand/` e `src/app/icon.svg` |
 
 ### Adicionar um projeto
 
-1. Coloque a imagem em `public/img/` (de preferência 1200 px de largura, JPG).
-2. Adicione um item em `projetos` dentro de `src/content/site.ts`.
-3. Abra um pull request. O build roda sozinho; ao entrar na `main`, o site é publicado.
+1. Coloque a imagem em `public/img/` (1200 a 1600 px de largura, JPG).
+2. Copie um item de `src/content/projetos.json`, troque os campos e escolha um `slug` único. A página `/projetos/<slug>` é criada sozinha.
+3. Para fotos de eventos do projeto, adicione itens em `eventos.json` com `"projeto": "<slug>"`.
+4. Abra um pull request. O build roda sozinho; ao entrar na `main`, o site é publicado.
 
 ## Formulário de envio
 

@@ -16,8 +16,18 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Deploy no GitHub Pages por GitHub Actions, com lint e build em todo pull request.
 - Open Graph, sitemap e robots.
 
+- Paleta Rio Negro (açaí, rio, tucumã, igapó) e modo claro com botão de lua e sol.
+- Hero com a palavra "ideias" gigante e fotos reais dos projetos por dentro.
+- Cena "Da ideia ao projeto" com uma pessoa caminhando numa trilha, no lugar da órbita.
+- Página própria por projeto em `/projetos/<slug>`.
+- Carrossel de eventos com Embla e efeito de escala.
+- Logo animado no topo, em homenagem ao Luxo Jr. da Pixar.
+- Conteúdo em arquivos JSON (`src/content/*.json`) até existir uma API.
+
 ### Alterado
-- Página do Tupã Anhangá migrada para o novo visual, mantendo o endereço `/tupa-anhanga.html`.
+- Página do Tupã Anhangá agora usa o modelo de página de projeto, mantendo o endereço `/tupa-anhanga.html`.
+- Hub posicionado como aberto a qualquer pessoa, não só a estudantes da Fametro.
+- A constelação do hero e a órbita do planeta foram substituídas após revisão do moodboard.
 - Imagens que estavam em base64 dentro do HTML viraram arquivos em `public/img/`.
 
 ### Decisões

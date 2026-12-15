@@ -81,8 +81,8 @@ export function FormularioEnvio() {
             <label
               key={t.valor}
               className={cn(
-                "cursor-pointer rounded-2xl border p-4 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-urucum",
-                tipo === t.valor ? "border-urucum bg-urucum/10" : "hover:border-papel/30"
+                "cursor-pointer rounded-2xl border p-4 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-acai",
+                tipo === t.valor ? "border-acai bg-acai/10" : "hover:border-papel/30"
               )}
             >
               <input

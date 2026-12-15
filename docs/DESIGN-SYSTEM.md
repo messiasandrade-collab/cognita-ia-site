@@ -2,15 +2,16 @@
 
 ## Conceito
 
-**Noite amazônica.** O laboratório é um campo escuro onde ideias acendem e se conectam. O site é escuro por padrão, com texto cor de papel e dois acentos tirados da Amazônia: urucum (ação) e rio (estado). A herança vem do Tupã Anhangá, o primeiro projeto do laboratório.
+**Rio Negro.** O laboratório é a noite azul do Rio Negro, onde as ideias acendem. O site é escuro por padrão e tem modo claro (botão de lua e sol no topo). A cor de ação é o açaí (violeta), o estado usa o rio (ciano) e os prêmios usam o tucumã (amarelo).
 
-Tom de voz: direto, em português simples, falando com estudante. Sem slogans vazios, sem rótulos decorativos, sem travessões. As regras de texto seguem o [unslop-ui](https://github.com/felipebasurto/unslop-ui).
+Tom de voz: direto, em português simples, falando com qualquer pessoa que tenha uma ideia. O hub nasceu na Fametro, mas é aberto. Sem slogans vazios, sem rótulos decorativos, sem travessões. As regras de texto seguem o [unslop-ui](https://github.com/felipebasurto/unslop-ui).
 
 ## Logo
 
 Uma órbita aberta em forma de C (o laboratório), a semente no centro (a ideia) e a faísca na ponta da órbita (o projeto saindo para o mundo).
 
 - Componente: `LogoMark` e `Logo` em `src/components/brand/logo.tsx`
+- No topo do site, `LogoAnimado` presta uma homenagem ao Luxo Jr. da Pixar: a faísca entra pulando, amassa o "i" de cognita ao pousar e vira o pingo dele. Roda uma vez por visita e de novo ao passar o mouse.
 - Favicon: `src/app/icon.svg`
 - Respiro mínimo: metade da altura do símbolo
 - Wordmark: `cognita` em Bricolage Grotesque semibold + `labs` em peso regular e cor suave
@@ -18,23 +19,26 @@ Uma órbita aberta em forma de C (o laboratório), a semente no centro (a ideia)
 
 ## Cores
 
-| Token | Uso | Valor |
-|---|---|---|
-| `--noite` | Fundo | `oklch(0.16 0.014 170)` |
-| `--mata` | Superfícies e cartões | `oklch(0.205 0.018 168)` |
-| `--papel` | Texto principal | `oklch(0.94 0.015 85)` |
-| `--urucum` | Ações, destaque, foco | `oklch(0.68 0.16 40)` |
-| `--rio` | Estado e dados | `oklch(0.74 0.1 180)` |
-| `--jenipapo` | Linhas e divisórias | `oklch(0.3 0.02 170)` |
-| `--tucuma` | Conquistas e prêmios | `oklch(0.84 0.13 80)` |
-| `--acai` | Profundidade em ilustrações (planeta) | `oklch(0.52 0.13 335)` |
+| Token | Uso | Escuro | Claro |
+|---|---|---|---|
+| `--noite` | Fundo | `oklch(0.155 0.03 265)` | `oklch(0.975 0.006 250)` |
+| `--mata` | Superfícies e cartões | `oklch(0.205 0.035 265)` | `oklch(0.945 0.012 255)` |
+| `--papel` | Texto principal | `oklch(0.945 0.012 260)` | `oklch(0.2 0.03 265)` |
+| `--acai` | Ações, destaque, foco | `oklch(0.72 0.15 290)` | `oklch(0.5 0.17 290)` |
+| `--rio` | Estado e dados | `oklch(0.82 0.11 210)` | `oklch(0.5 0.1 215)` |
+| `--tucuma` | Prêmios | `oklch(0.84 0.13 80)` | igual |
+| `--igapo` | Profundidade em ilustrações | `oklch(0.38 0.14 285)` | `oklch(0.62 0.13 285)` |
+| `--jenipapo` | Linhas e divisórias | `oklch(0.31 0.035 265)` | `oklch(0.86 0.015 260)` |
+| `--tinta` | Texto sobre cores claras (ex.: tucumã) | `oklch(0.2 0.03 265)` | igual |
 
-As variáveis do shadcn/ui (`--background`, `--primary`, `--border`...) apontam para esses tokens, então todo componente novo já nasce na marca. No Tailwind: `bg-noite`, `text-urucum`, `border-rio/40` etc.
+O modo claro troca os valores em `html.claro`. A classe `.escuro` força o tema escuro num trecho, como no topo das páginas de projeto, que fica sobre uma foto.
+
+As variáveis do shadcn/ui (`--background`, `--primary`, `--border`...) apontam para esses tokens, então todo componente novo já nasce na marca. No Tailwind: `bg-noite`, `text-acai`, `border-rio/40` etc.
 
 Regras:
-- Urucum só em ação (botões, links principais) e em um destaque por tela.
+- Açaí só em ação (botões, links principais) e em um destaque por tela.
 - Rio só para estado real vindo de dado (ex.: "Comunidade ativa").
-- Texto sobre urucum é sempre noite.
+- Texto sobre tucumã usa `text-tinta`.
 
 ## Tipografia
 
@@ -63,9 +67,9 @@ Base shadcn/ui (Radix) em `src/components/ui/`. Convenções do site:
 
 ## Movimento
 
-- Uma entrada cinematográfica no hero (título revelado linha a linha). Nenhuma outra seção anima ao aparecer.
-- Movimento responde à pessoa: a constelação reage ao ponteiro e o hero recua ao rolar.
-- Cena "Da ideia ao projeto": seção presa na tela (sticky). O planeta no centro é a ideia, a órbita em C é o caminho e a faísca verde-água é a pessoa, que percorre cinco etapas conforme a rolagem.
+- Hero: a palavra "ideias" gigante com fotos reais dos projetos por dentro, que deslizam com a rolagem. É a única entrada animada da página.
+- "Da ideia ao projeto": cena presa na tela em que uma pessoa caminha por uma trilha em subida, passa pelas cinco etapas e carrega uma luz que cresce até virar o projeto.
+- Eventos: carrossel Embla. A foto do centro fica em tamanho cheio e as laterais diminuem conforme se afastam.
+- Logo: pulo estilo Luxo Jr. descrito acima.
 - Curva padrão: `--ease-cinema` = `cubic-bezier(0.22, 1, 0.36, 1)`.
-- `prefers-reduced-motion`: tudo aparece no estado final e a constelação vira um quadro estático.
-- A constelação pausa quando sai da tela (IntersectionObserver).
+- `prefers-reduced-motion`: tudo aparece no estado final, sem pulos nem escalas.
