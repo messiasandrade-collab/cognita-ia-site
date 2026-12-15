@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { parceiros, publicos, site } from "@/content/site"
 
@@ -60,12 +61,12 @@ export function Chamada() {
           Tem uma ideia fora da curva?
         </h2>
         <p className="mx-auto mt-6 max-w-lg text-lg text-muted-foreground">
-          Conte para a gente. Um orientador lê cada envio e responde com o próximo passo.
+          Conte para a gente. A equipe do laboratório lê cada envio e responde por e-mail.
         </p>
         <Button asChild size="lg" className="mt-10 h-12 rounded-full px-7 text-base">
-          <a href={site.enviarIdeia} target="_blank" rel="noreferrer">
+          <Link href={site.enviarIdeia}>
             Enviar minha ideia
-          </a>
+          </Link>
         </Button>
       </div>
     </section>

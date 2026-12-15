@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { useRef } from "react"
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import { Button } from "@/components/ui/button"
@@ -36,7 +37,7 @@ export function Hero() {
           {linhas.map((linha, i) => (
             <span key={linha} className="block overflow-hidden pb-[0.08em]">
               <motion.span
-                className={i === 2 ? "block text-urucum" : "block"}
+                className={i === 2 ? "block font-acento font-normal tracking-normal text-urucum italic" : "block"}
                 initial={reduce ? false : { y: "110%" }}
                 animate={{ y: 0 }}
                 transition={{ duration: 1.1, delay: 0.15 + i * 0.12, ease: [0.22, 1, 0.36, 1] }}
@@ -59,9 +60,9 @@ export function Hero() {
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Button asChild size="lg" className="h-12 rounded-full px-6 text-base">
-              <a href={site.enviarIdeia} target="_blank" rel="noreferrer">
+              <Link href={site.enviarIdeia}>
                 Enviar minha ideia
-              </a>
+              </Link>
             </Button>
             <Button
               asChild

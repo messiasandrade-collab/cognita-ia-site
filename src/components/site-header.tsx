@@ -45,9 +45,9 @@ export function SiteHeader() {
             </Link>
           ))}
           <Button asChild size="sm" className="rounded-full px-4">
-            <a href={site.enviarIdeia} target="_blank" rel="noreferrer">
+            <Link href={site.enviarIdeia}>
               Enviar ideia
-            </a>
+            </Link>
           </Button>
         </nav>
 
@@ -66,9 +66,9 @@ export function SiteHeader() {
                 </Link>
               ))}
               <Button asChild className="mt-4 h-11 rounded-full">
-                <a href={site.enviarIdeia} target="_blank" rel="noreferrer">
+                <Link href={site.enviarIdeia}>
                   Enviar ideia
-                </a>
+                </Link>
               </Button>
             </nav>
           </SheetContent>
