@@ -23,6 +23,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Carrossel de eventos com Embla e efeito de escala.
 - Logo animado no topo, em homenagem ao Luxo Jr. da Pixar.
 - Conteúdo em arquivos JSON (`src/content/*.json`) até existir uma API.
+- Hero "Traga a ideia. A gente constrói junto." com frase que se completa e faixa de fotos em carrossel.
+- Nuvem de pensamento na caminhada e luz que cresce no fim da página.
+- PDF da marca e do processo em `docs/marca/`.
 
 ### Alterado
 - Página do Tupã Anhangá agora usa o modelo de página de projeto, mantendo o endereço `/tupa-anhanga.html`.

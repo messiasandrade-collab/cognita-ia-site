@@ -48,4 +48,5 @@ Configuração necessária uma única vez, por quem administra o repositório: *
 ## Documentos
 
 - [Design system](docs/DESIGN-SYSTEM.md)
+- [Marca e processo (PDF)](docs/marca/cognita-labs-marca.pdf), gerado a partir de `docs/marca/marca.html`
 - Versão visual do design system: [cognita-ia.com/marca](https://cognita-ia.com/marca) (fora do menu, para a equipe)
