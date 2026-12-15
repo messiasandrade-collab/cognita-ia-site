@@ -20,7 +20,7 @@ export function LogoMark({ className, title }: { className?: string; title?: str
         strokeWidth="4.5"
         strokeLinecap="round"
       />
-      <circle cx="24" cy="24" r="5.5" fill="var(--urucum)" />
+      <circle cx="24" cy="24" r="5.5" fill="var(--acai)" />
       <circle cx="40.5" cy="9.5" r="3.5" fill="var(--rio)" />
     </svg>
   )

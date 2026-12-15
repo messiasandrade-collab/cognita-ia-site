@@ -32,11 +32,12 @@
   --color-noite: var(--noite);
   --color-mata: var(--mata);
   --color-papel: var(--papel);
-  --color-urucum: var(--urucum);
   --color-rio: var(--rio);
   --color-jenipapo: var(--jenipapo);
   --color-tucuma: var(--tucuma);
   --color-acai: var(--acai);
+  --color-igapo: var(--igapo);
+  --color-tinta: var(--tinta);
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -50,42 +51,77 @@
 }
 
 /*
- * Tokens de marca. O site é escuro por padrão ("noite amazônica").
- * noite: fundo; mata: superfícies; papel: texto; urucum: ação; rio: estado; jenipapo: linhas;
- * tucumã: conquistas e prêmios; açaí: profundidade em ilustrações.
+ * Tokens de marca, paleta Rio Negro. Escuro por padrão; html.claro liga o modo claro.
+ * noite: fundo; mata: superfícies; papel: texto; açaí: ação; rio: estado e dados;
+ * tucumã: prêmios; igapó: profundidade em ilustrações; jenipapo: linhas; tinta: texto sobre cores claras.
+ * .escuro força o tema escuro num trecho (ex.: hero do Tupã sobre a floresta).
  */
-:root {
-  --noite: oklch(0.16 0.014 170);
-  --mata: oklch(0.205 0.018 168);
-  --papel: oklch(0.94 0.015 85);
-  --urucum: oklch(0.68 0.16 40);
-  --rio: oklch(0.74 0.1 180);
-  --jenipapo: oklch(0.3 0.02 170);
+:root,
+.escuro {
+  --noite: oklch(0.155 0.03 265);
+  --mata: oklch(0.205 0.035 265);
+  --papel: oklch(0.945 0.012 260);
+  --acai: oklch(0.72 0.15 290);
+  --rio: oklch(0.82 0.11 210);
   --tucuma: oklch(0.84 0.13 80);
-  --acai: oklch(0.52 0.13 335);
+  --igapo: oklch(0.38 0.14 285);
+  --jenipapo: oklch(0.31 0.035 265);
+  --tinta: oklch(0.2 0.03 265);
+  --muted-foreground: oklch(0.76 0.025 260);
+  --secondary: oklch(0.26 0.035 265);
+  --muted: oklch(0.24 0.035 265);
+}
 
+html.claro {
+  --noite: oklch(0.975 0.006 250);
+  --mata: oklch(0.945 0.012 255);
+  --papel: oklch(0.2 0.03 265);
+  --acai: oklch(0.5 0.17 290);
+  --rio: oklch(0.5 0.1 215);
+  --igapo: oklch(0.62 0.13 285);
+  --jenipapo: oklch(0.86 0.015 260);
+  --muted-foreground: oklch(0.44 0.03 262);
+  --secondary: oklch(0.92 0.014 258);
+  --muted: oklch(0.93 0.012 258);
+  color-scheme: light;
+}
+
+html.claro .escuro {
+  --noite: oklch(0.155 0.03 265);
+  --mata: oklch(0.205 0.035 265);
+  --papel: oklch(0.945 0.012 260);
+  --acai: oklch(0.72 0.15 290);
+  --rio: oklch(0.82 0.11 210);
+  --jenipapo: oklch(0.31 0.035 265);
+  --muted-foreground: oklch(0.76 0.025 260);
+  color-scheme: dark;
+}
+
+:root,
+.escuro,
+html.claro {
   --background: var(--noite);
   --foreground: var(--papel);
   --card: var(--mata);
   --card-foreground: var(--papel);
   --popover: var(--mata);
   --popover-foreground: var(--papel);
-  --primary: var(--urucum);
-  --primary-foreground: oklch(0.16 0.014 170);
-  --secondary: oklch(0.26 0.02 168);
+  --primary: var(--acai);
+  --primary-foreground: var(--noite);
   --secondary-foreground: var(--papel);
-  --muted: oklch(0.24 0.018 168);
-  --muted-foreground: oklch(0.76 0.02 150);
-  --accent: oklch(0.26 0.02 168);
+  --accent: var(--secondary);
   --accent-foreground: var(--papel);
-  --destructive: oklch(0.7 0.19 22);
-  --border: oklch(0.94 0.015 85 / 12%);
-  --input: oklch(0.94 0.015 85 / 16%);
-  --ring: var(--urucum);
+  --destructive: oklch(0.65 0.2 22);
+  --border: color-mix(in oklch, var(--papel) 13%, transparent);
+  --input: color-mix(in oklch, var(--papel) 18%, transparent);
+  --ring: var(--acai);
   --radius: 0.75rem;
 }
 
 @layer base {
+  .escuro {
+    color: var(--papel);
+  }
   * {
     @apply border-border outline-ring/50;
   }
@@ -93,6 +129,7 @@
     @apply font-sans;
     scroll-behavior: smooth;
     color-scheme: dark;
+    transition: background-color 0.4s ease;
   }
   body {
     @apply bg-background text-foreground;
@@ -106,14 +143,14 @@
     text-wrap: pretty;
   }
   ::selection {
-    background: var(--urucum);
+    background: var(--acai);
     color: var(--noite);
   }
   button:not(:disabled), [role="button"]:not(:disabled) {
     cursor: pointer;
   }
   :focus-visible {
-    outline: 2px solid var(--urucum);
+    outline: 2px solid var(--acai);
     outline-offset: 3px;
   }
 }

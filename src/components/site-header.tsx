@@ -4,15 +4,17 @@ import { useState } from "react"
 import Link from "next/link"
 import { MenuIcon } from "lucide-react"
 import { useMotionValueEvent, useScroll } from "motion/react"
-import { Logo } from "@/components/brand/logo"
+import { LogoAnimado } from "@/components/brand/logo-animado"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { site } from "@/content/site"
+import { TemaToggle } from "@/components/tema-toggle"
 import { cn } from "@/lib/utils"
 
 const links = [
   { href: "/#projetos", label: "Projetos" },
   { href: "/#como-funciona", label: "Como funciona" },
+  { href: "/#eventos", label: "Eventos" },
   { href: "/#participar", label: "Participar" },
   { href: "/#parceiros", label: "Parceiros" },
 ]
@@ -26,15 +28,16 @@ export function SiteHeader() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300",
-        solid ? "border-border bg-noite/80 backdrop-blur-md" : "border-transparent"
+        "bg-noite/75 backdrop-blur-md",
+        solid ? "border-border" : "border-transparent"
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:px-10">
         <Link href="/" aria-label="Cognita Labs, página inicial">
-          <Logo />
+          <LogoAnimado />
         </Link>
 
-        <nav aria-label="Principal" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Principal" className="hidden items-center gap-7 md:flex">
           {links.map((l) => (
             <Link
               key={l.href}
@@ -44,12 +47,16 @@ export function SiteHeader() {
               {l.label}
             </Link>
           ))}
+          <TemaToggle />
           <Button asChild size="sm" className="rounded-full px-4">
             <Link href={site.enviarIdeia}>
               Enviar ideia
             </Link>
           </Button>
         </nav>
+
+        <div className="flex items-center gap-2 md:hidden">
+          <TemaToggle />
 
         <Sheet>
           <SheetTrigger asChild>
@@ -73,6 +80,7 @@ export function SiteHeader() {
             </nav>
           </SheetContent>
         </Sheet>
+        </div>
       </div>
     </header>
   )
