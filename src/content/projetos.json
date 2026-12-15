@@ -1,0 +1,90 @@
+[
+  {
+    "slug": "tupa-anhanga",
+    "nome": "Tupã Anhangá",
+    "subtitulo": "Guardião da floresta",
+    "resumo": "Plataforma aberta de inteligência ambiental que une satélites, IA e comunidades da floresta para detectar queimadas e desmatamento na Amazônia Legal.",
+    "status": "em-desenvolvimento",
+    "area": "IA ambiental",
+    "destaque": "2º lugar no Desafio Bemol",
+    "tags": [
+      "Satélites",
+      "IA no navegador",
+      "Ciência cidadã"
+    ],
+    "cor": "acai",
+    "imagem": {
+      "src": "/img/tupa-equipe-bemol.jpg",
+      "alt": "Equipe do Tupã Anhangá com o troféu de 2º lugar no Desafio Bemol"
+    },
+    "capa": "/img/floresta.svg",
+    "sobre": [
+      "Uma plataforma aberta de inteligência ambiental que une satélites, inteligência artificial e as comunidades da floresta para detectar queimadas e desmatamento na Amazônia Legal em horas, não em semanas.",
+      "A equipe ficou em 2º lugar no Desafio Bemol e segue desenvolvendo a plataforma no laboratório."
+    ],
+    "frentes": [
+      {
+        "titulo": "Monitoramento por satélite",
+        "texto": "Focos de calor e alertas de perda florestal reunidos em um só painel."
+      },
+      {
+        "titulo": "IA no próprio aparelho",
+        "texto": "Análise de imagens direto no navegador, funcionando mesmo sem internet."
+      },
+      {
+        "titulo": "Inteligência comunitária",
+        "texto": "Moradores e fiscais reportam ocorrências e fortalecem a rede de proteção."
+      },
+      {
+        "titulo": "Alertas rápidos",
+        "texto": "Do sinal à resposta em horas, para quem precisa agir na floresta."
+      }
+    ],
+    "links": []
+  },
+  {
+    "slug": "aws-sbg-fametro",
+    "nome": "AWS Student Builder Group da Fametro",
+    "subtitulo": "Nuvem e IA aprendidas construindo",
+    "resumo": "Comunidade de estudantes que aprendem nuvem e inteligência artificial construindo, com encontros práticos e gratuitos junto às comunidades de tecnologia de Manaus.",
+    "status": "comunidade-ativa",
+    "area": "Nuvem e comunidade",
+    "tags": [
+      "AWS",
+      "Certificações",
+      "Encontros gratuitos"
+    ],
+    "cor": "rio",
+    "imagem": {
+      "src": "/img/aws-sbg-auditorio.jpg",
+      "alt": "Auditório da Fametro lotado na primeira apresentação do AWS Student Builder Group"
+    },
+    "sobre": [
+      "O AWS Student Builder Groups é um programa oficial da AWS, liderado por estudantes. Na Fametro, o grupo faz encontros práticos e gratuitos, com apoio de professores e de comunidades parceiras de Manaus."
+    ],
+    "frentes": [
+      {
+        "titulo": "Prática real",
+        "texto": "Laboratórios no AWS Builder Center e no Skill Builder para construir projetos na nuvem."
+      },
+      {
+        "titulo": "Comunidade e mentoria",
+        "texto": "Contato com profissionais das comunidades de Manaus, networking e portfólio."
+      },
+      {
+        "titulo": "Rumo à certificação",
+        "texto": "Grupo de estudos para as certificações AWS e oportunidades de vouchers do programa."
+      }
+    ],
+    "links": [
+      {
+        "rotulo": "Visitar o site do grupo",
+        "href": "https://www.fabiobrasileiro.me/aws-sbg-fametro/"
+      },
+      {
+        "rotulo": "Entrar no grupo pelo Meetup",
+        "href": "https://www.meetup.com/aws-sbg-at-fametro-university-center-sede-main-campus/"
+      }
+    ]
+  }
+]
