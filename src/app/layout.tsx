@@ -1,0 +1,43 @@
+import type { Metadata, Viewport } from "next"
+import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google"
+import "./globals.css"
+import { cn } from "@/lib/utils"
+import { site } from "@/content/site"
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage" })
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" })
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: {
+    default: "Cognita Labs: hub de inovação da Fametro",
+    template: "%s | Cognita Labs",
+  },
+  description: site.descricao,
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: site.url,
+    siteName: site.nome,
+    title: "Cognita Labs: hub de inovação da Fametro",
+    description: site.descricao,
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Cognita Labs, hub de inovação da Fametro" }],
+  },
+  twitter: { card: "summary_large_image" },
+}
+
+export const viewport: Viewport = {
+  themeColor: "#0d1a17",
+}
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="pt-BR"
+      className={cn("antialiased", inter.variable, bricolage.variable, jetbrains.variable)}
+    >
+      <body className="min-h-svh">{children}</body>
+    </html>
+  )
+}

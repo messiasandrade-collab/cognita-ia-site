@@ -1,0 +1,129 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* Marca Cognita */
+  --color-noite: var(--noite);
+  --color-mata: var(--mata);
+  --color-papel: var(--papel);
+  --color-urucum: var(--urucum);
+  --color-rio: var(--rio);
+  --color-jenipapo: var(--jenipapo);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/*
+ * Tokens de marca. O site é escuro por padrão ("noite amazônica").
+ * noite: fundo; mata: superfícies; papel: texto; urucum: ação; rio: estado; jenipapo: linhas.
+ */
+:root {
+  --noite: oklch(0.16 0.014 170);
+  --mata: oklch(0.205 0.018 168);
+  --papel: oklch(0.94 0.015 85);
+  --urucum: oklch(0.68 0.16 40);
+  --rio: oklch(0.74 0.1 180);
+  --jenipapo: oklch(0.3 0.02 170);
+
+  --background: var(--noite);
+  --foreground: var(--papel);
+  --card: var(--mata);
+  --card-foreground: var(--papel);
+  --popover: var(--mata);
+  --popover-foreground: var(--papel);
+  --primary: var(--urucum);
+  --primary-foreground: oklch(0.16 0.014 170);
+  --secondary: oklch(0.26 0.02 168);
+  --secondary-foreground: var(--papel);
+  --muted: oklch(0.24 0.018 168);
+  --muted-foreground: oklch(0.76 0.02 150);
+  --accent: oklch(0.26 0.02 168);
+  --accent-foreground: var(--papel);
+  --destructive: oklch(0.7 0.19 22);
+  --border: oklch(0.94 0.015 85 / 12%);
+  --input: oklch(0.94 0.015 85 / 16%);
+  --ring: var(--urucum);
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading;
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--urucum);
+    color: var(--noite);
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--urucum);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Grão de filme sobre o hero: dá textura de cinema sem pesar. */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
