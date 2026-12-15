@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Constellation } from "@/components/motion/constellation"
 import { site } from "@/content/site"
 
-const linhas = ["Ideias de estudantes", "viram projetos", "de verdade."]
+const linhas = ["Ideias viram", "projetos", "de verdade."]
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null)
@@ -54,9 +54,9 @@ export function Hero() {
           transition={{ duration: 0.9, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
           <p className="mt-8 max-w-xl text-lg text-muted-foreground md:text-xl">
-            O Cognita Labs é o hub de inovação da Fametro, em Manaus. Estudantes, professores e
-            parceiros do Inovatech tiram ideias do papel e transformam em protótipos, pesquisas e
-            startups.
+            O Cognita Labs é um hub de inovação aberto, nascido na Fametro, em Manaus. Traga sua
+            ideia. Aqui ela ganha orientação, equipe e parceiros até virar protótipo, pesquisa ou
+            startup.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Button asChild size="lg" className="h-12 rounded-full px-6 text-base">

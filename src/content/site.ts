@@ -4,7 +4,7 @@ export const site = {
   nome: "Cognita Labs",
   url: "https://cognita-ia.com",
   descricao:
-    "Hub de inovação da Fametro, em Manaus. Estudantes, professores e parceiros do Inovatech transformam ideias em protótipos, pesquisas e startups.",
+    "Hub de inovação aberto, nascido na Fametro, em Manaus. Qualquer pessoa com uma ideia encontra orientação, equipe e parceiros para transformá-la em protótipo, pesquisa ou startup.",
   enviarIdeia: "/enviar",
   // Os envios do formulário chegam neste e-mail via FormSubmit (formsubmit.co).
   email: "Messias.andrade@cognita-ia.com",
@@ -75,7 +75,7 @@ export const etapas = [
   {
     curto: "Ideia",
     titulo: "A ideia",
-    texto: "Tudo começa com um problema que incomoda você. Conte qual é e para quem. Um parágrafo basta.",
+    texto: "Tudo começa com um problema que incomoda. Conte qual é e para quem. Um parágrafo basta.",
   },
   {
     curto: "Orientação",
@@ -101,9 +101,9 @@ export const etapas = [
 
 export const publicos = [
   {
-    titulo: "Estudantes",
+    titulo: "Quem tem uma ideia",
     texto:
-      "Tem uma ideia que não cabe na grade da disciplina? Traga para o laboratório e transforme em portfólio, pesquisa ou startup.",
+      "Estudante de qualquer faculdade, profissional ou curioso. Se a ideia resolve um problema real, ela tem lugar aqui.",
   },
   {
     titulo: "Professores",
@@ -113,7 +113,7 @@ export const publicos = [
   {
     titulo: "Empresas e parceiros",
     texto:
-      "Proponha problemas reais, apoie equipes e acompanhe de perto os talentos que saem da Fametro.",
+      "Proponha problemas reais, apoie equipes e acompanhe de perto os talentos que passam pelo hub.",
   },
 ]
 

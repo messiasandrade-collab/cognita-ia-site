@@ -6,7 +6,7 @@ export function Participar() {
   return (
     <section id="participar" className="scroll-mt-20 py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-6 md:px-10">
-        <h2 className="max-w-3xl text-4xl font-semibold md:text-6xl">Quem faz o hub acontecer</h2>
+        <h2 className="max-w-3xl text-4xl font-semibold md:text-6xl">Para quem é o hub</h2>
         <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border bg-border md:grid-cols-3">
           {publicos.map((p) => (
             <div key={p.titulo} className="bg-noite p-8 md:p-10">

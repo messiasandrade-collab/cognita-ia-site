@@ -88,7 +88,7 @@ export default function Marca() {
                 <p className="text-sm text-muted-foreground">
                   {t.nome}, {t.uso.toLowerCase()}
                 </p>
-                <p className={t.classe}>Ideias de estudantes viram projetos</p>
+                <p className={t.classe}>Ideias viram projetos de verdade</p>
               </div>
             ))}
           </div>

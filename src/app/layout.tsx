@@ -17,7 +17,7 @@ const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrai
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Cognita Labs: hub de inovação da Fametro",
+    default: "Cognita Labs: hub de inovação aberto",
     template: "%s | Cognita Labs",
   },
   description: site.descricao,
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     url: site.url,
     siteName: site.nome,
-    title: "Cognita Labs: hub de inovação da Fametro",
+    title: "Cognita Labs: hub de inovação aberto",
     description: site.descricao,
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "Cognita Labs, hub de inovação da Fametro" }],
   },
