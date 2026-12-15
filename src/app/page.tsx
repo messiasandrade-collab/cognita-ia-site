@@ -2,7 +2,7 @@ import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { Hero } from "@/components/sections/hero"
 import { Projetos } from "@/components/sections/projetos"
-import { ComoFunciona } from "@/components/sections/como-funciona"
+import { Jornada } from "@/components/sections/jornada"
 import { Chamada, Parceiros, Participar } from "@/components/sections/participar"
 
 export default function Home() {
@@ -12,7 +12,7 @@ export default function Home() {
       <main>
         <Hero />
         <Projetos />
-        <ComoFunciona />
+        <Jornada />
         <Participar />
         <Parceiros />
         <Chamada />
