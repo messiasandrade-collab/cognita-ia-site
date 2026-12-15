@@ -4,7 +4,8 @@ import { Hero } from "@/components/sections/hero"
 import { Projetos } from "@/components/sections/projetos"
 import { Caminhada } from "@/components/sections/caminhada"
 import { Galeria } from "@/components/sections/galeria"
-import { Chamada, Parceiros, Participar } from "@/components/sections/participar"
+import { Parceiros, Participar } from "@/components/sections/participar"
+import { Chamada } from "@/components/sections/chamada"
 
 export default function Home() {
   return (

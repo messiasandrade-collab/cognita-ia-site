@@ -14,14 +14,17 @@ const cores = [
   { nome: "Noite", token: "--noite", uso: "Fundo do site" },
   { nome: "Mata", token: "--mata", uso: "Superfícies e cartões" },
   { nome: "Papel", token: "--papel", uso: "Texto principal" },
-  { nome: "Urucum", token: "--acai", uso: "Ações e destaque" },
+  { nome: "Açaí", token: "--acai", uso: "Ações e destaque" },
   { nome: "Rio", token: "--rio", uso: "Estado e dados" },
+  { nome: "Tucumã", token: "--tucuma", uso: "Prêmios" },
+  { nome: "Igapó", token: "--igapo", uso: "Profundidade" },
   { nome: "Jenipapo", token: "--jenipapo", uso: "Linhas e divisórias" },
 ]
 
 const tipos = [
   { nome: "Bricolage Grotesque", uso: "Títulos", classe: "font-heading text-4xl font-semibold" },
-  { nome: "Inter", uso: "Texto corrido e interface", classe: "font-sans text-xl" },
+  { nome: "Instrument Sans", uso: "Texto corrido e interface", classe: "font-sans text-xl" },
+  { nome: "Instrument Serif", uso: "Uma palavra de destaque", classe: "font-acento text-4xl italic" },
   { nome: "JetBrains Mono", uso: "Status, datas e dados", classe: "font-mono text-lg" },
 ]
 
@@ -111,8 +114,8 @@ export default function Marca() {
 
         <Bloco titulo="Movimento">
           <ul className="flex max-w-2xl flex-col gap-3 text-muted-foreground">
-            <li>Uma entrada cinematográfica no topo da página, nada de animar cada seção.</li>
-            <li>Movimento ligado a uma ação da pessoa: rolar a página ou mover o ponteiro.</li>
+            <li>Uma entrada animada no topo da página. As outras seções não animam ao aparecer.</li>
+            <li>O resto do movimento responde à rolagem ou ao ponteiro.</li>
             <li>Curva padrão: cubic-bezier(0.22, 1, 0.36, 1), token --ease-cinema.</li>
             <li>Com redução de movimento ativada no sistema, tudo aparece no estado final.</li>
           </ul>

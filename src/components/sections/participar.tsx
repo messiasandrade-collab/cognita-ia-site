@@ -1,6 +1,4 @@
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { parceiros, publicos, site } from "@/content/site"
+import { parceiros, publicos } from "@/content/site"
 
 export function Participar() {
   return (
@@ -44,30 +42,6 @@ export function Parceiros() {
             </li>
           ))}
         </ul>
-      </div>
-    </section>
-  )
-}
-
-export function Chamada() {
-  return (
-    <section className="grain relative isolate overflow-hidden border-t py-28 md:py-40">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_100%,color-mix(in_oklch,var(--acai)_22%,transparent),transparent_60%)]"
-      />
-      <div className="mx-auto max-w-4xl px-6 text-center md:px-10">
-        <h2 className="text-5xl leading-[0.95] font-semibold md:text-7xl">
-          Tem uma ideia fora da curva?
-        </h2>
-        <p className="mx-auto mt-6 max-w-lg text-lg text-muted-foreground">
-          Conte para a gente. A equipe do laboratório lê cada envio e responde por e-mail.
-        </p>
-        <Button asChild size="lg" className="mt-10 h-12 rounded-full px-7 text-base">
-          <Link href={site.enviarIdeia}>
-            Enviar minha ideia
-          </Link>
-        </Button>
       </div>
     </section>
   )

@@ -14,10 +14,11 @@ import { cn } from "@/lib/utils"
 
 // Trilha em subida: a pessoa sai da ideia (embaixo, à esquerda) e chega ao projeto (no alto).
 const W = 1200
-const H = 420
+// A trilha fica baixa o bastante para a nuvem de pensamento caber acima da pessoa até o fim.
+const H = 500
 const ponto = (t: number) => ({
   x: 70 + (W - 140) * t,
-  y: 330 - 200 * t + 38 * Math.sin(t * Math.PI * 3),
+  y: 430 - 170 * t + 34 * Math.sin(t * Math.PI * 3),
 })
 const TRILHA = Array.from({ length: 121 }, (_, i) => {
   const { x, y } = ponto(i / 120)
@@ -44,6 +45,42 @@ function Pessoa({ v }: { v: number }) {
       <rect x="-16" y="-66" width="12" height="22" rx="4" fill="var(--acai)" />
       <line x1="0" y1="-62" x2="0" y2="-38" stroke="var(--papel)" strokeWidth="7" strokeLinecap="round" transform={`rotate(${-braco} 0 -62)`} />
       <circle cx="0" cy="-80" r="10" fill="var(--papel)" />
+    </g>
+  )
+}
+
+// Nuvem de pensamento acima da pessoa. Vira para a esquerda perto do fim da trilha.
+function Nuvem({ texto, x, y }: { texto: string; x: number; y: number }) {
+  const largura = Math.max(150, texto.length * 11.5 + 48)
+  const esquerda = x + largura + 60 > W
+  const bx = esquerda ? -largura - 20 : 20
+  const by = -225
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <motion.g
+        key={texto}
+        initial={{ opacity: 0, scale: 0.6, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.8 }}
+        transition={{ type: "spring", stiffness: 380, damping: 22 }}
+      >
+        <circle cx={esquerda ? -8 : 8} cy={-178} r="5" fill="var(--papel)" />
+        <circle cx={esquerda ? -16 : 16} cy={-196} r="8" fill="var(--papel)" />
+        <g fill="var(--papel)">
+          <rect x={bx} y={by} width={largura} height={56} rx={28} />
+          <circle cx={bx + largura * 0.3} cy={by + 4} r={22} />
+          <circle cx={bx + largura * 0.58} cy={by - 2} r={26} />
+          <circle cx={bx + largura * 0.82} cy={by + 8} r={18} />
+        </g>
+        <text
+          x={bx + largura / 2}
+          y={by + 36}
+          textAnchor="middle"
+          className="fill-noite font-heading text-[21px] font-semibold"
+        >
+          {texto}
+        </text>
+      </motion.g>
     </g>
   )
 }
@@ -112,7 +149,7 @@ export function Caminhada() {
             </div>
           </div>
 
-          <svg viewBox={`0 0 ${W} ${H}`} className="mt-6 w-full overflow-visible" aria-hidden="true">
+          <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 max-h-[58svh] w-full overflow-visible" aria-hidden="true">
             <path d={TRILHA} fill="none" stroke="var(--jenipapo)" strokeWidth="3" strokeDasharray="2 12" strokeLinecap="round" />
             <motion.path d={TRILHA} fill="none" stroke="var(--acai)" strokeWidth="4" strokeLinecap="round" style={{ pathLength: p }} />
 
@@ -129,14 +166,14 @@ export function Caminhada() {
                     stroke={feita ? "var(--acai)" : "var(--papel)"}
                     strokeOpacity={feita ? 1 : 0.4}
                     strokeWidth="2.5"
-                    className="transition-all duration-500"
+                    className="duration-150 ease-out [transition-property:r,fill,stroke]"
                   />
                   <text
                     x={m.x}
                     y={m.y + 40}
                     textAnchor="middle"
                     className={cn(
-                      "font-mono text-[20px] transition-colors duration-500",
+                      "font-mono text-[20px] transition-colors duration-150 ease-out",
                       feita ? "fill-papel" : "fill-muted-foreground"
                     )}
                   >
@@ -149,6 +186,9 @@ export function Caminhada() {
             <g transform={`translate(${pos.x} ${pos.y - 6}) scale(1.35)`}>
               <Pessoa v={v} />
             </g>
+            <AnimatePresence mode="wait">
+              <Nuvem key={ativa} texto={etapas[ativa].pensamento} x={pos.x} y={pos.y - 6} />
+            </AnimatePresence>
           </svg>
         </div>
       </div>

@@ -54,7 +54,8 @@ export type Evento = {
   projeto?: string
 }
 
-export type Etapa = { curto: string; titulo: string; texto: string }
+// pensamento: o que a pessoa da trilha pensa nesta etapa (nuvem acima dela)
+export type Etapa = { curto: string; titulo: string; texto: string; pensamento: string }
 export type Publico = { titulo: string; texto: string }
 export type Parceiro = { nome: string; href?: string }
 

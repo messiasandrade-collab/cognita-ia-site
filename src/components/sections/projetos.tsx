@@ -28,7 +28,7 @@ function CardProjeto({ projeto, grande }: { projeto: Projeto; grande: boolean })
   return (
     <article
       className={cn(
-        "group relative flex overflow-hidden rounded-3xl border bg-card transition-colors duration-300",
+        "relative flex overflow-hidden rounded-3xl border bg-card transition-colors duration-150 ease-out",
         cor.hover,
         grande ? "flex-col md:col-span-6 md:grid md:grid-cols-[1.2fr_1fr]" : "flex-col md:col-span-4"
       )}
@@ -39,7 +39,7 @@ function CardProjeto({ projeto, grande }: { projeto: Projeto; grande: boolean })
           alt={projeto.imagem.alt}
           fill
           sizes={grande ? "(min-width: 768px) 60vw, 100vw" : "(min-width: 768px) 66vw, 100vw"}
-          className="object-cover transition-transform duration-[1.2s] ease-(--ease-cinema) group-hover:scale-[1.04]"
+          className="object-cover"
         />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-card via-card/10 to-transparent md:via-transparent" />
         {projeto.destaque && (
@@ -106,19 +106,15 @@ export function Projetos() {
 
           <Link
             href={site.enviarIdeia}
-            className="group relative flex flex-col justify-between gap-8 overflow-hidden rounded-3xl border border-dashed border-papel/25 p-7 transition-colors hover:border-acai hover:bg-acai/5 md:col-span-2 md:p-8"
+            className="flex flex-col justify-between gap-8 rounded-3xl border border-dashed border-papel/25 p-7 transition-colors duration-150 ease-out hover:border-acai hover:bg-acai/5 md:col-span-2 md:p-8"
           >
-            <div
-              aria-hidden="true"
-              className="absolute -right-16 -bottom-16 size-48 rounded-full bg-[radial-gradient(circle_at_35%_30%,var(--rio),var(--acai)_45%,var(--igapo))] opacity-80 transition-transform duration-700 ease-(--ease-cinema) group-hover:scale-110"
-            />
-            <div className="relative">
+            <div>
               <h3 className="text-2xl font-semibold md:text-3xl">O próximo pode ser o seu.</h3>
               <p className="mt-3 text-muted-foreground">
                 Ideias fora da curva são bem-vindas, mesmo que ainda sejam só um rascunho.
               </p>
             </div>
-            <span className="relative inline-flex h-11 items-center self-start rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground">
+            <span className="inline-flex h-11 items-center self-start rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground">
               Enviar minha ideia
             </span>
           </Link>
