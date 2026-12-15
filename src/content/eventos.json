@@ -10,6 +10,16 @@
     "projeto": "aws-sbg-fametro"
   },
   {
+    "titulo": "Novidades do AWS re:Invent com Guga na Nuvem",
+    "quando": "12 dez 2026",
+    "onde": "Online",
+    "foto": {
+      "src": "/img/eventos/reinvent-guga-12-dez.jpg",
+      "alt": "Guga na Nuvem apresentando novidades do AWS re:Invent na roda de conversa online: Sphere de Las Vegas, agentes, Trainium3 e sua apresentação"
+    },
+    "projeto": "aws-sbg-fametro"
+  },
+  {
     "titulo": "Primeira apresentação do AWS Student Builder Group",
     "quando": "2026",
     "onde": "Auditório da Fametro",
