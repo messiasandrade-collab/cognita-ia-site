@@ -6,15 +6,25 @@ import { projetos, site, statusLabel, type Projeto } from "@/content/site"
 import { cn } from "@/lib/utils"
 
 // Classes estáticas por cor para o Tailwind encontrar no build.
-const acento = {
-  urucum: { texto: "text-urucum", borda: "border-urucum/40", fundo: "bg-urucum", hover: "hover:border-urucum/60" },
+export const acento = {
+  acai: { texto: "text-acai", borda: "border-acai/40", fundo: "bg-acai", hover: "hover:border-acai/60" },
   rio: { texto: "text-rio", borda: "border-rio/40", fundo: "bg-rio", hover: "hover:border-rio/60" },
   tucuma: { texto: "text-tucuma", borda: "border-tucuma/40", fundo: "bg-tucuma", hover: "hover:border-tucuma/60" },
-  acai: { texto: "text-acai", borda: "border-acai/40", fundo: "bg-acai", hover: "hover:border-acai/60" },
+}
+
+export function StatusBadge({ projeto }: { projeto: Projeto }) {
+  const cor = acento[projeto.cor]
+  return (
+    <Badge variant="outline" className={cn("h-6 gap-1.5 rounded-full bg-noite/50 px-2.5 font-mono text-[11px]", cor.borda, cor.texto)}>
+      <span aria-hidden="true" className={cn("size-1.5 rounded-full", cor.fundo)} />
+      {statusLabel[projeto.status]}
+    </Badge>
+  )
 }
 
 function CardProjeto({ projeto, grande }: { projeto: Projeto; grande: boolean }) {
   const cor = acento[projeto.cor]
+  const externo = projeto.links[0]
   return (
     <article
       className={cn(
@@ -33,7 +43,7 @@ function CardProjeto({ projeto, grande }: { projeto: Projeto; grande: boolean })
         />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-card via-card/10 to-transparent md:via-transparent" />
         {projeto.destaque && (
-          <Badge className="absolute top-4 left-4 h-7 gap-1.5 rounded-full border-0 bg-tucuma px-3 text-[12px] text-noite">
+          <Badge className="absolute top-4 left-4 h-7 rounded-full border-0 bg-tucuma px-3 text-[12px] text-tinta">
             {projeto.destaque}
           </Badge>
         )}
@@ -41,10 +51,7 @@ function CardProjeto({ projeto, grande }: { projeto: Projeto; grande: boolean })
 
       <div className="relative flex flex-1 flex-col gap-4 p-7 md:p-10">
         <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="outline" className={cn("h-6 gap-1.5 rounded-full bg-noite/50 px-2.5 font-mono text-[11px]", cor.borda, cor.texto)}>
-            <span aria-hidden="true" className={cn("size-1.5 rounded-full", cor.fundo)} />
-            {statusLabel[projeto.status]}
-          </Badge>
+          <StatusBadge projeto={projeto} />
           <span className="font-mono text-[11px] text-muted-foreground">{projeto.area}</span>
         </div>
         <h3 className={cn("font-semibold", grande ? "text-3xl md:text-5xl" : "text-2xl md:text-3xl")}>{projeto.nome}</h3>
@@ -56,19 +63,26 @@ function CardProjeto({ projeto, grande }: { projeto: Projeto; grande: boolean })
             </li>
           ))}
         </ul>
-        <a
-          href={projeto.href}
-          target="_blank"
-          rel="noreferrer"
-          className={cn(
-            "mt-auto inline-flex h-11 items-center gap-2 self-start rounded-full border px-5 pt-px text-sm font-medium transition-colors hover:bg-papel hover:text-noite",
-            grande && "md:mt-4"
+        <div className={cn("mt-auto flex flex-wrap gap-2", grande && "md:mt-4")}>
+          <Link
+            href={`/projetos/${projeto.slug}`}
+            className="inline-flex h-11 items-center rounded-full bg-papel px-5 text-sm font-medium text-noite transition-opacity hover:opacity-90"
+          >
+            Ver projeto
+          </Link>
+          {externo && (
+            <a
+              href={externo.href}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex h-11 items-center gap-2 rounded-full border px-5 text-sm font-medium transition-colors hover:bg-secondary"
+            >
+              Visitar site
+              <ArrowUpRightIcon aria-hidden="true" className="size-4" />
+              <span className="sr-only">(abre em nova aba)</span>
+            </a>
           )}
-        >
-          {projeto.acao}
-          <ArrowUpRightIcon aria-hidden="true" className="size-4" />
-          <span className="sr-only">(abre em nova aba)</span>
-        </a>
+        </div>
       </div>
     </article>
   )
@@ -92,11 +106,11 @@ export function Projetos() {
 
           <Link
             href={site.enviarIdeia}
-            className="group relative flex flex-col justify-between gap-8 overflow-hidden rounded-3xl border border-dashed border-papel/25 p-7 transition-colors hover:border-urucum hover:bg-urucum/5 md:col-span-2 md:p-8"
+            className="group relative flex flex-col justify-between gap-8 overflow-hidden rounded-3xl border border-dashed border-papel/25 p-7 transition-colors hover:border-acai hover:bg-acai/5 md:col-span-2 md:p-8"
           >
             <div
               aria-hidden="true"
-              className="absolute -right-16 -bottom-16 size-48 rounded-full bg-[radial-gradient(circle_at_35%_30%,var(--tucuma),var(--urucum)_45%,var(--acai))] opacity-80 transition-transform duration-700 ease-(--ease-cinema) group-hover:scale-110"
+              className="absolute -right-16 -bottom-16 size-48 rounded-full bg-[radial-gradient(circle_at_35%_30%,var(--rio),var(--acai)_45%,var(--igapo))] opacity-80 transition-transform duration-700 ease-(--ease-cinema) group-hover:scale-110"
             />
             <div className="relative">
               <h3 className="text-2xl font-semibold md:text-3xl">O próximo pode ser o seu.</h3>

@@ -54,7 +54,7 @@ export function Chamada() {
     <section className="grain relative isolate overflow-hidden border-t py-28 md:py-40">
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_100%,color-mix(in_oklch,var(--urucum)_22%,transparent),transparent_60%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_100%,color-mix(in_oklch,var(--acai)_22%,transparent),transparent_60%)]"
       />
       <div className="mx-auto max-w-4xl px-6 text-center md:px-10">
         <h2 className="text-5xl leading-[0.95] font-semibold md:text-7xl">

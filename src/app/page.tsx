@@ -2,7 +2,8 @@ import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { Hero } from "@/components/sections/hero"
 import { Projetos } from "@/components/sections/projetos"
-import { Jornada } from "@/components/sections/jornada"
+import { Caminhada } from "@/components/sections/caminhada"
+import { Galeria } from "@/components/sections/galeria"
 import { Chamada, Parceiros, Participar } from "@/components/sections/participar"
 
 export default function Home() {
@@ -12,7 +13,8 @@ export default function Home() {
       <main>
         <Hero />
         <Projetos />
-        <Jornada />
+        <Caminhada />
+        <Galeria />
         <Participar />
         <Parceiros />
         <Chamada />
