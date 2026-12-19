@@ -42,9 +42,13 @@ jobs:
     needs: qualidade
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    outputs:
+      sha: sha-${{ steps.curto.outputs.sha }}
     steps:
       - name: Baixar código
         uses: actions/checkout@v7
+      - id: curto
+        run: echo "sha=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
       - name: QEMU (build ARM para a VM Oracle)
         uses: docker/setup-qemu-action@v4
       - name: Buildx
@@ -61,8 +65,8 @@ jobs:
         with:
           images: ghcr.io/${{ github.repository_owner }}/cognita-ia-site
           tags: |
-            type=sha,format=short
-            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha,format=short,prefix=sha-
+            type=raw,value=hml,enable={{is_default_branch}}
       - name: Build e push
         uses: docker/build-push-action@v7
         with:
@@ -74,18 +78,49 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-  deploy:
-    name: Deploy no Dokploy
+  deploy-hml:
+    name: Deploy em homologação
     needs: imagem
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    environment: producao
+    # Segredo DOKPLOY_WEBHOOK_URL do environment "homologacao" (aplicação *-hml no Dokploy, imagem :hml).
+    environment: homologacao
     env:
       DOKPLOY_WEBHOOK_URL: ${{ secrets.DOKPLOY_WEBHOOK_URL }}
     steps:
       - name: Sem deploy configurado
         if: ${{ env.DOKPLOY_WEBHOOK_URL == '' }}
-        run: echo "::warning::Imagem publicada, mas sem deploy. Configure o segredo DOKPLOY_WEBHOOK_URL."
+        run: echo "::warning::Imagem :hml publicada, mas sem deploy. Configure DOKPLOY_WEBHOOK_URL no environment homologacao."
+      - name: Disparar deploy
+        if: ${{ env.DOKPLOY_WEBHOOK_URL != '' }}
+        run: curl -fsS -X POST "$DOKPLOY_WEBHOOK_URL"
+
+  deploy-prd:
+    name: Promover para produção
+    needs: [imagem, deploy-hml]
+    runs-on: ubuntu-latest
+    # Configure revisores obrigatórios no environment "producao": o job espera alguém aprovar no GitHub.
+    environment: producao
+    env:
+      DOKPLOY_WEBHOOK_URL: ${{ secrets.DOKPLOY_WEBHOOK_URL }}
+    steps:
+      - name: Login no GitHub Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Buildx
+        uses: docker/setup-buildx-action@v4
+      # Mesma imagem que passou por homologação: só ganha a tag :prd, sem build novo.
+      - name: Promover imagem testada
+        run: |
+          docker buildx imagetools create \
+            --tag ghcr.io/${{ github.repository_owner }}/cognita-ia-site:prd \
+            ghcr.io/${{ github.repository_owner }}/cognita-ia-site:${{ needs.imagem.outputs.sha }}
+      - name: Sem deploy configurado
+        if: ${{ env.DOKPLOY_WEBHOOK_URL == '' }}
+        run: echo "::warning::Imagem :prd publicada, mas sem deploy. Configure DOKPLOY_WEBHOOK_URL no environment producao."
       - name: Disparar deploy
         if: ${{ env.DOKPLOY_WEBHOOK_URL != '' }}
         run: curl -fsS -X POST "$DOKPLOY_WEBHOOK_URL"
