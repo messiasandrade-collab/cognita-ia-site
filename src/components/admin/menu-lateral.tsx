@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { ChevronsUpDown, ExternalLink, LogOut, UserRound } from "lucide-react"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -37,9 +37,9 @@ import type { Usuario } from "@/server/esquemas"
 const item =
   "text-sidebar-foreground/80 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground data-[active=true]:bg-sidebar-accent data-[active=true]:font-medium data-[active=true]:text-sidebar-foreground [&>svg]:text-sidebar-foreground/60 data-[active=true]:[&>svg]:text-sidebar-primary"
 
-type Props = { eu: Usuario; contadores?: Record<string, number> }
+type Props = { eu: Usuario; avatar: string; contadores?: Record<string, number> }
 
-export function MenuLateral({ eu, contadores = {} }: Props) {
+export function MenuLateral({ eu, avatar, contadores = {} }: Props) {
   const caminho = usePathname()
   const grupos = navegacaoPara(eu.papel)
   const ativo = itemAtivo(caminho, grupos)
@@ -92,22 +92,23 @@ export function MenuLateral({ eu, contadores = {} }: Props) {
         ))}
       </SidebarContent>
       <SidebarFooter>
-        <MenuUsuario eu={eu} />
+        <MenuUsuario eu={eu} avatar={avatar} />
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>
   )
 }
 
-function iniciais(nome: string) {
+export function iniciais(nome: string) {
   const partes = nome.trim().split(/\s+/)
   return ((partes[0]?.[0] ?? "") + (partes.length > 1 ? partes[partes.length - 1][0] : "")).toUpperCase()
 }
 
-function MenuUsuario({ eu }: { eu: Usuario }) {
+function MenuUsuario({ eu, avatar: foto }: { eu: Usuario; avatar: string }) {
   const { isMobile } = useSidebar()
   const avatar = (
     <Avatar className="size-8 rounded-lg">
+      <AvatarImage src={foto} alt="" className="object-cover" />
       <AvatarFallback className="rounded-lg bg-musgo/20 text-xs font-medium">{iniciais(eu.nome)}</AvatarFallback>
     </Avatar>
   )

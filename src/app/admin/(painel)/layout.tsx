@@ -8,6 +8,7 @@ import { CabecalhoPainel } from "@/components/admin/cabecalho-painel"
 import { MenuLateral } from "@/components/admin/menu-lateral"
 import { chamarApi } from "@/server/api"
 import { envio } from "@/server/esquemas"
+import { avatarDe } from "@/server/avatar"
 import { exigirUsuario } from "@/server/sessao"
 
 export const metadata: Metadata = {
@@ -36,7 +37,7 @@ export default async function LayoutPainel({ children }: LayoutProps<"/admin">) 
         >
           Pular para o conteúdo
         </a>
-        <MenuLateral eu={eu} contadores={{ "/admin/envios": novos.length }} />
+        <MenuLateral eu={eu} avatar={avatarDe(eu)} contadores={{ "/admin/envios": novos.length }} />
         <SidebarInset id="conteudo" tabIndex={-1} className="min-h-0 min-w-0 overflow-hidden outline-none">
           <CabecalhoPainel />
           <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto">{children}</div>

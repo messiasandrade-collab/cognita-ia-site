@@ -152,6 +152,21 @@ export async function alterarUsuario(idInformado: number, mudanca: { papel: Pape
   })
 }
 
+const fotoNova = z.union([z.url({ protocol: /^https$/ }), z.literal("")])
+
+/** Foto da própria pessoa: URL do ImgBB, ou vazio para voltar ao Gravatar. */
+export async function trocarFoto(url: string) {
+  return comUsuario(async ({ token }) => {
+    await chamarApi("/api/auth/foto", {
+      metodo: "PUT",
+      corpo: { fotoUrl: fotoNova.parse(url) },
+      token,
+      esquema: usuario,
+    })
+    revalidatePath(PAINEL, "layout")
+  })
+}
+
 export async function trocarSenha(novaSenha: string) {
   return comUsuario(({ token }) =>
     chamarApi("/api/auth/senha", { metodo: "PUT", corpo: { novaSenha }, token, esquema: usuario }).then(

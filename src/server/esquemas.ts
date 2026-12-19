@@ -13,6 +13,7 @@ export const usuario = z.object({
   email: z.string(),
   papel,
   ativo: z.boolean(),
+  fotoUrl: z.string().nullable().optional(),
 })
 
 export const sessao = z.object({ token: z.string(), expiraEm: z.string(), usuario })

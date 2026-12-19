@@ -67,27 +67,30 @@ export function GraficoVisitas({ resumo }: { resumo: ResumoMetricas }) {
         <span>{diaCurto(dias[0].dia)}</span>
         <span>{diaCurto(dias[dias.length - 1].dia)}</span>
       </div>
-      <table className="sr-only">
-        <caption>Visitas por dia, últimos {resumo.dias} dias</caption>
-        <thead>
-          <tr>
-            <th scope="col">Dia</th>
-            <th scope="col">Visitas</th>
-            <th scope="col">Visitantes</th>
-          </tr>
-        </thead>
-        <tbody>
-          {dias
-            .filter((d) => d.visitas > 0)
-            .map((d) => (
-              <tr key={d.dia}>
-                <td>{diaCurto(d.dia)}</td>
-                <td>{d.visitas}</td>
-                <td>{d.visitantes}</td>
-              </tr>
-            ))}
-        </tbody>
-      </table>
+      {/* O <caption> é desenhado fora da caixa da tabela: o sr-only vai no contêiner, senão ele vaza na tela. */}
+      <div className="sr-only">
+        <table>
+          <caption>Visitas por dia, últimos {resumo.dias} dias</caption>
+          <thead>
+            <tr>
+              <th scope="col">Dia</th>
+              <th scope="col">Visitas</th>
+              <th scope="col">Visitantes</th>
+            </tr>
+          </thead>
+          <tbody>
+            {dias
+              .filter((d) => d.visitas > 0)
+              .map((d) => (
+                <tr key={d.dia}>
+                  <td>{diaCurto(d.dia)}</td>
+                  <td>{d.visitas}</td>
+                  <td>{d.visitantes}</td>
+                </tr>
+              ))}
+          </tbody>
+        </table>
+      </div>
     </figure>
   )
 }
