@@ -4,6 +4,7 @@ import "./globals.css"
 import { cn } from "@/lib/utils"
 import { site } from "@/content/site"
 import { scriptTema } from "@/components/tema-toggle"
+import { AvisoPrivacidade } from "@/components/aviso-privacidade"
 
 const instrumentSans = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument-sans" })
 const instrumentSerif = Instrument_Serif({
@@ -48,7 +49,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: scriptTema }} />
       </head>
-      <body className="min-h-svh">{children}</body>
+      <body className="min-h-svh">
+        {children}
+        <AvisoPrivacidade />
+      </body>
     </html>
   )
 }

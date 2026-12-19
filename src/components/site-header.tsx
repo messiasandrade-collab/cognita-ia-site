@@ -10,13 +10,19 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/s
 import { site } from "@/content/site"
 import { TemaToggle } from "@/components/tema-toggle"
 import { cn } from "@/lib/utils"
+import { apiConfigurada } from "@/lib/api"
 
+// Novidades e Publicações dependem da API do back-office; sem ela, ficam fora do menu.
 const links = [
   { href: "/#projetos", label: "Projetos" },
-  { href: "/#como-funciona", label: "Como funciona" },
+  ...(apiConfigurada
+    ? [
+        { href: "/novidades", label: "Novidades" },
+        { href: "/publicacoes", label: "Publicações" },
+      ]
+    : []),
   { href: "/#eventos", label: "Eventos" },
   { href: "/#participar", label: "Participar" },
-  { href: "/#parceiros", label: "Parceiros" },
 ]
 
 export function SiteHeader() {
