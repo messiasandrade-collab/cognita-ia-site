@@ -2,7 +2,7 @@
 
 ## Conceito
 
-**Rio Negro.** O laboratório é a noite azul do Rio Negro, onde as ideias acendem. O site é escuro por padrão e tem modo claro (botão de lua e sol no topo). A cor de ação é o açaí (violeta), o estado usa o rio (ciano) e os prêmios usam o tucumã (amarelo).
+**Musgo editorial.** O professor pediu verde para lembrar a nossa região. A paleta junta o verde-musgo da mata com a areia das praias de rio, num tom de revista científica que combina com artigos e DOIs. O site é escuro por padrão e tem modo claro (botão de lua e sol no topo).
 
 Tom de voz: direto, em português simples, falando com qualquer pessoa que tenha uma ideia. O hub nasceu na Fametro, mas é aberto. Sem slogans vazios, sem rótulos decorativos, sem travessões. As regras de texto seguem o [unslop-ui](https://github.com/felipebasurto/unslop-ui).
 
@@ -21,23 +21,24 @@ Uma órbita aberta em forma de C (o laboratório), a semente no centro (a ideia)
 
 | Token | Uso | Escuro | Claro |
 |---|---|---|---|
-| `--noite` | Fundo | `oklch(0.155 0.03 265)` | `oklch(0.975 0.006 250)` |
-| `--mata` | Superfícies e cartões | `oklch(0.205 0.035 265)` | `oklch(0.945 0.012 255)` |
-| `--papel` | Texto principal | `oklch(0.945 0.012 260)` | `oklch(0.2 0.03 265)` |
-| `--acai` | Ações, destaque, foco | `oklch(0.72 0.15 290)` | `oklch(0.5 0.17 290)` |
-| `--rio` | Estado e dados | `oklch(0.82 0.11 210)` | `oklch(0.5 0.1 215)` |
-| `--tucuma` | Prêmios | `oklch(0.84 0.13 80)` | igual |
-| `--igapo` | Profundidade em ilustrações | `oklch(0.38 0.14 285)` | `oklch(0.62 0.13 285)` |
-| `--jenipapo` | Linhas e divisórias | `oklch(0.31 0.035 265)` | `oklch(0.86 0.015 260)` |
-| `--tinta` | Texto sobre cores claras (ex.: tucumã) | `oklch(0.2 0.03 265)` | igual |
+| `--noite` | Fundo | `#14170f` | `#f3f0e4` |
+| `--mata` | Superfícies e cartões | `#1e2318` | `#e8e3d1` |
+| `--papel` | Texto principal | `#ece9dc` | `#262b1c` |
+| `--musgo` | Ações, destaque, foco | `#b5c96a` | `#4f6219` |
+| `--igarape` | Estado e dados | `#8fc5b5` | `#2e6f62` |
+| `--tucuma` | Prêmios | `#e6c06b` | igual |
+| `--varzea` | Profundidade em ilustrações | `#46552a` | `#8a9a5b` |
+| `--jenipapo` | Linhas e divisórias | `#30362a` | `#d6cfb7` |
+| `--tinta` | Texto sobre cores claras (ex.: tucumã) | `#1c2014` | igual |
 
 O modo claro troca os valores em `html.claro`. A classe `.escuro` força o tema escuro num trecho, como no topo das páginas de projeto, que fica sobre uma foto.
 
-As variáveis do shadcn/ui (`--background`, `--primary`, `--border`...) apontam para esses tokens, então todo componente novo já nasce na marca. No Tailwind: `bg-noite`, `text-acai`, `border-rio/40` etc.
+As variáveis do shadcn/ui (`--background`, `--primary`, `--border`...) apontam para esses tokens, então todo componente novo já nasce na marca. No Tailwind: `bg-noite`, `text-musgo`, `border-igarape/40` etc.
 
 Regras:
-- Açaí só em ação (botões, links principais) e em um destaque por tela.
-- Rio só para estado real vindo de dado (ex.: "Comunidade ativa").
+- Musgo só em ação (botões, links principais) e em um destaque por tela.
+- Igarapé só para estado real vindo de dado (ex.: "Comunidade ativa").
+- Menor contraste medido: igarapé sobre mata no tema claro, 4,58:1 (AA).
 - Texto sobre tucumã usa `text-tinta`.
 
 ## Tipografia

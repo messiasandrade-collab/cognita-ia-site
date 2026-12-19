@@ -4,6 +4,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### Alterado
+- Paleta Musgo editorial (verde da região) no lugar da Rio Negro: tokens `musgo`, `igarape` e `varzea`, logo, favicon, imagem de compartilhamento e PDF da marca.
+
 ### Adicionado
 - Site reconstruído em Next.js (export estático) com Tailwind CSS 4, shadcn/ui e Motion.
 - Identidade própria: logo, paleta "noite amazônica", tipografia e página `/marca` com o design system.

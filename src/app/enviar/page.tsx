@@ -16,7 +16,7 @@ export default function Enviar() {
         <div className="mx-auto grid max-w-6xl gap-12 px-6 pt-32 pb-24 md:grid-cols-[0.8fr_1.2fr] md:px-10">
           <div>
             <h1 className="text-5xl leading-[0.95] font-semibold md:text-6xl">
-              Conte sua <span className="font-acento font-normal text-acai italic">ideia</span>
+              Conte sua <span className="font-acento font-normal text-musgo italic">ideia</span>
             </h1>
             <p className="mt-6 max-w-sm text-lg text-muted-foreground">
               A equipe do laboratório lê cada envio e responde por e-mail.

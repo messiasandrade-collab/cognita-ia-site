@@ -34,15 +34,15 @@ function Pessoa({ v }: { v: number }) {
   const luz = 5 + v * 9
   return (
     <g transform={`translate(0 ${sobe})`}>
-      <circle cx="0" cy={-112} r={luz + 10} fill="var(--rio)" opacity="0.15" />
-      <circle cx="0" cy={-112} r={luz} fill="var(--rio)" />
+      <circle cx="0" cy={-112} r={luz + 10} fill="var(--igarape)" opacity="0.15" />
+      <circle cx="0" cy={-112} r={luz} fill="var(--igarape)" />
       <g stroke="var(--papel)" strokeWidth="7" strokeLinecap="round" fill="none">
         <line x1="0" y1="-36" x2="0" y2="0" transform={`rotate(${perna} 0 -36)`} />
         <line x1="0" y1="-36" x2="0" y2="0" transform={`rotate(${-perna} 0 -36)`} />
         <line x1="0" y1="-66" x2="0" y2="-36" />
         <line x1="0" y1="-62" x2="0" y2="-38" transform={`rotate(${braco} 0 -62)`} />
       </g>
-      <rect x="-16" y="-66" width="12" height="22" rx="4" fill="var(--acai)" />
+      <rect x="-16" y="-66" width="12" height="22" rx="4" fill="var(--musgo)" />
       <line x1="0" y1="-62" x2="0" y2="-38" stroke="var(--papel)" strokeWidth="7" strokeLinecap="round" transform={`rotate(${-braco} 0 -62)`} />
       <circle cx="0" cy="-80" r="10" fill="var(--papel)" />
     </g>
@@ -106,7 +106,7 @@ export function Caminhada() {
           <ol className="mt-12 grid gap-8 md:grid-cols-5">
             {etapas.map((e, i) => (
               <li key={e.titulo}>
-                <span className="font-mono text-sm text-acai">{i + 1}</span>
+                <span className="font-mono text-sm text-musgo">{i + 1}</span>
                 <h3 className="mt-2 text-xl font-semibold">{e.titulo}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{e.texto}</p>
               </li>
@@ -139,7 +139,7 @@ export function Caminhada() {
                   exit={{ opacity: 0, y: -20 }}
                   transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <span className="font-mono text-sm text-acai">
+                  <span className="font-mono text-sm text-musgo">
                     Etapa {ativa + 1} de {etapas.length}
                   </span>
                   <h3 className="mt-1 text-3xl font-semibold md:text-4xl">{etapas[ativa].titulo}</h3>
@@ -151,7 +151,7 @@ export function Caminhada() {
 
           <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 max-h-[58svh] w-full overflow-visible" aria-hidden="true">
             <path d={TRILHA} fill="none" stroke="var(--jenipapo)" strokeWidth="3" strokeDasharray="2 12" strokeLinecap="round" />
-            <motion.path d={TRILHA} fill="none" stroke="var(--acai)" strokeWidth="4" strokeLinecap="round" style={{ pathLength: p }} />
+            <motion.path d={TRILHA} fill="none" stroke="var(--musgo)" strokeWidth="4" strokeLinecap="round" style={{ pathLength: p }} />
 
             {etapas.map((e, i) => {
               const m = ponto(i / ultima)
@@ -162,8 +162,8 @@ export function Caminhada() {
                     cx={m.x}
                     cy={m.y}
                     r={feita ? 10 : 7}
-                    fill={feita ? "var(--acai)" : "var(--noite)"}
-                    stroke={feita ? "var(--acai)" : "var(--papel)"}
+                    fill={feita ? "var(--musgo)" : "var(--noite)"}
+                    stroke={feita ? "var(--musgo)" : "var(--papel)"}
                     strokeOpacity={feita ? 1 : 0.4}
                     strokeWidth="2.5"
                     className="duration-150 ease-out [transition-property:r,fill,stroke]"

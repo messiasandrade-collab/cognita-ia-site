@@ -68,7 +68,7 @@ export function LogoAnimado({ className }: { className?: string }) {
           <span
             data-pingo
             aria-hidden="true"
-            className="absolute top-[-0.02em] left-1/2 -ml-[0.11em] block size-[0.22em] rounded-full bg-rio"
+            className="absolute top-[-0.02em] left-1/2 -ml-[0.11em] block size-[0.22em] rounded-full bg-igarape"
           />
         </span>
         ta<span className="font-normal text-muted-foreground">labs</span>
