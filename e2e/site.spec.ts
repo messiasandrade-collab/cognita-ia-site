@@ -29,6 +29,8 @@ test.describe("fluxo do editor", () => {
     const sessao = (await page.context().cookies()).find((c) => c.name === "cognita_sessao")
     expect(sessao?.httpOnly).toBe(true)
 
+    await page.getByRole("link", { name: "Novidades" }).click()
+    await expect(page).toHaveURL(/\/admin\/novidades\/$/)
     await page.getByRole("button", { name: "Nova novidade" }).click()
     await page.getByLabel("Título").fill(titulo)
     await page.getByLabel("Texto").fill("Criado pelo teste ponta a ponta.")
@@ -38,7 +40,7 @@ test.describe("fluxo do editor", () => {
     await page.goto("/novidades/")
     await expect(page.getByRole("link", { name: titulo })).toBeVisible()
 
-    await page.goto("/admin/")
+    await page.goto("/admin/novidades/")
     page.once("dialog", (d) => d.accept())
     const linha = page.getByRole("listitem").filter({ hasText: titulo })
     await linha.getByRole("button", { name: "Apagar" }).click()

@@ -87,7 +87,7 @@ export async function mudarPost(id: string, acao: "publicar" | "despublicar" | "
 
 function atualizarPosts() {
   updateTag(TAGS.posts)
-  revalidatePath(PAINEL)
+  revalidatePath(PAINEL, "layout")
 }
 
 // ---------- Publicações ----------
@@ -117,7 +117,7 @@ export async function registrarPublicacao(dados: DadosPublicacao) {
       esquema: publicacao,
     })
     updateTag(TAGS.publicacoes)
-    revalidatePath(PAINEL)
+    revalidatePath(PAINEL, "layout")
   })
 }
 
@@ -125,7 +125,7 @@ export async function removerPublicacao(id: string) {
   return comUsuario(async ({ token }) => {
     await chamarApi(`/api/admin/publicacoes/${id}`, { metodo: "DELETE", token })
     updateTag(TAGS.publicacoes)
-    revalidatePath(PAINEL)
+    revalidatePath(PAINEL, "layout")
   })
 }
 
@@ -134,7 +134,7 @@ export async function removerPublicacao(id: string) {
 export async function criarUsuario(dados: { nome: string; email: string; senha: string; papel: Papel }) {
   return comUsuario(async ({ token }) => {
     await chamarApi("/api/admin/usuarios", { metodo: "POST", corpo: dados, token, esquema: usuario })
-    revalidatePath(PAINEL)
+    revalidatePath(PAINEL, "layout")
   })
 }
 
@@ -148,7 +148,7 @@ export async function alterarUsuario(idInformado: number, mudanca: { papel: Pape
     } else {
       await chamarApi(`/api/admin/usuarios/${id}`, { metodo: "PUT", corpo: mudanca, token, esquema: usuario })
     }
-    revalidatePath(PAINEL)
+    revalidatePath(PAINEL, "layout")
   })
 }
 
@@ -168,7 +168,7 @@ export async function avaliarEnvio(dados: z.input<typeof avaliacao>) {
   return comUsuario(async ({ token }) => {
     const { id, ...corpo } = avaliacao.parse(dados)
     const salvo = await chamarApi(`/api/admin/envios/${id}`, { metodo: "PATCH", corpo, token, esquema: envio })
-    revalidatePath(PAINEL)
+    revalidatePath(PAINEL, "layout")
     return salvo
   })
 }
@@ -189,7 +189,7 @@ export type DadosEvento = z.input<typeof dadosEvento>
 function atualizarEventos() {
   updateTag(TAGS.eventos)
   revalidatePath("/")
-  revalidatePath(PAINEL)
+  revalidatePath(PAINEL, "layout")
 }
 
 export async function salvarEvento(id: string | null, dados: DadosEvento) {

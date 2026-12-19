@@ -1,9 +1,12 @@
 "use client"
 
 import { useState, useTransition } from "react"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { Textarea } from "@/components/ui/textarea"
 import { Aviso } from "@/components/admin/campos"
+import { TabelaDados, type Coluna } from "@/components/admin/tabela-dados"
 import { avaliarEnvio } from "@/app/admin/actions"
 import { dataCurta } from "@/lib/formato"
 import { cn } from "@/lib/utils"
@@ -19,40 +22,87 @@ const tipos = { IDEIA: "Ideia", PROJETO: "Projeto", PARCERIA: "Parceria" } as co
 
 /** Curadoria do que chega pelo "Enviar ideia": ler, anotar e decidir se o laboratório dá continuidade. */
 export function Envios({ lista }: { lista: Envio[] }) {
-  const [filtro, setFiltro] = useState<StatusEnvio>("NOVO")
-  const visiveis = lista.filter((e) => e.status === filtro)
+  const [filtro, setFiltro] = useState<StatusEnvio | "TODOS">("NOVO")
+  const [abertoId, setAbertoId] = useState<string | null>(null)
+  const visiveis = filtro === "TODOS" ? lista : lista.filter((e) => e.status === filtro)
+  // Pega da lista atual: depois de salvar, o painel recarrega e o detalhe já mostra o novo status.
+  const aberto = lista.find((e) => e.id === abertoId) ?? null
+
+  const colunas: Coluna<Envio>[] = [
+    {
+      titulo: "Envio",
+      celula: (e) => (
+        <button type="button" onClick={() => setAbertoId(e.id)} className="text-left">
+          <span className="block font-medium">{e.titulo}</span>
+          <span className="block text-sm text-muted-foreground">
+            {e.nome}
+            {e.vinculo && ` · ${e.vinculo}`}
+          </span>
+        </button>
+      ),
+    },
+    { titulo: "Tipo", className: "w-28", celula: (e) => tipos[e.tipo] },
+    {
+      titulo: "Status",
+      className: "w-32",
+      celula: (e) => <Badge variant={e.status === "NOVO" ? "default" : "secondary"}>{rotuloStatus[e.status]}</Badge>,
+    },
+    {
+      titulo: "Recebido",
+      className: "w-32 text-muted-foreground",
+      celula: (e) => <span className="font-mono text-xs">{dataCurta(e.recebidoEm)}</span>,
+    },
+  ]
 
   return (
-    <div className="flex flex-col gap-6">
-      <div role="group" aria-label="Filtrar por status" className="flex flex-wrap gap-2">
-        {status.map((s) => {
-          const total = lista.filter((e) => e.status === s.valor).length
-          return (
-            <Button
-              key={s.valor}
-              variant={filtro === s.valor ? "default" : "outline"}
-              aria-pressed={filtro === s.valor}
-              onClick={() => setFiltro(s.valor)}
-              className={cn("rounded-full", filtro !== s.valor && "bg-transparent")}
-            >
-              {s.rotulo} <span className="tabular-nums opacity-70">{total}</span>
-            </Button>
-          )
-        })}
-      </div>
-      {visiveis.length === 0 ? (
-        <p className="text-muted-foreground">Nada aqui por enquanto.</p>
-      ) : (
-        <ul className="flex flex-col gap-4">
-          {visiveis.map((e) => (
-            <li key={e.id}>
-              <CartaoEnvio envio={e} />
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
+    <>
+      <TabelaDados
+        linhas={visiveis}
+        colunas={colunas}
+        chave={(e) => e.id}
+        textoBusca={(e) => `${e.titulo} ${e.nome} ${e.email} ${e.vinculo ?? ""} ${e.descricao}`}
+        rotuloBusca="Buscar por título, pessoa ou e-mail"
+        aoAbrir={(e) => setAbertoId(e.id)}
+        vazio="Nenhum envio com este status."
+        acoes={
+          <div role="group" aria-label="Filtrar por status" className="flex flex-wrap gap-2">
+            {[...status, { valor: "TODOS" as const, rotulo: "Todos" }].map((s) => {
+              const total = s.valor === "TODOS" ? lista.length : lista.filter((e) => e.status === s.valor).length
+              return (
+                <Button
+                  key={s.valor}
+                  variant={filtro === s.valor ? "default" : "outline"}
+                  aria-pressed={filtro === s.valor}
+                  onClick={() => setFiltro(s.valor)}
+                  className={cn("h-10 rounded-full", filtro !== s.valor && "bg-transparent")}
+                >
+                  {s.rotulo} <span className="tabular-nums opacity-70">{total}</span>
+                </Button>
+              )
+            })}
+          </div>
+        }
+      />
+      <Sheet open={aberto !== null} onOpenChange={(v) => !v && setAbertoId(null)}>
+        <SheetContent className="w-full overflow-y-auto sm:max-w-xl">
+          <SheetHeader>
+            <SheetTitle>{aberto?.titulo}</SheetTitle>
+            <SheetDescription>
+              {aberto && `${tipos[aberto.tipo]} recebida em ${dataCurta(aberto.recebidoEm)}`}
+            </SheetDescription>
+          </SheetHeader>
+          <div className="px-4 pb-6">{aberto && <CartaoEnvio key={aberto.id} envio={aberto} />}</div>
+        </SheetContent>
+      </Sheet>
+    </>
   )
+}
+
+const rotuloStatus: Record<StatusEnvio, string> = {
+  NOVO: "Novo",
+  EM_ANALISE: "Em análise",
+  APROVADO: "Aprovado",
+  ARQUIVADO: "Arquivado",
 }
 
 function CartaoEnvio({ envio: e }: { envio: Envio }) {
@@ -69,13 +119,7 @@ function CartaoEnvio({ envio: e }: { envio: Envio }) {
 
   const assunto = encodeURIComponent(`Cognita Labs: ${e.titulo}`)
   return (
-    <article className="flex flex-col gap-4 rounded-2xl border p-6">
-      <header className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="font-heading text-xl font-semibold">{e.titulo}</h3>
-        <p className="text-sm text-muted-foreground">
-          {tipos[e.tipo]} · {dataCurta(e.recebidoEm)}
-        </p>
-      </header>
+    <article className="flex flex-col gap-4">
       <p className="text-sm">
         {e.nome}
         {e.vinculo && <span className="text-muted-foreground"> · {e.vinculo}</span>}
