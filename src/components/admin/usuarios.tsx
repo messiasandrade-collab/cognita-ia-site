@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Switch } from "@/components/ui/switch"
-import { Aviso, Campo } from "@/components/admin/campos"
+import { Aviso, Campo, CampoSelecao } from "@/components/admin/campos"
 import { TabelaDados, type Coluna } from "@/components/admin/tabela-dados"
 import { alterarUsuario, criarUsuario } from "@/app/admin/actions"
 import type { Papel, Usuario } from "@/server/esquemas"
@@ -26,6 +26,7 @@ export function Usuarios({ eu, equipe }: { eu: Usuario; equipe: Usuario[] }) {
   const colunas: Coluna<Usuario>[] = [
     {
       titulo: "Pessoa",
+      ordenar: (u) => u.nome,
       celula: (u) => (
         <div className="min-w-0">
           <p className="font-medium">
@@ -38,22 +39,21 @@ export function Usuarios({ eu, equipe }: { eu: Usuario; equipe: Usuario[] }) {
     {
       titulo: "Papel",
       className: "w-40",
+      ordenar: (u) => u.papel,
       celula: (u) => (
-        <>
-          <label className="sr-only" htmlFor={`papel-${u.id}`}>
-            Papel de {u.nome}
-          </label>
-          <select
-            id={`papel-${u.id}`}
-            value={u.papel}
-            disabled={u.id === eu.id || pendente}
-            onChange={(e) => alterar(u, { papel: e.target.value as Papel })}
-            className="h-9 rounded-md border border-input bg-noite/60 px-2 text-sm disabled:opacity-60"
-          >
-            <option value="EDITOR">Editor</option>
-            <option value="ADMIN">Admin</option>
-          </select>
-        </>
+        <CampoSelecao
+          id={`papel-${u.id}`}
+          rotulo={`Papel de ${u.nome}`}
+          rotuloOculto
+          valor={u.papel}
+          desabilitado={u.id === eu.id || pendente}
+          aoMudar={(papel) => alterar(u, { papel: papel as Papel })}
+          opcoes={[
+            { valor: "EDITOR", rotulo: "Editor" },
+            { valor: "ADMIN", rotulo: "Admin" },
+          ]}
+          className="w-32"
+        />
       ),
     },
     {
@@ -92,6 +92,7 @@ export function Usuarios({ eu, equipe }: { eu: Usuario; equipe: Usuario[] }) {
 
 function NovoUsuario({ aoCriar }: { aoCriar: (texto: string) => void }) {
   const [aberto, setAberto] = useState(false)
+  const [papel, setPapel] = useState<Papel>("EDITOR")
   const [erro, setErro] = useState<string | null>(null)
   const [pendente, iniciar] = useTransition()
 
@@ -103,7 +104,7 @@ function NovoUsuario({ aoCriar }: { aoCriar: (texto: string) => void }) {
         nome: String(d.get("nome")),
         email: String(d.get("email-novo")),
         senha: String(d.get("senha-nova")),
-        papel: d.get("papel") as Papel,
+        papel,
       })
       if (!r.ok) return setErro(r.erro)
       setErro(null)
@@ -136,18 +137,16 @@ function NovoUsuario({ aoCriar }: { aoCriar: (texto: string) => void }) {
             autoComplete="new-password"
             required
           />
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="papel">Papel</Label>
-            <select
-              id="papel"
-              name="papel"
-              defaultValue="EDITOR"
-              className="h-11 rounded-md border border-input bg-noite/60 px-3 text-sm"
-            >
-              <option value="EDITOR">Editor (publica o próprio conteúdo)</option>
-              <option value="ADMIN">Admin (gerencia tudo e todos)</option>
-            </select>
-          </div>
+          <CampoSelecao
+            id="papel"
+            rotulo="Papel"
+            valor={papel}
+            aoMudar={(v) => setPapel(v as Papel)}
+            opcoes={[
+              { valor: "EDITOR", rotulo: "Editor (publica o próprio conteúdo)" },
+              { valor: "ADMIN", rotulo: "Admin (gerencia tudo e todos)" },
+            ]}
+          />
           {erro && (
             <Aviso tipo="erro" titulo="Não foi possível criar">
               {erro}

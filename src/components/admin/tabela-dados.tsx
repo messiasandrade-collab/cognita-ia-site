@@ -1,18 +1,34 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { Search } from "lucide-react"
+import {
+  createPaginatedRowModel,
+  createSortedRowModel,
+  flexRender,
+  rowPaginationFeature,
+  rowSortingFeature,
+  sortFn_alphanumeric,
+  tableFeatures,
+  useTable,
+  type ColumnDef,
+  type RowData,
+  type SortingState,
+} from "@tanstack/react-table"
+import { ArrowDown, ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight, Search } from "lucide-react"
+import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { cn } from "@/lib/utils"
 
-export type Coluna<T> = {
+export type Coluna<T extends RowData> = {
   titulo: string
   celula: (linha: T) => React.ReactNode
+  /** Valor para ordenar pela coluna (clique no cabeçalho). Sem ele, a coluna não ordena. */
+  ordenar?: (linha: T) => string | number
   className?: string
 }
 
-type Props<T> = {
+type Props<T extends RowData> = {
   linhas: T[]
   colunas: Coluna<T>[]
   chave: (linha: T) => string | number
@@ -24,15 +40,26 @@ type Props<T> = {
   vazio?: string
   /** Botões e filtros à direita da busca. */
   acoes?: React.ReactNode
+  porPagina?: number
 }
+
+// Recursos do TanStack Table v9 são opcionais: só ordenação e paginação (a busca é nossa, sem acento).
+const recursos = tableFeatures({
+  rowSortingFeature,
+  rowPaginationFeature,
+  sortedRowModel: createSortedRowModel(),
+  paginatedRowModel: createPaginatedRowModel(),
+  sortFns: { alphanumeric: sortFn_alphanumeric },
+})
 
 const normalizar = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
 
 /**
- * Tabela do painel: colunas declarativas, busca sem acento e linha clicável.
+ * Tabela do painel (TanStack Table + shadcn, no padrão do next-shadcn-dashboard-starter):
+ * colunas declarativas, busca sem acento, ordenação por coluna, paginação e linha clicável.
  * Toda lista que pode crescer (usuários, envios, eventos...) usa esta mesma peça.
  */
-export function TabelaDados<T>({
+export function TabelaDados<T extends RowData>({
   linhas,
   colunas,
   chave,
@@ -41,13 +68,45 @@ export function TabelaDados<T>({
   aoAbrir,
   vazio = "Nada aqui por enquanto.",
   acoes,
+  porPagina = 10,
 }: Props<T>) {
   const [busca, setBusca] = useState("")
-  const visiveis = useMemo(() => {
+  const [ordem, setOrdem] = useState<SortingState>([])
+  const [pagina, setPagina] = useState({ pageIndex: 0, pageSize: porPagina })
+
+  const filtradas = useMemo(() => {
     const termo = normalizar(busca.trim())
     if (!termo || !textoBusca) return linhas
     return linhas.filter((l) => normalizar(textoBusca(l)).includes(termo))
   }, [linhas, busca, textoBusca])
+
+  const definicoes = useMemo<ColumnDef<typeof recursos, T>[]>(
+    () =>
+      colunas.map((c) => ({
+        id: c.titulo,
+        header: c.titulo,
+        accessorFn: (l: T) => (c.ordenar ? c.ordenar(l) : 0),
+        enableSorting: Boolean(c.ordenar),
+        sortFn: "alphanumeric",
+        cell: ({ row }) => c.celula(row.original),
+        meta: { className: c.className },
+      })),
+    [colunas],
+  )
+
+  const tabela = useTable({
+    features: recursos,
+    columns: definicoes,
+    data: filtradas,
+    getRowId: (l) => String(chave(l)),
+    state: { sorting: ordem, pagination: pagina },
+    onSortingChange: setOrdem,
+    onPaginationChange: setPagina,
+    autoResetPageIndex: true,
+  })
+
+  const visiveis = tabela.getRowModel().rows
+  const paginas = tabela.getPageCount()
 
   return (
     <div className="flex flex-col gap-4">
@@ -75,13 +134,40 @@ export function TabelaDados<T>({
       <div className="overflow-hidden rounded-2xl border">
         <Table>
           <TableHeader>
-            <TableRow className="hover:bg-transparent">
-              {colunas.map((c) => (
-                <TableHead key={c.titulo} className={c.className}>
-                  {c.titulo}
-                </TableHead>
-              ))}
-            </TableRow>
+            {tabela.getHeaderGroups().map((grupo) => (
+              <TableRow key={grupo.id} className="hover:bg-transparent">
+                {grupo.headers.map((h) => {
+                  const classe = (h.column.columnDef.meta as { className?: string } | undefined)?.className
+                  const sentido = h.column.getIsSorted()
+                  return (
+                    <TableHead
+                      key={h.id}
+                      className={classe}
+                      aria-sort={sentido === "asc" ? "ascending" : sentido === "desc" ? "descending" : undefined}
+                    >
+                      {h.column.getCanSort() ? (
+                        <button
+                          type="button"
+                          onClick={h.column.getToggleSortingHandler()}
+                          className="-ml-2 inline-flex items-center gap-1 rounded-md px-2 py-1 hover:bg-muted"
+                        >
+                          {flexRender(h.column.columnDef.header, h.getContext())}
+                          {sentido === "asc" ? (
+                            <ArrowUp className="size-3.5" aria-hidden="true" />
+                          ) : sentido === "desc" ? (
+                            <ArrowDown className="size-3.5" aria-hidden="true" />
+                          ) : (
+                            <ArrowUpDown className="size-3.5 opacity-50" aria-hidden="true" />
+                          )}
+                        </button>
+                      ) : (
+                        flexRender(h.column.columnDef.header, h.getContext())
+                      )}
+                    </TableHead>
+                  )
+                })}
+              </TableRow>
+            ))}
           </TableHeader>
           <TableBody>
             {visiveis.length === 0 ? (
@@ -91,15 +177,18 @@ export function TabelaDados<T>({
                 </TableCell>
               </TableRow>
             ) : (
-              visiveis.map((l) => (
+              visiveis.map((linha) => (
                 <TableRow
-                  key={chave(l)}
-                  onClick={aoAbrir ? () => aoAbrir(l) : undefined}
+                  key={linha.id}
+                  onClick={aoAbrir ? () => aoAbrir(linha.original) : undefined}
                   className={cn(aoAbrir && "cursor-pointer")}
                 >
-                  {colunas.map((c) => (
-                    <TableCell key={c.titulo} className={c.className}>
-                      {c.celula(l)}
+                  {linha.getAllCells().map((celula) => (
+                    <TableCell
+                      key={celula.id}
+                      className={(celula.column.columnDef.meta as { className?: string } | undefined)?.className}
+                    >
+                      {flexRender(celula.column.columnDef.cell, celula.getContext())}
                     </TableCell>
                   ))}
                 </TableRow>
@@ -108,10 +197,37 @@ export function TabelaDados<T>({
           </TableBody>
         </Table>
       </div>
-      {busca && visiveis.length > 0 && (
-        <p className="text-sm text-muted-foreground" aria-live="polite">
-          {visiveis.length} de {linhas.length}
-        </p>
+      {(busca || paginas > 1) && filtradas.length > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
+          <p aria-live="polite">{busca ? `${filtradas.length} de ${linhas.length}` : `${linhas.length} no total`}</p>
+          {paginas > 1 && (
+            <div className="flex items-center gap-2">
+              <span className="tabular-nums">
+                Página {pagina.pageIndex + 1} de {paginas}
+              </span>
+              <Button
+                variant="outline"
+                size="icon"
+                className="size-8 bg-transparent"
+                onClick={() => tabela.previousPage()}
+                disabled={!tabela.getCanPreviousPage()}
+                aria-label="Página anterior"
+              >
+                <ChevronLeft />
+              </Button>
+              <Button
+                variant="outline"
+                size="icon"
+                className="size-8 bg-transparent"
+                onClick={() => tabela.nextPage()}
+                disabled={!tabela.getCanNextPage()}
+                aria-label="Próxima página"
+              >
+                <ChevronRight />
+              </Button>
+            </div>
+          )}
+        </div>
       )}
     </div>
   )

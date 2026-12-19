@@ -14,8 +14,10 @@
     "verificar": "npm run lint && npm run format:check && npm test && npm run build"
   },
   "dependencies": {
+    "@tanstack/react-table": "^9.3.1",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
+    "date-fns": "^4.4.0",
     "embla-carousel-auto-scroll": "^8.6.0",
     "embla-carousel-react": "^8.6.0",
     "lucide-react": "^1.91.0",
@@ -23,6 +25,7 @@
     "next": "16.5.1",
     "radix-ui": "^1.8.4",
     "react": "19.3.1",
+    "react-day-picker": "^10.0.3",
     "react-dom": "19.3.1",
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1",

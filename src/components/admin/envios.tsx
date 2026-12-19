@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react"
 import { Badge } from "@/components/ui/badge"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { Textarea } from "@/components/ui/textarea"
@@ -9,7 +10,6 @@ import { Aviso } from "@/components/admin/campos"
 import { TabelaDados, type Coluna } from "@/components/admin/tabela-dados"
 import { avaliarEnvio } from "@/app/admin/actions"
 import { dataCurta } from "@/lib/formato"
-import { cn } from "@/lib/utils"
 import type { Envio, StatusEnvio } from "@/server/esquemas"
 
 const status: { valor: StatusEnvio; rotulo: string }[] = [
@@ -31,6 +31,7 @@ export function Envios({ lista }: { lista: Envio[] }) {
   const colunas: Coluna<Envio>[] = [
     {
       titulo: "Envio",
+      ordenar: (e) => e.titulo,
       celula: (e) => (
         <button type="button" onClick={() => setAbertoId(e.id)} className="text-left">
           <span className="block font-medium">{e.titulo}</span>
@@ -41,14 +42,16 @@ export function Envios({ lista }: { lista: Envio[] }) {
         </button>
       ),
     },
-    { titulo: "Tipo", className: "w-28", celula: (e) => tipos[e.tipo] },
+    { titulo: "Tipo", className: "w-28", ordenar: (e) => tipos[e.tipo], celula: (e) => tipos[e.tipo] },
     {
       titulo: "Status",
+      ordenar: (e) => e.status,
       className: "w-32",
       celula: (e) => <Badge variant={e.status === "NOVO" ? "default" : "secondary"}>{rotuloStatus[e.status]}</Badge>,
     },
     {
       titulo: "Recebido",
+      ordenar: (e) => e.recebidoEm,
       className: "w-32 text-muted-foreground",
       celula: (e) => <span className="font-mono text-xs">{dataCurta(e.recebidoEm)}</span>,
     },
@@ -65,22 +68,23 @@ export function Envios({ lista }: { lista: Envio[] }) {
         aoAbrir={(e) => setAbertoId(e.id)}
         vazio="Nenhum envio com este status."
         acoes={
-          <div role="group" aria-label="Filtrar por status" className="flex flex-wrap gap-2">
+          <ToggleGroup
+            type="single"
+            variant="outline"
+            value={filtro}
+            onValueChange={(v) => v && setFiltro(v as StatusEnvio | "TODOS")}
+            aria-label="Filtrar por status"
+            className="flex-wrap"
+          >
             {[...status, { valor: "TODOS" as const, rotulo: "Todos" }].map((s) => {
               const total = s.valor === "TODOS" ? lista.length : lista.filter((e) => e.status === s.valor).length
               return (
-                <Button
-                  key={s.valor}
-                  variant={filtro === s.valor ? "default" : "outline"}
-                  aria-pressed={filtro === s.valor}
-                  onClick={() => setFiltro(s.valor)}
-                  className={cn("h-10 rounded-full", filtro !== s.valor && "bg-transparent")}
-                >
+                <ToggleGroupItem key={s.valor} value={s.valor} className="h-10 px-3">
                   {s.rotulo} <span className="tabular-nums opacity-70">{total}</span>
-                </Button>
+                </ToggleGroupItem>
               )
             })}
-          </div>
+          </ToggleGroup>
         }
       />
       <Sheet open={aberto !== null} onOpenChange={(v) => !v && setAbertoId(null)}>

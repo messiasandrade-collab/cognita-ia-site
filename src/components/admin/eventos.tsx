@@ -5,7 +5,8 @@ import { useRef, useState, useTransition } from "react"
 import { ImageUp } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
-import { Aviso, Campo, campo } from "@/components/admin/campos"
+import { Aviso, Campo, CampoData, CampoSelecao } from "@/components/admin/campos"
+import { Switch } from "@/components/ui/switch"
 import { enviarImagem, removerEvento, salvarEvento, type DadosEvento } from "@/app/admin/actions"
 import { projetos } from "@/content/site"
 import { CartaoEvento } from "@/components/sections/cartao-evento"
@@ -104,14 +105,7 @@ export function Eventos({ eu, lista }: { eu: Usuario; lista: Evento[] }) {
           required
         />
         <div className="grid gap-5 sm:grid-cols-2">
-          <Campo
-            id="ev-data"
-            rotulo="Data"
-            type="date"
-            value={form.data}
-            onChange={(e) => muda({ data: e.target.value })}
-            required
-          />
+          <CampoData id="ev-data" rotulo="Data" valor={form.data} aoMudar={(data) => muda({ data })} obrigatorio />
           <Campo
             id="ev-local"
             rotulo="Local"
@@ -120,22 +114,13 @@ export function Eventos({ eu, lista }: { eu: Usuario; lista: Evento[] }) {
             onChange={(e) => muda({ local: e.target.value })}
           />
         </div>
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="ev-projeto">Projeto ligado (opcional)</Label>
-          <select
-            id="ev-projeto"
-            value={form.projetoSlug}
-            onChange={(e) => muda({ projetoSlug: e.target.value })}
-            className={cn(campo, "rounded-md border border-input px-3 text-sm")}
-          >
-            <option value="">Nenhum</option>
-            {projetos.map((p) => (
-              <option key={p.slug} value={p.slug}>
-                {p.nome}
-              </option>
-            ))}
-          </select>
-        </div>
+        <CampoSelecao
+          id="ev-projeto"
+          rotulo="Projeto ligado (opcional)"
+          valor={form.projetoSlug}
+          aoMudar={(projetoSlug) => muda({ projetoSlug })}
+          opcoes={[{ valor: "", rotulo: "Nenhum" }, ...projetos.map((p) => ({ valor: p.slug, rotulo: p.nome }))]}
+        />
 
         <fieldset className="flex flex-col gap-3">
           <legend className="mb-2 text-sm font-medium">Foto</legend>
@@ -180,16 +165,10 @@ export function Eventos({ eu, lista }: { eu: Usuario; lista: Evento[] }) {
             />
           )}
         </fieldset>
-
-        <label className="flex items-center gap-3 text-sm">
-          <input
-            type="checkbox"
-            checked={form.publicado}
-            onChange={(e) => muda({ publicado: e.target.checked })}
-            className="size-4 accent-musgo"
-          />
-          Mostrar na galeria da página inicial
-        </label>
+        <div className="flex items-center gap-3">
+          <Switch id="ev-publicado" checked={form.publicado} onCheckedChange={(publicado) => muda({ publicado })} />
+          <Label htmlFor="ev-publicado">Mostrar na galeria da página inicial</Label>
+        </div>
 
         {aviso && <Aviso tipo={aviso.tipo}>{aviso.texto}</Aviso>}
         <div className="flex gap-3">
