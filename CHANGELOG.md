@@ -4,6 +4,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### Adicionado
+- Painel `/admin` integrado à API do back-office: login, novidades em Markdown com prévia, publicações por DOI com busca no Crossref, usuários com papéis (admin e editor) e troca de senha.
+- Páginas `/novidades`, `/novidades/ler` e `/publicacoes`, e as últimas novidades na página inicial.
+- Aviso de privacidade (LGPD) sobre o armazenamento local.
+- `NEXT_PUBLIC_API_URL` no build do GitHub Pages; sem ela, as partes dinâmicas ficam escondidas.
+
 ### Alterado
 - Paleta Musgo editorial (verde da região) no lugar da Rio Negro: tokens `musgo`, `igarape` e `varzea`, logo, favicon, imagem de compartilhamento e PDF da marca.
 

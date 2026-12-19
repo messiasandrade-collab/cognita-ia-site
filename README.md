@@ -35,6 +35,23 @@ O conteúdo fica em arquivos JSON em `src/content/`. Enquanto não existe uma AP
 3. Para fotos de eventos do projeto, adicione itens em `eventos.json` com `"projeto": "<slug>"`.
 4. Abra um pull request. O build roda sozinho; ao entrar na `main`, o site é publicado.
 
+## Back-office (novidades, publicações e painel)
+
+O conteúdo dinâmico vem da API do back-office, em repositório separado (`cognita-labs-api`, Spring Boot). Com a variável de Actions `NEXT_PUBLIC_API_URL` definida (ex.: `https://api.cognita-ia.com`), o build passa a ter:
+
+- `/novidades` e `/novidades/ler?slug=`: posts publicados pela equipe
+- `/publicacoes`: artigos por DOI
+- últimas novidades na página inicial e os dois links no menu
+- `/admin`: painel com login (fora dos buscadores)
+
+Sem a variável, essas partes ficam escondidas e o site funciona como antes. Para testar local:
+
+```bash
+NEXT_PUBLIC_API_URL=http://localhost:8080 npm run dev
+```
+
+Código: `src/lib/api.ts` (cliente e tipos), `src/components/admin/` (painel), `src/components/conteudo/` (páginas públicas).
+
 ## Formulário de envio
 
 A página `/enviar` manda ideias, projetos e propostas de parceria para o e-mail definido em `site.email` usando o [FormSubmit](https://formsubmit.co), sem servidor. No primeiro envio, o FormSubmit manda um e-mail de ativação para esse endereço: é preciso clicar em "Activate" uma vez. `/enviar?tipo=projeto` e `/enviar?tipo=parceria` já abrem com a opção marcada.
