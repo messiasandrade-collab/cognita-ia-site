@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { MenuIcon } from "lucide-react"
+import { MenuIcon, UserRoundIcon } from "lucide-react"
 import { useMotionValueEvent, useScroll } from "motion/react"
 import { LogoAnimado } from "@/components/brand/logo-animado"
 import { Button } from "@/components/ui/button"
@@ -24,6 +24,20 @@ const links = [
   { href: "/#eventos", label: "Eventos" },
   { href: "/#participar", label: "Participar" },
 ]
+
+/** Entrada da equipe no painel. O painel cuida do login. */
+function BotaoEquipe() {
+  return (
+    <Link
+      href="/admin/"
+      aria-label="Área da equipe"
+      title="Área da equipe"
+      className="grid size-9 place-items-center rounded-full border text-papel transition-colors hover:bg-secondary"
+    >
+      <UserRoundIcon className="size-4" aria-hidden="true" />
+    </Link>
+  )
+}
 
 export function SiteHeader() {
   const { scrollY } = useScroll()
@@ -54,6 +68,7 @@ export function SiteHeader() {
             </Link>
           ))}
           <TemaToggle />
+          {apiConfigurada && <BotaoEquipe />}
           <Button asChild size="sm" className="rounded-full px-4">
             <Link href={site.enviarIdeia}>
               Enviar ideia
@@ -63,6 +78,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2 md:hidden">
           <TemaToggle />
+          {apiConfigurada && <BotaoEquipe />}
 
         <Sheet>
           <SheetTrigger asChild>

@@ -50,6 +50,13 @@ Sem a variável, essas partes ficam escondidas e o site funciona como antes. Par
 NEXT_PUBLIC_API_URL=http://localhost:8080 npm run dev
 ```
 
+Para rodar igual à produção (Nginx, 404 do Next):
+
+```bash
+docker build --build-arg NEXT_PUBLIC_API_URL=http://localhost:8080 -t cognita-site .
+docker run -p 8090:8080 cognita-site
+```
+
 Código: `src/lib/api.ts` (cliente e tipos), `src/components/admin/` (painel), `src/components/conteudo/` (páginas públicas).
 
 ## Formulário de envio
