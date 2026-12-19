@@ -10,7 +10,10 @@ function respostaDaApi(status: number, corpo?: unknown) {
 }
 
 describe("chamarApi", () => {
-  afterEach(() => vi.unstubAllGlobals())
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    vi.restoreAllMocks()
+  })
 
   it("valida a resposta com o esquema", async () => {
     respostaDaApi(200, { nome: "Ana" })
@@ -19,7 +22,11 @@ describe("chamarApi", () => {
 
   it("recusa resposta fora do contrato", async () => {
     respostaDaApi(200, { nome: 42 })
-    await expect(chamarApi("/x", { esquema: z.object({ nome: z.string() }) })).rejects.toBeInstanceOf(z.ZodError)
+    vi.spyOn(console, "error").mockImplementation(() => {})
+    await expect(chamarApi("/x", { esquema: z.object({ nome: z.string() }) })).rejects.toMatchObject({
+      status: 502,
+      codigo: "site.api-contrato",
+    })
   })
 
   it("transforma problem+json em ErroApi com a mensagem da API", async () => {
@@ -38,8 +45,15 @@ describe("chamarApi", () => {
   })
 
   it("dá mensagem amigável quando a API está fora do ar", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {})
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("fetch failed")))
     await expect(chamarApi("/x")).rejects.toMatchObject({ status: 503, codigo: "site.api-indisponivel" })
+  })
+
+  it("avisa quando a API demora demais em vez de carregar para sempre", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {})
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new DOMException("timeout", "TimeoutError")))
+    await expect(chamarApi("/x")).rejects.toMatchObject({ status: 504, codigo: "site.api-lenta" })
   })
 
   it("envia o token só no cabeçalho e não usa cache em chamadas autenticadas", async () => {

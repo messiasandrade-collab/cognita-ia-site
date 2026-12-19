@@ -6,8 +6,9 @@ import { z } from "zod"
 export const papel = z.enum(["ADMIN", "EDITOR"])
 export const statusPost = z.enum(["RASCUNHO", "PUBLICADO"])
 
+// Usuário tem id sequencial (número); posts, publicações e eventos usam UUID v7 (texto).
 export const usuario = z.object({
-  id: z.string(),
+  id: z.number(),
   nome: z.string(),
   email: z.string(),
   papel,
@@ -25,7 +26,7 @@ export const post = z.object({
   capaUrl: z.string().nullable(),
   tags: z.array(z.string()),
   status: statusPost,
-  autorId: z.string(),
+  autorId: z.number(),
   criadoEm: z.string(),
   atualizadoEm: z.string(),
   publicadoEm: z.string().nullable(),
@@ -54,6 +55,43 @@ export const metadadosDoi = z.object({
   resumo: z.string().nullable(),
 })
 
+export const evento = z.object({
+  id: z.string(),
+  titulo: z.string(),
+  data: z.string(),
+  local: z.string().nullable(),
+  fotoUrl: z.string().nullable(),
+  fotoAlt: z.string().nullable(),
+  projetoSlug: z.string().nullable(),
+  publicado: z.boolean(),
+  registradoPor: z.number(),
+})
+
+/** Textos personalizados da página inicial (chave → texto). Chave ausente = texto padrão do site. */
+export const textosPagina = z.object({ textos: z.record(z.string(), z.string()) })
+
+export const statusEnvio = z.enum(["NOVO", "EM_ANALISE", "APROVADO", "ARQUIVADO"])
+
+/** Ideia, projeto ou parceria enviada pelo formulário do site (curadoria no painel). */
+export const envio = z.object({
+  id: z.string(),
+  tipo: z.enum(["IDEIA", "PROJETO", "PARCERIA"]),
+  nome: z.string(),
+  email: z.string(),
+  vinculo: z.string().nullable(),
+  titulo: z.string(),
+  descricao: z.string(),
+  estagio: z.string().nullable(),
+  link: z.string().nullable(),
+  status: statusEnvio,
+  nota: z.string().nullable(),
+  avaliadoPor: z.number().nullable(),
+  recebidoEm: z.string(),
+  atualizadoEm: z.string(),
+})
+
+export const imagemEnviada = z.object({ url: z.string() })
+
 /** Erro no formato problem+json (RFC 9457) devolvido pela API. */
 export const problema = z.object({
   status: z.number(),
@@ -68,3 +106,6 @@ export type Post = z.infer<typeof post>
 export type Publicacao = z.infer<typeof publicacao>
 export type MetadadosDoi = z.infer<typeof metadadosDoi>
 export type Pagina<T> = { itens: T[]; pagina: number; tamanho: number; total: number }
+export type Evento = z.infer<typeof evento>
+export type Envio = z.infer<typeof envio>
+export type StatusEnvio = z.infer<typeof statusEnvio>

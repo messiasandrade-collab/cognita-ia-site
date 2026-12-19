@@ -34,7 +34,7 @@ describe("resultado das Server Actions", () => {
 
   it("toda action confere o login antes de agir", async () => {
     vi.mocked(exigirUsuario).mockResolvedValue({
-      usuario: { id: "1", nome: "Ana", email: "a@x.com", papel: "EDITOR", ativo: true },
+      usuario: { id: 1, nome: "Ana", email: "a@x.com", papel: "EDITOR", ativo: true },
       token: "t",
     })
     const fazer = vi.fn().mockResolvedValue("feito")

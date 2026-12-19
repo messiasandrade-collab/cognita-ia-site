@@ -6,12 +6,14 @@ import { Novidades } from "@/components/admin/novidades"
 import { Publicacoes } from "@/components/admin/publicacoes"
 import { Usuarios } from "@/components/admin/usuarios"
 import { Conta } from "@/components/admin/conta"
+import { Envios } from "@/components/admin/envios"
 import { sair } from "@/app/admin/actions"
-import type { Post, Publicacao, Usuario } from "@/server/esquemas"
+import type { Envio, Post, Publicacao, Usuario } from "@/server/esquemas"
 
-type Props = { eu: Usuario; posts: Post[]; publicacoes: Publicacao[]; equipe: Usuario[] }
+type Props = { eu: Usuario; posts: Post[]; publicacoes: Publicacao[]; equipe: Usuario[]; envios: Envio[] }
 
-export function Painel({ eu, posts, publicacoes, equipe }: Props) {
+export function Painel({ eu, posts, publicacoes, equipe, envios }: Props) {
+  const novos = envios.filter((e) => e.status === "NOVO").length
   const admin = eu.papel === "ADMIN"
   return (
     <div className="flex flex-col gap-8">
@@ -28,13 +30,24 @@ export function Painel({ eu, posts, publicacoes, equipe }: Props) {
           </Button>
         </form>
       </div>
-      <Tabs defaultValue="novidades">
+      <Tabs defaultValue={novos > 0 ? "envios" : "novidades"}>
         <TabsList>
+          <TabsTrigger value="envios">
+            Envios
+            {novos > 0 && (
+              <span className="ml-1.5 rounded-full bg-musgo px-1.5 text-xs font-medium text-noite tabular-nums">
+                {novos}
+              </span>
+            )}
+          </TabsTrigger>
           <TabsTrigger value="novidades">Novidades</TabsTrigger>
           <TabsTrigger value="publicacoes">Publicações</TabsTrigger>
           {admin && <TabsTrigger value="usuarios">Usuários</TabsTrigger>}
           <TabsTrigger value="conta">Minha conta</TabsTrigger>
         </TabsList>
+        <TabsContent value="envios" className="pt-8">
+          <Envios lista={envios} />
+        </TabsContent>
         <TabsContent value="novidades" className="pt-8">
           <Novidades eu={eu} posts={posts} />
         </TabsContent>

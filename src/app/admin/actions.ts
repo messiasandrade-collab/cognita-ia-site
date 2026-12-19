@@ -6,7 +6,7 @@ import { z } from "zod"
 import { chamarApi } from "@/server/api"
 import { comUsuario, comoResultado, type Resultado } from "@/server/acao"
 import { TAGS } from "@/server/conteudo"
-import { metadadosDoi, post, publicacao, sessao, usuario, type Papel } from "@/server/esquemas"
+import { envio, metadadosDoi, post, publicacao, sessao, statusEnvio, usuario, type Papel } from "@/server/esquemas"
 import { apagarSessao, criarSessao } from "@/server/sessao"
 
 // Ações do painel. Todas rodam no servidor, falam com a API com o token do cookie HttpOnly
@@ -16,16 +16,20 @@ const PAINEL = "/admin"
 
 // ---------- Sessão ----------
 
-export async function entrar(_anterior: Resultado | null, form: FormData): Promise<Resultado> {
+/** O e-mail volta junto com o erro para o formulário não apagar o que a pessoa digitou. */
+export type ResultadoLogin = Resultado & { email?: string }
+
+export async function entrar(_anterior: ResultadoLogin | null, form: FormData): Promise<ResultadoLogin> {
+  const email = String(form.get("email") ?? "").trim()
   try {
     const s = await chamarApi("/api/auth/login", {
       metodo: "POST",
-      corpo: { email: String(form.get("email") ?? ""), senha: String(form.get("senha") ?? "") },
+      corpo: { email, senha: String(form.get("senha") ?? "") },
       esquema: sessao,
     })
     await criarSessao(s.token, s.expiraEm)
   } catch (e) {
-    return comoResultado(e)
+    return { ...comoResultado(e), email }
   }
   redirect(`${PAINEL}/`)
 }
@@ -121,8 +125,11 @@ export async function criarUsuario(dados: { nome: string; email: string; senha: 
   })
 }
 
-export async function alterarUsuario(id: string, mudanca: { papel: Papel } | { ativo: boolean }) {
+const idUsuario = z.number().int().positive()
+
+export async function alterarUsuario(idInformado: number, mudanca: { papel: Papel } | { ativo: boolean }) {
   return comUsuario(async ({ token }) => {
+    const id = idUsuario.parse(idInformado)
     if ("ativo" in mudanca) {
       await chamarApi(`/api/admin/usuarios/${id}/ativo`, { metodo: "PATCH", corpo: mudanca, token, esquema: usuario })
     } else {
@@ -138,4 +145,17 @@ export async function trocarSenha(novaSenha: string) {
       () => undefined,
     ),
   )
+}
+
+// ---------- Envios do site (curadoria) ----------
+
+const avaliacao = z.object({ id: z.uuid(), status: statusEnvio, nota: z.string().max(2000) })
+
+export async function avaliarEnvio(dados: z.input<typeof avaliacao>) {
+  return comUsuario(async ({ token }) => {
+    const { id, ...corpo } = avaliacao.parse(dados)
+    const salvo = await chamarApi(`/api/admin/envios/${id}`, { metodo: "PATCH", corpo, token, esquema: envio })
+    revalidatePath(PAINEL)
+    return salvo
+  })
 }

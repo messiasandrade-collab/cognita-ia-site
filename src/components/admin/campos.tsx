@@ -1,3 +1,4 @@
+import { CircleAlert, CircleCheck } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
@@ -33,16 +34,35 @@ export function CampoTexto({
   )
 }
 
-export function Aviso({ tipo, children }: { tipo: "erro" | "ok"; children: React.ReactNode }) {
+/** Aviso do painel: título curto em negrito e, abaixo, o que aconteceu ou o que fazer. */
+export function Aviso({
+  tipo,
+  titulo,
+  children,
+}: {
+  tipo: "erro" | "ok"
+  titulo?: string
+  children: React.ReactNode
+}) {
+  const Icone = tipo === "erro" ? CircleAlert : CircleCheck
   return (
-    <p
+    <div
       role={tipo === "erro" ? "alert" : "status"}
       className={cn(
-        "rounded-xl border p-3 text-sm",
-        tipo === "erro" ? "border-destructive/40 bg-destructive/10" : "border-igarape/40 bg-igarape/10",
+        "flex gap-3 rounded-xl border px-4 py-3 text-sm leading-relaxed",
+        tipo === "erro"
+          ? "border-destructive/40 bg-destructive/10 text-foreground"
+          : "border-igarape/40 bg-igarape/10 text-foreground",
       )}
     >
-      {children}
-    </p>
+      <Icone
+        aria-hidden="true"
+        className={cn("mt-0.5 size-4 shrink-0", tipo === "erro" ? "text-destructive" : "text-igarape")}
+      />
+      <div className="flex flex-col gap-0.5">
+        {titulo && <p className="font-medium">{titulo}</p>}
+        <p className={cn(titulo && "text-muted-foreground")}>{children}</p>
+      </div>
+    </div>
   )
 }
