@@ -1,8 +1,10 @@
 import type { Metadata } from "next"
+import type { CSSProperties } from "react"
 import { cookies } from "next/headers"
 import { z } from "zod"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import { TooltipProvider } from "@/components/ui/tooltip"
+import { CabecalhoPainel } from "@/components/admin/cabecalho-painel"
 import { MenuLateral } from "@/components/admin/menu-lateral"
 import { chamarApi } from "@/server/api"
 import { envio } from "@/server/esquemas"
@@ -14,21 +16,30 @@ export const metadata: Metadata = {
 }
 
 // Toda página do painel passa por aqui: sem sessão, exigirUsuario() manda para /admin/entrar/.
-// Cada página ainda chama exigirUsuario() de novo (o layout não protege sozinho: doc de autenticação do Next).
+// Cada página chama exigirUsuario() de novo (o layout não protege sozinho: doc de autenticação do Next).
 export default async function LayoutPainel({ children }: LayoutProps<"/admin">) {
   const { usuario: eu, token } = await exigirUsuario()
-  const [envios, guardado] = await Promise.all([
+  const [novos, guardado] = await Promise.all([
     chamarApi("/api/admin/envios?status=NOVO", { token, esquema: z.array(envio) }).catch(() => []),
     cookies(),
   ])
-  const aberto = guardado.get("sidebar_state")?.value !== "false"
+  // Estado da sidebar (aberta ou só ícones) fica no cookie que o próprio componente grava.
+  const aberta = guardado.get("sidebar_state")?.value !== "false"
 
   return (
     <TooltipProvider>
-      <SidebarProvider defaultOpen={aberto}>
-        <MenuLateral eu={eu} enviosNovos={envios.length} />
-        <SidebarInset>
-          <main className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-6 py-8 md:px-10">{children}</main>
+      {/* Altura fixa: a sidebar fica parada e só o conteúdo rola (padrão do next-shadcn-dashboard-starter). */}
+      <SidebarProvider defaultOpen={aberta} className="h-dvh" style={{ "--sidebar-width": "15rem" } as CSSProperties}>
+        <a
+          href="#conteudo"
+          className="sr-only rounded-md bg-background px-3 py-2 text-sm font-medium focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50"
+        >
+          Pular para o conteúdo
+        </a>
+        <MenuLateral eu={eu} contadores={{ "/admin/envios": novos.length }} />
+        <SidebarInset id="conteudo" tabIndex={-1} className="min-h-0 min-w-0 overflow-hidden outline-none">
+          <CabecalhoPainel />
+          <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto">{children}</div>
         </SidebarInset>
       </SidebarProvider>
     </TooltipProvider>

@@ -2,130 +2,166 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { ChevronsUpDown, ExternalLink, LogOut, UserRound } from "lucide-react"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import {
-  BookOpen,
-  CalendarDays,
-  ExternalLink,
-  Inbox,
-  LayoutDashboard,
-  LayoutTemplate,
-  LogOut,
-  Newspaper,
-  UserRound,
-  Users,
-  type LucideIcon,
-} from "lucide-react"
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
-  SidebarGroupContent,
   SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarRail,
+  useSidebar,
 } from "@/components/ui/sidebar"
-import { Logo } from "@/components/brand/logo"
+import { LogoMark } from "@/components/brand/logo"
+import { itemAtivo, navegacaoPara } from "@/config/navegacao"
 import { sair } from "@/app/admin/actions"
 import type { Usuario } from "@/server/esquemas"
 
-type Item = { titulo: string; href: string; icone: LucideIcon; soAdmin?: boolean; contador?: number }
+// Estilo dos itens fica aqui para ui/sidebar.tsx continuar igual ao do shadcn (padrão do next-shadcn-dashboard-starter):
+// ativo = pílula suave + ícone em musgo; hover é a mesma pílula mais fraca, para não parecer um segundo ativo.
+const item =
+  "text-sidebar-foreground/80 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground data-[active=true]:bg-sidebar-accent data-[active=true]:font-medium data-[active=true]:text-sidebar-foreground [&>svg]:text-sidebar-foreground/60 data-[active=true]:[&>svg]:text-sidebar-primary"
 
-/** Navegação do painel. Para uma seção nova, basta um item aqui e uma pasta em app/admin/(painel). */
-export function MenuLateral({ eu, enviosNovos }: { eu: Usuario; enviosNovos: number }) {
-  const caminho = usePathname().replace(/\/$/, "")
-  const admin = eu.papel === "ADMIN"
+type Props = { eu: Usuario; contadores?: Record<string, number> }
 
-  const grupos: { titulo: string; itens: Item[] }[] = [
-    {
-      titulo: "Laboratório",
-      itens: [
-        { titulo: "Visão geral", href: "/admin", icone: LayoutDashboard },
-        { titulo: "Envios", href: "/admin/envios", icone: Inbox, contador: enviosNovos },
-      ],
-    },
-    {
-      titulo: "Site",
-      itens: [
-        { titulo: "Novidades", href: "/admin/novidades", icone: Newspaper },
-        { titulo: "Publicações", href: "/admin/publicacoes", icone: BookOpen },
-        { titulo: "Eventos", href: "/admin/eventos", icone: CalendarDays },
-        { titulo: "Página inicial", href: "/admin/pagina-inicial", icone: LayoutTemplate, soAdmin: true },
-      ],
-    },
-    {
-      titulo: "Equipe",
-      itens: [
-        { titulo: "Usuários", href: "/admin/usuarios", icone: Users, soAdmin: true },
-        { titulo: "Minha conta", href: "/admin/conta", icone: UserRound },
-      ],
-    },
-  ]
+export function MenuLateral({ eu, contadores = {} }: Props) {
+  const caminho = usePathname()
+  const grupos = navegacaoPara(eu.papel)
+  const ativo = itemAtivo(caminho, grupos)
+  const { isMobile, setOpenMobile } = useSidebar()
+  const fecharNoCelular = () => isMobile && setOpenMobile(false)
 
   return (
-    <Sidebar collapsible="icon">
+    <Sidebar collapsible="icon" variant="inset">
       <SidebarHeader>
-        <Link href="/admin/" className="flex h-10 items-center px-2 group-data-[collapsible=icon]:px-0">
-          <Logo className="[&>span:last-child]:group-data-[collapsible=icon]:hidden" />
-        </Link>
-      </SidebarHeader>
-      <SidebarContent>
-        {grupos.map((g) => {
-          const itens = g.itens.filter((i) => admin || !i.soAdmin)
-          if (itens.length === 0) return null
-          return (
-            <SidebarGroup key={g.titulo}>
-              <SidebarGroupLabel>{g.titulo}</SidebarGroupLabel>
-              <SidebarGroupContent>
-                <SidebarMenu>
-                  {itens.map((i) => {
-                    const ativo = i.href === "/admin" ? caminho === "/admin" : caminho.startsWith(i.href)
-                    return (
-                      <SidebarMenuItem key={i.href}>
-                        <SidebarMenuButton asChild isActive={ativo} tooltip={i.titulo}>
-                          <Link href={`${i.href}/`} aria-current={ativo ? "page" : undefined}>
-                            <i.icone />
-                            <span>{i.titulo}</span>
-                          </Link>
-                        </SidebarMenuButton>
-                        {i.contador ? <SidebarMenuBadge>{i.contador}</SidebarMenuBadge> : null}
-                      </SidebarMenuItem>
-                    )
-                  })}
-                </SidebarMenu>
-              </SidebarGroupContent>
-            </SidebarGroup>
-          )
-        })}
-      </SidebarContent>
-      <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild tooltip="Ver o site">
-              <Link href="/" target="_blank">
-                <ExternalLink />
-                <span>Ver o site</span>
+            <SidebarMenuButton size="lg" asChild tooltip="Cognita Labs">
+              <Link href="/admin/" onClick={fecharNoCelular}>
+                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-noite">
+                  <LogoMark className="size-6! text-papel" />
+                </span>
+                <span className="flex flex-col leading-tight">
+                  <span className="font-heading font-semibold">Cognita Labs</span>
+                  <span className="text-xs text-muted-foreground">Painel</span>
+                </span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
-          <SidebarMenuItem>
-            <form action={sair}>
-              <SidebarMenuButton type="submit" tooltip="Sair">
-                <LogOut />
-                <span>Sair</span>
-              </SidebarMenuButton>
-            </form>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
-            <p className="truncate px-2 pt-2 text-xs text-muted-foreground group-data-[collapsible=icon]:hidden">
-              {eu.nome} · {admin ? "admin" : "editor"}
-            </p>
-          </SidebarMenuItem>
         </SidebarMenu>
+      </SidebarHeader>
+      <SidebarContent>
+        {grupos.map((g) => (
+          <SidebarGroup key={g.titulo}>
+            <SidebarGroupLabel className="group-data-[collapsible=icon]:pointer-events-none">
+              {g.titulo}
+            </SidebarGroupLabel>
+            <SidebarMenu className="gap-0.5">
+              {g.itens.map((i) => {
+                const atual = ativo?.href === i.href
+                const total = contadores[i.href]
+                return (
+                  <SidebarMenuItem key={i.href}>
+                    <SidebarMenuButton asChild isActive={atual} tooltip={i.titulo} className={item}>
+                      <Link href={`${i.href}/`} aria-current={atual ? "page" : undefined} onClick={fecharNoCelular}>
+                        <i.icone />
+                        <span>{i.titulo}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                    {total ? <SidebarMenuBadge aria-label={`${total} novos`}>{total}</SidebarMenuBadge> : null}
+                  </SidebarMenuItem>
+                )
+              })}
+            </SidebarMenu>
+          </SidebarGroup>
+        ))}
+      </SidebarContent>
+      <SidebarFooter>
+        <MenuUsuario eu={eu} />
       </SidebarFooter>
+      <SidebarRail />
     </Sidebar>
+  )
+}
+
+function iniciais(nome: string) {
+  const partes = nome.trim().split(/\s+/)
+  return ((partes[0]?.[0] ?? "") + (partes.length > 1 ? partes[partes.length - 1][0] : "")).toUpperCase()
+}
+
+function MenuUsuario({ eu }: { eu: Usuario }) {
+  const { isMobile } = useSidebar()
+  const avatar = (
+    <Avatar className="size-8 rounded-lg">
+      <AvatarFallback className="rounded-lg bg-musgo/20 text-xs font-medium">{iniciais(eu.nome)}</AvatarFallback>
+    </Avatar>
+  )
+  const identificacao = (
+    <span className="grid flex-1 text-left text-sm leading-tight">
+      <span className="truncate font-medium">{eu.nome}</span>
+      <span className="truncate text-xs text-muted-foreground">{eu.email}</span>
+    </span>
+  )
+
+  return (
+    <SidebarMenu>
+      <SidebarMenuItem>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <SidebarMenuButton size="lg" className="data-[state=open]:bg-sidebar-accent">
+              {avatar}
+              {identificacao}
+              <ChevronsUpDown className="ml-auto" />
+            </SidebarMenuButton>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent
+            className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
+            side={isMobile ? "bottom" : "right"}
+            align="end"
+            sideOffset={4}
+          >
+            <DropdownMenuLabel className="flex items-center gap-2 font-normal">
+              {avatar}
+              {identificacao}
+            </DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuGroup>
+              <DropdownMenuItem asChild>
+                <Link href="/admin/conta/">
+                  <UserRound />
+                  Minha conta
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link href="/" target="_blank">
+                  <ExternalLink />
+                  Ver o site
+                </Link>
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onSelect={() => sair()}>
+              <LogOut />
+              Sair
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </SidebarMenuItem>
+    </SidebarMenu>
   )
 }

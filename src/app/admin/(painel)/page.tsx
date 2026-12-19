@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { z } from "zod"
-import { CabecalhoSecao } from "@/components/admin/cabecalho-secao"
+import { PaginaPainel } from "@/components/admin/pagina-painel"
 import { chamarApi } from "@/server/api"
 import { envio, evento, pagina, post, publicacao } from "@/server/esquemas"
 import { exigirUsuario } from "@/server/sessao"
@@ -23,8 +23,7 @@ export default async function VisaoGeral() {
   ]
 
   return (
-    <>
-      <CabecalhoSecao titulo={`Olá, ${eu.nome.split(" ")[0]}`} descricao="O que está acontecendo no laboratório." />
+    <PaginaPainel titulo={`Olá, ${eu.nome.split(" ")[0]}`} descricao="O que está acontecendo no laboratório.">
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {cartoes.map((c) => (
           <li key={c.titulo}>
@@ -38,6 +37,6 @@ export default async function VisaoGeral() {
           </li>
         ))}
       </ul>
-    </>
+    </PaginaPainel>
   )
 }
