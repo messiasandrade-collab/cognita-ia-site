@@ -31,12 +31,20 @@ export function LogoAnimado({ className }: { className?: string }) {
     ]
     for (const [x, alto] of saltos) {
       await animar(pingo, { scaleY: 0.7, scaleX: 1.25 }, { duration: 0.07 })
-      await animar(pingo, { x, y: [null, alto, "0em"], scaleY: [1.25, 1.1, 1], scaleX: [0.85, 0.95, 1] }, { duration: 0.32, ease: "easeOut" })
+      await animar(
+        pingo,
+        { x, y: [null, alto, "0em"], scaleY: [1.25, 1.1, 1], scaleX: [0.85, 0.95, 1] },
+        { duration: 0.32, ease: "easeOut" },
+      )
     }
     // Pouso em cima do "i": a letra amassa e volta.
     await Promise.all([
       animar(letra, { scaleY: [1, 0.78, 1.06, 1] }, { duration: 0.42, ease }),
-      animar(pingo, { y: ["0em", "0.18em", "-0.06em", "0em"], scaleY: [1, 0.6, 1.1, 1], scaleX: [1, 1.3, 0.95, 1] }, { duration: 0.42, ease }),
+      animar(
+        pingo,
+        { y: ["0em", "0.18em", "-0.06em", "0em"], scaleY: [1, 0.6, 1.1, 1], scaleX: [1, 1.3, 0.95, 1] },
+        { duration: 0.42, ease },
+      ),
     ])
     rodando.current = false
   }
@@ -53,11 +61,7 @@ export function LogoAnimado({ className }: { className?: string }) {
   }, [reduce])
 
   return (
-    <span
-      ref={escopo}
-      onPointerEnter={pular}
-      className={cn("inline-flex items-center gap-2.5 text-papel", className)}
-    >
+    <span ref={escopo} onPointerEnter={pular} className={cn("inline-flex items-center gap-2.5 text-papel", className)}>
       <LogoMark />
       <span className="font-heading text-lg leading-none font-semibold tracking-tight">
         cogn

@@ -26,7 +26,7 @@ export function FormularioEnvio() {
   const daUrl = useSyncExternalStore(
     () => () => {},
     () => new URLSearchParams(window.location.search).get("tipo"),
-    () => null
+    () => null,
   )
   const [escolha, setTipo] = useState<Tipo | null>(null)
   const tipo: Tipo = escolha ?? (daUrl === "projeto" || daUrl === "parceria" ? daUrl : "ideia")
@@ -65,7 +65,11 @@ export function FormularioEnvio() {
         <p className="mt-3 max-w-lg text-muted-foreground">
           A equipe do laboratório vai ler e responder no e-mail que você informou.
         </p>
-        <Button variant="outline" className="mt-8 h-11 rounded-full bg-transparent px-5" onClick={() => setEstado("pronto")}>
+        <Button
+          variant="outline"
+          className="mt-8 h-11 rounded-full bg-transparent px-5"
+          onClick={() => setEstado("pronto")}
+        >
           Enviar outra
         </Button>
       </div>
@@ -82,7 +86,7 @@ export function FormularioEnvio() {
               key={t.valor}
               className={cn(
                 "cursor-pointer rounded-2xl border p-4 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-musgo",
-                tipo === t.valor ? "border-musgo bg-musgo/10" : "hover:border-papel/30"
+                tipo === t.valor ? "border-musgo bg-musgo/10" : "hover:border-papel/30",
               )}
             >
               <input
@@ -107,7 +111,15 @@ export function FormularioEnvio() {
         </div>
         <div className="flex flex-col gap-2">
           <Label htmlFor="email">E-mail</Label>
-          <Input id="email" name="email" type="email" required autoComplete="email" placeholder="voce@email.com" className={campo} />
+          <Input
+            id="email"
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+            placeholder="voce@email.com"
+            className={campo}
+          />
         </div>
         <div className="flex flex-col gap-2 sm:col-span-2">
           <Label htmlFor="vinculo">{parceria ? "Empresa ou instituição" : "Curso e período"}</Label>

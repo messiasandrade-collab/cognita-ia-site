@@ -15,7 +15,10 @@ export const acento = {
 export function StatusBadge({ projeto }: { projeto: Projeto }) {
   const cor = acento[projeto.cor]
   return (
-    <Badge variant="outline" className={cn("h-6 gap-1.5 rounded-full bg-noite/50 px-2.5 font-mono text-[11px]", cor.borda, cor.texto)}>
+    <Badge
+      variant="outline"
+      className={cn("h-6 gap-1.5 rounded-full bg-noite/50 px-2.5 font-mono text-[11px]", cor.borda, cor.texto)}
+    >
       <span aria-hidden="true" className={cn("size-1.5 rounded-full", cor.fundo)} />
       {statusLabel[projeto.status]}
     </Badge>
@@ -30,10 +33,15 @@ function CardProjeto({ projeto, grande }: { projeto: Projeto; grande: boolean })
       className={cn(
         "relative flex overflow-hidden rounded-3xl border bg-card transition-colors duration-150 ease-out",
         cor.hover,
-        grande ? "flex-col md:col-span-6 md:grid md:grid-cols-[1.2fr_1fr]" : "flex-col md:col-span-4"
+        grande ? "flex-col md:col-span-6 md:grid md:grid-cols-[1.2fr_1fr]" : "flex-col md:col-span-4",
       )}
     >
-      <div className={cn("relative overflow-hidden", grande ? "aspect-[4/3] md:aspect-auto md:min-h-[460px]" : "aspect-[16/9]")}>
+      <div
+        className={cn(
+          "relative overflow-hidden",
+          grande ? "aspect-[4/3] md:aspect-auto md:min-h-[460px]" : "aspect-[16/9]",
+        )}
+      >
         <Image
           src={projeto.imagem.src}
           alt={projeto.imagem.alt}
@@ -41,7 +49,10 @@ function CardProjeto({ projeto, grande }: { projeto: Projeto; grande: boolean })
           sizes={grande ? "(min-width: 768px) 60vw, 100vw" : "(min-width: 768px) 66vw, 100vw"}
           className="object-cover"
         />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-card via-card/10 to-transparent md:via-transparent" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-card via-card/10 to-transparent md:via-transparent"
+        />
         {projeto.destaque && (
           <Badge className="absolute top-4 left-4 h-7 rounded-full border-0 bg-tucuma px-3 text-[12px] text-tinta">
             {projeto.destaque}
@@ -54,7 +65,9 @@ function CardProjeto({ projeto, grande }: { projeto: Projeto; grande: boolean })
           <StatusBadge projeto={projeto} />
           <span className="font-mono text-[11px] text-muted-foreground">{projeto.area}</span>
         </div>
-        <h3 className={cn("font-semibold", grande ? "text-3xl md:text-5xl" : "text-2xl md:text-3xl")}>{projeto.nome}</h3>
+        <h3 className={cn("font-semibold", grande ? "text-3xl md:text-5xl" : "text-2xl md:text-3xl")}>
+          {projeto.nome}
+        </h3>
         <p className="text-muted-foreground">{projeto.resumo}</p>
         <ul className="flex flex-wrap gap-2" aria-label="Temas">
           {projeto.tags.map((t) => (
@@ -94,9 +107,7 @@ export function Projetos() {
       <div className="mx-auto max-w-6xl px-6 md:px-10">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <h2 className="text-4xl font-semibold md:text-6xl">Projetos</h2>
-          <p className="max-w-sm text-muted-foreground">
-            O que já saiu do laboratório e das comunidades parceiras.
-          </p>
+          <p className="max-w-sm text-muted-foreground">O que já saiu do laboratório e das comunidades parceiras.</p>
         </div>
 
         <div className="grid gap-5 md:grid-cols-6">

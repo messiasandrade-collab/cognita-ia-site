@@ -1,0 +1,8 @@
+.next
+out
+node_modules
+public
+package-lock.json
+docs/marca/*.pdf
+test-results
+playwright-report
