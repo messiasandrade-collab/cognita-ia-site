@@ -10,17 +10,11 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/s
 import { site } from "@/content/site"
 import { TemaToggle } from "@/components/tema-toggle"
 import { cn } from "@/lib/utils"
-import { apiConfigurada } from "@/lib/api"
 
-// Novidades e Publicações dependem da API do back-office; sem ela, ficam fora do menu.
 const links = [
   { href: "/#projetos", label: "Projetos" },
-  ...(apiConfigurada
-    ? [
-        { href: "/novidades", label: "Novidades" },
-        { href: "/publicacoes", label: "Publicações" },
-      ]
-    : []),
+  { href: "/novidades/", label: "Novidades" },
+  { href: "/publicacoes/", label: "Publicações" },
   { href: "/#eventos", label: "Eventos" },
   { href: "/#participar", label: "Participar" },
 ]
@@ -49,7 +43,7 @@ export function SiteHeader() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300",
         "bg-noite/75 backdrop-blur-md",
-        solid ? "border-border" : "border-transparent"
+        solid ? "border-border" : "border-transparent",
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:px-10">
@@ -68,40 +62,36 @@ export function SiteHeader() {
             </Link>
           ))}
           <TemaToggle />
-          {apiConfigurada && <BotaoEquipe />}
+          <BotaoEquipe />
           <Button asChild size="sm" className="rounded-full px-4">
-            <Link href={site.enviarIdeia}>
-              Enviar ideia
-            </Link>
+            <Link href={site.enviarIdeia}>Enviar ideia</Link>
           </Button>
         </nav>
 
         <div className="flex items-center gap-2 md:hidden">
           <TemaToggle />
-          {apiConfigurada && <BotaoEquipe />}
+          <BotaoEquipe />
 
-        <Sheet>
-          <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="md:hidden" aria-label="Abrir menu">
-              <MenuIcon />
-            </Button>
-          </SheetTrigger>
-          <SheetContent side="right" className="bg-noite">
-            <SheetTitle className="sr-only">Menu</SheetTitle>
-            <nav aria-label="Menu móvel" className="mt-16 flex flex-col gap-6 px-6">
-              {links.map((l) => (
-                <Link key={l.href} href={l.href} className="font-heading text-2xl">
-                  {l.label}
-                </Link>
-              ))}
-              <Button asChild className="mt-4 h-11 rounded-full">
-                <Link href={site.enviarIdeia}>
-                  Enviar ideia
-                </Link>
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon" className="md:hidden" aria-label="Abrir menu">
+                <MenuIcon />
               </Button>
-            </nav>
-          </SheetContent>
-        </Sheet>
+            </SheetTrigger>
+            <SheetContent side="right" className="bg-noite">
+              <SheetTitle className="sr-only">Menu</SheetTitle>
+              <nav aria-label="Menu móvel" className="mt-16 flex flex-col gap-6 px-6">
+                {links.map((l) => (
+                  <Link key={l.href} href={l.href} className="font-heading text-2xl">
+                    {l.label}
+                  </Link>
+                ))}
+                <Button asChild className="mt-4 h-11 rounded-full">
+                  <Link href={site.enviarIdeia}>Enviar ideia</Link>
+                </Button>
+              </nav>
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
     </header>

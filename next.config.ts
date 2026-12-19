@@ -1,12 +1,13 @@
 import type { NextConfig } from "next"
 
-// Export estático para o GitHub Pages. Com trailingSlash, cada página vira pasta/index.html:
-// /admin e /admin/ funcionam em qualquer servidor estático. O endereço antigo /tupa-anhanga.html
-// é um redirecionamento em public/.
+// Servidor Next (standalone) rodando em Docker no Dokploy, ao lado da API (ADR 0001 do site).
+// Necessário para Server Actions, sessão em cookie HttpOnly e páginas renderizadas no servidor.
 const nextConfig: NextConfig = {
-  output: "export",
+  output: "standalone",
   trailingSlash: true,
+  // As imagens do site são arquivos próprios; capas de posts vêm do ImgBB (URL externa, sem otimização).
   images: { unoptimized: true },
+  poweredByHeader: false,
   turbopack: {
     rules: {
       "*.css": {

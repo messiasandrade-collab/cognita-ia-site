@@ -44,7 +44,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="pt-BR"
       suppressHydrationWarning
-      className={cn("antialiased", instrumentSans.variable, instrumentSerif.variable, bricolage.variable, jetbrains.variable)}
+      className={cn(
+        "antialiased",
+        instrumentSans.variable,
+        instrumentSerif.variable,
+        bricolage.variable,
+        jetbrains.variable,
+      )}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: scriptTema }} />

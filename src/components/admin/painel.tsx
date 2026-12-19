@@ -1,70 +1,32 @@
 "use client"
 
-import { useCallback, useState, useSyncExternalStore } from "react"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Login } from "@/components/admin/login"
 import { Novidades } from "@/components/admin/novidades"
 import { Publicacoes } from "@/components/admin/publicacoes"
 import { Usuarios } from "@/components/admin/usuarios"
 import { Conta } from "@/components/admin/conta"
-import { Aviso } from "@/components/admin/campos"
-import { apiConfigurada, salvarSessao, sessaoSalva, type Sessao } from "@/lib/api"
+import { sair } from "@/app/admin/actions"
+import type { Post, Publicacao, Usuario } from "@/server/esquemas"
 
-const nada = () => () => {}
+type Props = { eu: Usuario; posts: Post[]; publicacoes: Publicacao[]; equipe: Usuario[] }
 
-export function Painel() {
-  const salva = useSyncExternalStore(nada, () => JSON.stringify(sessaoSalva()), () => "null")
-  const [sessao, setSessao] = useState<Sessao | null | undefined>(undefined)
-  const atual: Sessao | null = sessao === undefined ? (JSON.parse(salva) as Sessao | null) : sessao
-  const [expirou, setExpirou] = useState(false)
-
-  const sair = useCallback(() => {
-    salvarSessao(null)
-    setSessao(null)
-  }, [])
-
-  const aoExpirar = useCallback(() => {
-    sair()
-    setExpirou(true)
-  }, [sair])
-
-  if (!apiConfigurada) {
-    return <Aviso tipo="erro">O painel ainda não está conectado ao servidor. Configure NEXT_PUBLIC_API_URL no build do site.</Aviso>
-  }
-
-  if (!atual) {
-    return (
-      <div className="flex flex-col gap-6">
-        {expirou && (
-          <div className="mx-auto w-full max-w-sm">
-            <Aviso tipo="erro">Sua sessão expirou. Entre de novo.</Aviso>
-          </div>
-        )}
-        <Login
-          aoEntrar={(s) => {
-            setExpirou(false)
-            setSessao(s)
-          }}
-        />
-      </div>
-    )
-  }
-
-  const admin = atual.usuario.papel === "ADMIN"
-
+export function Painel({ eu, posts, publicacoes, equipe }: Props) {
+  const admin = eu.papel === "ADMIN"
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-4xl font-semibold">Painel</h1>
           <p className="mt-1 text-muted-foreground">
-            {atual.usuario.nome}, {admin ? "admin" : "editor"}
+            {eu.nome}, {admin ? "admin" : "editor"}
           </p>
         </div>
-        <Button variant="outline" className="rounded-full bg-transparent" onClick={sair}>
-          Sair
-        </Button>
+        <form action={sair}>
+          <Button type="submit" variant="outline" className="rounded-full bg-transparent">
+            Sair
+          </Button>
+        </form>
       </div>
       <Tabs defaultValue="novidades">
         <TabsList>
@@ -74,18 +36,18 @@ export function Painel() {
           <TabsTrigger value="conta">Minha conta</TabsTrigger>
         </TabsList>
         <TabsContent value="novidades" className="pt-8">
-          <Novidades sessao={atual} aoExpirar={aoExpirar} />
+          <Novidades eu={eu} posts={posts} />
         </TabsContent>
         <TabsContent value="publicacoes" className="pt-8">
-          <Publicacoes sessao={atual} aoExpirar={aoExpirar} />
+          <Publicacoes lista={publicacoes} />
         </TabsContent>
         {admin && (
           <TabsContent value="usuarios" className="pt-8">
-            <Usuarios sessao={atual} aoExpirar={aoExpirar} />
+            <Usuarios eu={eu} equipe={equipe} />
           </TabsContent>
         )}
         <TabsContent value="conta" className="pt-8">
-          <Conta sessao={atual} />
+          <Conta />
         </TabsContent>
       </Tabs>
     </div>

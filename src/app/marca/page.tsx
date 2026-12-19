@@ -44,8 +44,8 @@ export default function Marca() {
       <main className="mx-auto max-w-6xl px-6 pt-32 pb-16 md:px-10">
         <h1 className="text-5xl font-semibold md:text-7xl">Marca e design system</h1>
         <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-          Referência para quem cria peças, páginas ou projetos com a identidade do Cognita Labs.
-          Os tokens ficam em <code className="font-mono text-papel">src/app/globals.css</code>.
+          Referência para quem cria peças, páginas ou projetos com a identidade do Cognita Labs. Os tokens ficam em{" "}
+          <code className="font-mono text-papel">src/app/globals.css</code>.
         </p>
 
         <Bloco titulo="Logo">
@@ -63,9 +63,8 @@ export default function Marca() {
             </div>
           </div>
           <p className="mt-6 max-w-2xl text-muted-foreground">
-            A órbita aberta em forma de C é o laboratório. A semente no centro é a ideia. A faísca
-            na ponta é o projeto saindo para o mundo. Mantenha um respiro de pelo menos metade da
-            altura do símbolo em volta dele.
+            A órbita aberta em forma de C é o laboratório. A semente no centro é a ideia. A faísca na ponta é o projeto
+            saindo para o mundo. Mantenha um respiro de pelo menos metade da altura do símbolo em volta dele.
           </p>
         </Bloco>
 
@@ -103,10 +102,16 @@ export default function Marca() {
             <Button variant="outline" className="h-11 rounded-full bg-transparent px-5">
               Ação secundária
             </Button>
-            <Badge variant="outline" className="h-6 rounded-full border-musgo/40 px-2.5 font-mono text-[11px] text-musgo">
+            <Badge
+              variant="outline"
+              className="h-6 rounded-full border-musgo/40 px-2.5 font-mono text-[11px] text-musgo"
+            >
               Em desenvolvimento
             </Badge>
-            <Badge variant="outline" className="h-6 rounded-full border-igarape/40 px-2.5 font-mono text-[11px] text-igarape">
+            <Badge
+              variant="outline"
+              className="h-6 rounded-full border-igarape/40 px-2.5 font-mono text-[11px] text-igarape"
+            >
               Comunidade ativa
             </Badge>
           </div>

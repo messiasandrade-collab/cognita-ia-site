@@ -14,7 +14,7 @@ const destinos = ["projetos.", "startups.", "pesquisas.", "comunidades."]
 
 // Fotos reais, sem repetir; a lista é duplicada para o carrossel girar sem buraco.
 const unicas = [...projetos.map((p) => p.imagem), ...eventos.map((e) => e.foto)].filter(
-  (f, i, todas) => todas.findIndex((o) => o.src === f.src) === i
+  (f, i, todas) => todas.findIndex((o) => o.src === f.src) === i,
 )
 const faixa = Array.from({ length: Math.max(2, Math.ceil(9 / unicas.length)) }, () => unicas).flat()
 
@@ -49,7 +49,7 @@ export function Hero() {
   const reduce = useReducedMotion()
   const [emblaRef] = useEmblaCarousel(
     { loop: true, dragFree: true, align: "start" },
-    reduce ? [] : [AutoScroll({ speed: 0.7, startDelay: 600, stopOnInteraction: false, stopOnMouseEnter: true })]
+    reduce ? [] : [AutoScroll({ speed: 0.7, startDelay: 600, stopOnInteraction: false, stopOnMouseEnter: true })],
   )
   // Ao rolar, a faixa sobe um pouco e se endireita, como uma câmera se aproximando.
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] })
@@ -84,8 +84,8 @@ export function Hero() {
           className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between"
         >
           <p className="max-w-xl text-lg text-muted-foreground">
-            O Cognita Labs é um hub de inovação aberto, nascido na Fametro, em Manaus. Sua ideia
-            ganha orientação, equipe e parceiros.
+            O Cognita Labs é um hub de inovação aberto, nascido na Fametro, em Manaus. Sua ideia ganha orientação,
+            equipe e parceiros.
           </p>
           <div className="flex flex-wrap gap-3">
             <Button asChild size="lg" className="h-12 rounded-full px-6 text-base">
@@ -105,7 +105,12 @@ export function Hero() {
         transition={{ duration: 1.2, delay: 0.5 }}
         className="mt-16 md:mt-20"
       >
-        <div ref={emblaRef} className="cursor-grab overflow-hidden active:cursor-grabbing" aria-label="Fotos de projetos e eventos" role="region">
+        <div
+          ref={emblaRef}
+          className="cursor-grab overflow-hidden active:cursor-grabbing"
+          aria-label="Fotos de projetos e eventos"
+          role="region"
+        >
           <div className="-ml-4 flex touch-pan-y">
             {faixa.map((f, i) => (
               <div key={`${f.src}-${i}`} className="min-w-0 shrink-0 basis-[70%] pl-4 sm:basis-[42%] md:basis-[30%]">

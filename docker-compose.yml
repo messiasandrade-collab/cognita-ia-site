@@ -1,0 +1,13 @@
+# Produção no Dokploy (VM Oracle). As variáveis vêm do painel do Dokploy.
+# Domínio e HTTPS: configurados no Dokploy (Traefik), apontando para a porta 3000.
+services:
+  site:
+    image: ghcr.io/messiasandrade-collab/cognita-ia-site:${TAG:-latest}
+    restart: unless-stopped
+    environment:
+      # Endereço da API vista de dentro do servidor (pode ser a rede interna do Dokploy ou https://api.cognita-ia.com).
+      API_URL: ${API_URL}
+      # Chave fixa para as Server Actions continuarem válidas entre deploys/instâncias (doc de self-hosting do Next).
+      NEXT_SERVER_ACTIONS_ENCRYPTION_KEY: ${NEXT_SERVER_ACTIONS_ENCRYPTION_KEY}
+    expose:
+      - "3000"

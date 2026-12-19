@@ -16,7 +16,11 @@ function assinar(avisar: () => void) {
 export const scriptTema = `try{if(localStorage.getItem("tema")==="claro")document.documentElement.classList.add("claro")}catch(e){}`
 
 export function TemaToggle() {
-  const claro = useSyncExternalStore(assinar, () => raiz().classList.contains("claro"), () => false)
+  const claro = useSyncExternalStore(
+    assinar,
+    () => raiz().classList.contains("claro"),
+    () => false,
+  )
 
   function alternar() {
     const novo = !claro
@@ -42,7 +46,11 @@ export function TemaToggle() {
           transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           className="grid place-items-center"
         >
-          {claro ? <SunIcon className="size-4" aria-hidden="true" /> : <MoonIcon className="size-4" aria-hidden="true" />}
+          {claro ? (
+            <SunIcon className="size-4" aria-hidden="true" />
+          ) : (
+            <MoonIcon className="size-4" aria-hidden="true" />
+          )}
         </motion.span>
       </AnimatePresence>
     </button>

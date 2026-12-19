@@ -1,9 +1,9 @@
 # Próximos passos do site (handoff)
 
-O plano completo está em `cognita-labs-api/docs/proximos-passos.md`. Resumo do lado do Next:
+Feito em 19/12/2026: Next com servidor, Server Actions, sessão em cookie HttpOnly, páginas públicas no servidor, Vitest e Playwright, Prettier, Dockerfile oficial da Vercel e pipeline.
 
-1. **Decidir a hospedagem** para usar Server Actions (precisam de servidor Node; o GitHub Pages só serve arquivos estáticos). Recomendado: Next com `output: "standalone"` no Dokploy da VM, junto da API.
-2. **Trocar `src/lib/api.ts` (fetch no navegador) por Server Actions** genéricas em `src/app/**/actions.ts`, com um cliente em `src/server/api.ts` (`server-only`), sessão em cookie `HttpOnly` e validação com `zod`.
-3. **Páginas públicas como Server Components** lendo a API no servidor (`revalidateTag` ao publicar).
-4. **Testes mínimos:** Vitest + Testing Library (componentes e actions com a API simulada) e Playwright no fluxo login → criar → publicar → ver no site.
-5. Consultar a documentação atual do Next (Context7) antes de cada mudança.
+Pendente (detalhes em `cognita-labs-api/docs/proximos-passos.md`):
+
+1. Subir no Dokploy (`docker-compose.yml`) com `API_URL` e `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY`; apontar `cognita-ia.com` para a VM.
+2. Eventos e textos da landing editáveis no painel com prévia ao vivo, upload de imagens pelo ImgBB.
+3. Testes de componentes (Testing Library) quando o painel crescer.

@@ -4,16 +4,30 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### Alterado
+
+- Site passa a rodar como servidor Next (standalone) em Docker no Dokploy, com o Dockerfile oficial da Vercel (ADR 0001).
+- Painel e páginas públicas sem chamadas à API no navegador: camada de dados em `src/server` (server-only, zod), Server Actions e sessão em cookie HttpOnly.
+- `/novidades/[slug]` como rota real, com metadados para compartilhamento.
+
 ### Adicionado
+
+- Testes: Vitest (camada de servidor) e Playwright (login, publicar, ver no site, apagar).
+- Prettier com ordenação de classes do Tailwind, integrado ao ESLint; pipeline com lint, formato, testes, build, imagem multi-arch e deploy.
+
+### Adicionado
+
 - Painel `/admin` integrado à API do back-office: login, novidades em Markdown com prévia, publicações por DOI com busca no Crossref, usuários com papéis (admin e editor) e troca de senha.
 - Páginas `/novidades`, `/novidades/ler` e `/publicacoes`, e as últimas novidades na página inicial.
 - Aviso de privacidade (LGPD) sobre o armazenamento local.
 - `NEXT_PUBLIC_API_URL` no build do GitHub Pages; sem ela, as partes dinâmicas ficam escondidas.
 
 ### Alterado
+
 - Paleta Musgo editorial (verde da região) no lugar da Rio Negro: tokens `musgo`, `igarape` e `varzea`, logo, favicon, imagem de compartilhamento e PDF da marca.
 
 ### Adicionado
+
 - Site reconstruído em Next.js (export estático) com Tailwind CSS 4, shadcn/ui e Motion.
 - Identidade própria: logo, paleta "noite amazônica", tipografia e página `/marca` com o design system.
 - Posicionamento como hub de inovação da Fametro: projetos, "Da ideia ao projeto", públicos, parceiros e chamada para envio de ideias.
@@ -37,12 +51,14 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - PDF da marca e do processo em `docs/marca/`.
 
 ### Alterado
+
 - Página do Tupã Anhangá agora usa o modelo de página de projeto, mantendo o endereço `/tupa-anhanga.html`.
 - Hub posicionado como aberto a qualquer pessoa, não só a estudantes da Fametro.
 - A constelação do hero e a órbita do planeta foram substituídas após revisão do moodboard.
 - Imagens que estavam em base64 dentro do HTML viraram arquivos em `public/img/`.
 
 ### Decisões
+
 - Site escuro por padrão para dar o tom cinematográfico; contraste de texto verificado contra AA.
 - Envio por e-mail (FormSubmit) em vez de issue pública, para ideias de startup não ficarem expostas.
 - Inter substituído por Instrument Sans para fugir da cara de template.

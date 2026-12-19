@@ -5,7 +5,12 @@ import { cn } from "@/lib/utils"
 
 export const campo = "h-11 bg-noite/60"
 
-export function Campo({ id, rotulo, className, ...props }: { id: string; rotulo: string } & React.ComponentProps<typeof Input>) {
+export function Campo({
+  id,
+  rotulo,
+  className,
+  ...props
+}: { id: string; rotulo: string } & React.ComponentProps<typeof Input>) {
   return (
     <div className={cn("flex flex-col gap-2", className)}>
       <Label htmlFor={id}>{rotulo}</Label>
@@ -14,7 +19,12 @@ export function Campo({ id, rotulo, className, ...props }: { id: string; rotulo:
   )
 }
 
-export function CampoTexto({ id, rotulo, className, ...props }: { id: string; rotulo: string } & React.ComponentProps<typeof Textarea>) {
+export function CampoTexto({
+  id,
+  rotulo,
+  className,
+  ...props
+}: { id: string; rotulo: string } & React.ComponentProps<typeof Textarea>) {
   return (
     <div className={cn("flex flex-col gap-2", className)}>
       <Label htmlFor={id}>{rotulo}</Label>
@@ -29,7 +39,7 @@ export function Aviso({ tipo, children }: { tipo: "erro" | "ok"; children: React
       role={tipo === "erro" ? "alert" : "status"}
       className={cn(
         "rounded-xl border p-3 text-sm",
-        tipo === "erro" ? "border-destructive/40 bg-destructive/10" : "border-igarape/40 bg-igarape/10"
+        tipo === "erro" ? "border-destructive/40 bg-destructive/10" : "border-igarape/40 bg-igarape/10",
       )}
     >
       {children}
