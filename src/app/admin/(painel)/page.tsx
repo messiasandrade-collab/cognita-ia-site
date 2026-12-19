@@ -76,9 +76,14 @@ export default async function VisaoGeral() {
           <p className="text-muted-foreground">Não foi possível carregar as estatísticas agora.</p>
         ) : (
           <>
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <Indicador titulo="Visitas" valor={numero(metricas.visitas)} detalhe="páginas vistas" />
-              <Indicador titulo="Visitantes" valor={numero(metricas.visitantes)} detalhe="navegadores diferentes" />
+              <Indicador titulo="Pessoas" valor={numero(metricas.visitantes)} detalhe="navegadores diferentes" />
+              <Indicador
+                titulo="Voltaram"
+                valor={numero(metricas.voltaram)}
+                detalhe={`${numero(metricas.visitantes - metricas.voltaram)} vieram uma vez só`}
+              />
               <Indicador
                 titulo="Aceitaram as estatísticas"
                 valor={taxa === null ? "—" : `${taxa}%`}
@@ -90,6 +95,10 @@ export default async function VisaoGeral() {
               <ListaContagem titulo="Páginas mais vistas" itens={metricas.paginas} />
               <ListaContagem titulo="De onde vieram" itens={metricas.origens} />
               <ListaContagem titulo="Dispositivo" itens={metricas.dispositivos} />
+            </div>
+            <div className="grid gap-4 lg:grid-cols-2">
+              <ListaContagem titulo="Navegador" itens={metricas.navegadores} />
+              <ListaContagem titulo="Sistema" itens={metricas.sistemas} />
             </div>
           </>
         )}

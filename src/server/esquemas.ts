@@ -98,12 +98,15 @@ export const resumoMetricas = z.object({
   dias: z.number(),
   visitas: z.number(),
   visitantes: z.number(),
+  voltaram: z.number(),
   aceitaram: z.number(),
   recusaram: z.number(),
   porDia: z.array(z.object({ dia: z.string(), visitas: z.number(), visitantes: z.number() })),
   paginas: z.array(contagem),
   origens: z.array(contagem),
   dispositivos: z.array(contagem),
+  navegadores: z.array(contagem),
+  sistemas: z.array(contagem),
 })
 
 export const imagemEnviada = z.object({ url: z.string() })
