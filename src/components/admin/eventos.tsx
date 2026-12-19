@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label"
 import { Aviso, Campo, campo } from "@/components/admin/campos"
 import { enviarImagem, removerEvento, salvarEvento, type DadosEvento } from "@/app/admin/actions"
 import { projetos } from "@/content/site"
+import { CartaoEvento } from "@/components/sections/cartao-evento"
 import { diaCurto } from "@/lib/formato"
 import { cn } from "@/lib/utils"
 import type { Evento, Usuario } from "@/server/esquemas"
@@ -203,44 +204,62 @@ export function Eventos({ eu, lista }: { eu: Usuario; lista: Evento[] }) {
         </div>
       </form>
 
-      <section aria-labelledby="ev-lista" className="flex flex-col gap-4">
-        <h2 id="ev-lista" className="text-2xl font-semibold">
-          Eventos
-        </h2>
-        {lista.length === 0 ? (
-          <p className="text-muted-foreground">
-            Nenhum evento cadastrado. Enquanto isso, a galeria mostra os eventos que já estavam no site.
+      <div className="flex flex-col gap-10">
+        <section aria-label="Prévia na galeria" className="flex flex-col gap-3">
+          <p className="text-sm text-muted-foreground">
+            Prévia na galeria{" "}
+            {!form.publicado ? "(oculto: não vai aparecer)" : !form.fotoUrl ? "(sem foto: não vai aparecer)" : ""}
           </p>
-        ) : (
-          <ul className="flex flex-col gap-3">
-            {lista.map((e) => (
-              <li key={e.id} className="flex items-center gap-4 rounded-2xl border p-3">
-                <div className="relative aspect-[16/10] w-24 shrink-0 overflow-hidden rounded-lg bg-noite/60">
-                  {e.fotoUrl && <Image src={e.fotoUrl} alt="" fill sizes="96px" className="object-cover" />}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="truncate font-medium">{e.titulo}</p>
-                  <p className="text-sm text-muted-foreground">
-                    {diaCurto(e.data)}
-                    {e.local && ` · ${e.local}`}
-                    {!e.publicado ? " · oculto" : !e.fotoUrl ? " · sem foto, fora da galeria" : ""}
-                  </p>
-                </div>
-                {podeMexer(e) && (
-                  <div className="flex gap-2">
-                    <Button variant="ghost" size="sm" onClick={() => editar(e)}>
-                      Editar
-                    </Button>
-                    <Button variant="ghost" size="sm" disabled={pendente} onClick={() => remover(e)}>
-                      Remover
-                    </Button>
+          <div className={cn(!(form.publicado && form.fotoUrl) && "opacity-50")}>
+            <CartaoEvento
+              evento={{
+                titulo: form.titulo || "Título do evento",
+                quando: form.data ? diaCurto(form.data) : "data",
+                onde: form.local,
+                foto: { src: form.fotoUrl, alt: form.fotoAlt },
+              }}
+            />
+          </div>
+        </section>
+        <section aria-labelledby="ev-lista" className="flex flex-col gap-4">
+          <h2 id="ev-lista" className="text-2xl font-semibold">
+            Eventos
+          </h2>
+          {lista.length === 0 ? (
+            <p className="text-muted-foreground">
+              Nenhum evento cadastrado. Enquanto isso, a galeria mostra os eventos que já estavam no site.
+            </p>
+          ) : (
+            <ul className="flex flex-col gap-3">
+              {lista.map((e) => (
+                <li key={e.id} className="flex items-center gap-4 rounded-2xl border p-3">
+                  <div className="relative aspect-[16/10] w-24 shrink-0 overflow-hidden rounded-lg bg-noite/60">
+                    {e.fotoUrl && <Image src={e.fotoUrl} alt="" fill sizes="96px" className="object-cover" />}
                   </div>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-medium">{e.titulo}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {diaCurto(e.data)}
+                      {e.local && ` · ${e.local}`}
+                      {!e.publicado ? " · oculto" : !e.fotoUrl ? " · sem foto, fora da galeria" : ""}
+                    </p>
+                  </div>
+                  {podeMexer(e) && (
+                    <div className="flex gap-2">
+                      <Button variant="ghost" size="sm" onClick={() => editar(e)}>
+                        Editar
+                      </Button>
+                      <Button variant="ghost" size="sm" disabled={pendente} onClick={() => remover(e)}>
+                        Remover
+                      </Button>
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </div>
     </div>
   )
 }

@@ -1,6 +1,5 @@
 "use client"
 
-import Image from "next/image"
 import { useCallback, useEffect, useState } from "react"
 import { useReducedMotion } from "motion/react"
 import {
@@ -12,6 +11,7 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel"
 import type { Evento } from "@/content/site"
+import { CartaoEvento } from "@/components/sections/cartao-evento"
 
 // Quanto a foto encolhe ao se afastar do centro.
 const FORCA = 0.42
@@ -60,28 +60,7 @@ export function Galeria({ eventos }: { eventos: Evento[] }) {
         <CarouselContent className="mt-12 -ml-4">
           {eventos.map((e, i) => (
             <CarouselItem key={`${e.foto.src}-${i}`} className="basis-[84%] pl-4 md:basis-[58%]">
-              <figure
-                data-tween
-                className="overflow-hidden rounded-3xl border bg-card transition-[box-shadow] will-change-transform"
-              >
-                <div className="relative aspect-[16/10]">
-                  <Image
-                    src={e.foto.src}
-                    alt={e.foto.alt}
-                    fill
-                    priority={i === 0}
-                    sizes="(min-width: 768px) 58vw, 84vw"
-                    className="object-cover"
-                    draggable={false}
-                  />
-                </div>
-                <figcaption className="flex flex-wrap items-baseline justify-between gap-2 p-5">
-                  <span className="font-medium">{e.titulo}</span>
-                  <span className="font-mono text-xs text-muted-foreground">
-                    {e.quando}, {e.onde}
-                  </span>
-                </figcaption>
-              </figure>
+              <CartaoEvento evento={e} prioridade={i === 0} />
             </CarouselItem>
           ))}
         </CarouselContent>

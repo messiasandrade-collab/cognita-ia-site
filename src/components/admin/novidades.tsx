@@ -16,13 +16,11 @@ type Aviso = { tipo: "erro" | "ok"; texto: string } | null
 export function Novidades({ eu, posts }: { eu: Usuario; posts: Post[] }) {
   const [editando, setEditando] = useState<Post | "novo" | null>(null)
   const [form, setForm] = useState<Form>(vazio)
-  const [previa, setPrevia] = useState(false)
   const [aviso, setAviso] = useState<Aviso>(null)
   const [pendente, iniciar] = useTransition()
 
   function abrir(p: Post | "novo") {
     setEditando(p)
-    setPrevia(false)
     setAviso(null)
     setForm(
       p === "novo"
@@ -75,83 +73,80 @@ export function Novidades({ eu, posts }: { eu: Usuario; posts: Post[] }) {
 
   if (editando) {
     return (
-      <form
-        className="flex flex-col gap-6"
-        onSubmit={(e) => {
-          e.preventDefault()
-          salvar(false)
-        }}
-      >
-        <div className="flex items-center justify-between gap-4">
-          <h2 className="text-2xl font-semibold">{editando === "novo" ? "Nova novidade" : "Editar novidade"}</h2>
-          <Button type="button" variant="ghost" onClick={() => setEditando(null)}>
-            Cancelar
-          </Button>
-        </div>
-        <Campo
-          id="titulo"
-          rotulo="Título"
-          required
-          maxLength={200}
-          value={form.titulo}
-          onChange={(e) => setForm({ ...form, titulo: e.target.value })}
-        />
-        <Campo
-          id="resumo"
-          rotulo="Resumo"
-          maxLength={500}
-          value={form.resumo}
-          onChange={(e) => setForm({ ...form, resumo: e.target.value })}
-        />
-        <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-medium">Texto (Markdown)</span>
-            <Button type="button" variant="ghost" size="sm" onClick={() => setPrevia(!previa)}>
-              {previa ? "Editar texto" : "Ver prévia"}
+      <div className="grid gap-10 xl:grid-cols-2">
+        <form
+          className="flex flex-col gap-6"
+          onSubmit={(e) => {
+            e.preventDefault()
+            salvar(false)
+          }}
+        >
+          <div className="flex items-center justify-between gap-4">
+            <h2 className="text-2xl font-semibold">{editando === "novo" ? "Nova novidade" : "Editar novidade"}</h2>
+            <Button type="button" variant="ghost" onClick={() => setEditando(null)}>
+              Cancelar
             </Button>
           </div>
-          {previa ? (
-            <div className="min-h-64 rounded-xl border p-6">
-              <Markdown texto={form.corpo || "Nada escrito ainda."} />
-            </div>
-          ) : (
-            <CampoTexto
-              id="corpo"
-              rotulo="Texto"
-              className="[&>label]:sr-only"
-              rows={14}
-              value={form.corpo}
-              onChange={(e) => setForm({ ...form, corpo: e.target.value })}
+          <Campo
+            id="titulo"
+            rotulo="Título"
+            required
+            maxLength={200}
+            value={form.titulo}
+            onChange={(e) => setForm({ ...form, titulo: e.target.value })}
+          />
+          <Campo
+            id="resumo"
+            rotulo="Resumo"
+            maxLength={500}
+            value={form.resumo}
+            onChange={(e) => setForm({ ...form, resumo: e.target.value })}
+          />
+          <CampoTexto
+            id="corpo"
+            rotulo="Texto"
+            rows={14}
+            className="[&_textarea]:min-h-72"
+            value={form.corpo}
+            onChange={(e) => setForm({ ...form, corpo: e.target.value })}
+          />
+          <p className="-mt-4 text-xs text-muted-foreground">
+            Markdown: **negrito**, *itálico*, ## subtítulo, - lista, [link](https://...).
+          </p>
+          <div className="grid gap-6 md:grid-cols-2">
+            <Campo
+              id="capa"
+              rotulo="Imagem de capa (URL, opcional)"
+              type="url"
+              placeholder="https://"
+              value={form.capaUrl}
+              onChange={(e) => setForm({ ...form, capaUrl: e.target.value })}
             />
-          )}
-        </div>
-        <div className="grid gap-6 md:grid-cols-2">
-          <Campo
-            id="capa"
-            rotulo="Imagem de capa (URL, opcional)"
-            type="url"
-            placeholder="https://"
-            value={form.capaUrl}
-            onChange={(e) => setForm({ ...form, capaUrl: e.target.value })}
-          />
-          <Campo
-            id="tags"
-            rotulo="Temas, separados por vírgula"
-            placeholder="eventos, vagas"
-            value={form.tags}
-            onChange={(e) => setForm({ ...form, tags: e.target.value })}
-          />
-        </div>
-        {aviso && <Aviso tipo={aviso.tipo}>{aviso.texto}</Aviso>}
-        <div className="flex flex-wrap gap-3">
-          <Button type="submit" variant="outline" disabled={pendente} className="h-11 rounded-full bg-transparent px-5">
-            Salvar rascunho
-          </Button>
-          <Button type="button" disabled={pendente} className="h-11 rounded-full px-5" onClick={() => salvar(true)}>
-            {pendente ? "Salvando..." : "Salvar e publicar"}
-          </Button>
-        </div>
-      </form>
+            <Campo
+              id="tags"
+              rotulo="Temas, separados por vírgula"
+              placeholder="eventos, vagas"
+              value={form.tags}
+              onChange={(e) => setForm({ ...form, tags: e.target.value })}
+            />
+          </div>
+          {aviso && <Aviso tipo={aviso.tipo}>{aviso.texto}</Aviso>}
+          <div className="flex flex-wrap gap-3">
+            <Button
+              type="submit"
+              variant="outline"
+              disabled={pendente}
+              className="h-11 rounded-full bg-transparent px-5"
+            >
+              Salvar rascunho
+            </Button>
+            <Button type="button" disabled={pendente} className="h-11 rounded-full px-5" onClick={() => salvar(true)}>
+              {pendente ? "Salvando..." : "Salvar e publicar"}
+            </Button>
+          </div>
+        </form>
+        <PreviaPost form={form} />
+      </div>
     )
   }
 
@@ -229,5 +224,36 @@ export function Novidades({ eu, posts }: { eu: Usuario; posts: Post[] }) {
         </ul>
       )}
     </div>
+  )
+}
+
+/** Prévia ao lado do editor, no mesmo formato da página /novidades/[slug]. */
+function PreviaPost({ form }: { form: Form }) {
+  const tags = form.tags
+    .split(",")
+    .map((t) => t.trim())
+    .filter(Boolean)
+  return (
+    <section aria-label="Prévia da novidade" className="flex flex-col gap-3 xl:sticky xl:top-4 xl:self-start">
+      <p className="text-sm text-muted-foreground">Prévia</p>
+      <article className="flex max-h-[80vh] flex-col gap-5 overflow-y-auto rounded-3xl border bg-background p-8">
+        {tags.length > 0 && (
+          <div className="flex flex-wrap gap-2">
+            {tags.map((t) => (
+              <Badge key={t} variant="outline" className="font-mono text-[11px]">
+                {t}
+              </Badge>
+            ))}
+          </div>
+        )}
+        <h1 className="text-4xl leading-tight font-semibold">{form.titulo || "Título da novidade"}</h1>
+        {form.resumo && <p className="text-lg text-muted-foreground">{form.resumo}</p>}
+        {/^https:\/\//.test(form.capaUrl) && (
+          // eslint-disable-next-line @next/next/no-img-element -- prévia de URL externa ainda não salva
+          <img src={form.capaUrl} alt="" className="aspect-[16/9] w-full rounded-2xl border object-cover" />
+        )}
+        <Markdown texto={form.corpo || "O texto aparece aqui enquanto você escreve."} />
+      </article>
+    </section>
   )
 }
