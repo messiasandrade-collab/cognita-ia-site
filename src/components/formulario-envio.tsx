@@ -60,7 +60,7 @@ export function FormularioEnvio() {
 
   if (estado === "enviado") {
     return (
-      <div role="status" className="rounded-3xl border border-rio/40 bg-rio/5 p-10">
+      <div role="status" className="rounded-3xl border border-igarape/40 bg-igarape/5 p-10">
         <h2 className="text-3xl font-semibold">Recebemos seu envio.</h2>
         <p className="mt-3 max-w-lg text-muted-foreground">
           A equipe do laboratório vai ler e responder no e-mail que você informou.
@@ -81,8 +81,8 @@ export function FormularioEnvio() {
             <label
               key={t.valor}
               className={cn(
-                "cursor-pointer rounded-2xl border p-4 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-acai",
-                tipo === t.valor ? "border-acai bg-acai/10" : "hover:border-papel/30"
+                "cursor-pointer rounded-2xl border p-4 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-musgo",
+                tipo === t.valor ? "border-musgo bg-musgo/10" : "hover:border-papel/30"
               )}
             >
               <input

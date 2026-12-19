@@ -20,13 +20,13 @@ export function Chamada() {
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 flex translate-y-1/2 justify-center">
         <motion.div
           style={{ scale: escala, opacity: brilho }}
-          className="size-[min(160vw,1400px)] rounded-full bg-[radial-gradient(circle,color-mix(in_oklch,var(--rio)_55%,transparent)_0%,color-mix(in_oklch,var(--acai)_35%,transparent)_30%,transparent_65%)]"
+          className="size-[min(160vw,1400px)] rounded-full bg-[radial-gradient(circle,color-mix(in_oklch,var(--igarape)_55%,transparent)_0%,color-mix(in_oklch,var(--musgo)_35%,transparent)_30%,transparent_65%)]"
         />
       </div>
       <motion.div
         aria-hidden="true"
         style={{ scale: nucleo, opacity: brilho }}
-        className="absolute bottom-0 left-1/2 -z-10 size-28 -translate-x-1/2 translate-y-1/2 rounded-full bg-rio blur-2xl"
+        className="absolute bottom-0 left-1/2 -z-10 size-28 -translate-x-1/2 translate-y-1/2 rounded-full bg-igarape blur-2xl"
       />
       <div className="mx-auto max-w-4xl px-6 text-center md:px-10">
         <h2 className="text-5xl leading-[0.95] font-semibold md:text-7xl">Tem uma ideia fora da curva?</h2>

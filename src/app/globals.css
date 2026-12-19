@@ -32,11 +32,11 @@
   --color-noite: var(--noite);
   --color-mata: var(--mata);
   --color-papel: var(--papel);
-  --color-rio: var(--rio);
+  --color-igarape: var(--igarape);
   --color-jenipapo: var(--jenipapo);
   --color-tucuma: var(--tucuma);
-  --color-acai: var(--acai);
-  --color-igapo: var(--igapo);
+  --color-musgo: var(--musgo);
+  --color-varzea: var(--varzea);
   --color-tinta: var(--tinta);
 
   --radius-sm: calc(var(--radius) * 0.6);
@@ -51,49 +51,49 @@
 }
 
 /*
- * Tokens de marca, paleta Rio Negro. Escuro por padrão; html.claro liga o modo claro.
- * noite: fundo; mata: superfícies; papel: texto; açaí: ação; rio: estado e dados;
- * tucumã: prêmios; igapó: profundidade em ilustrações; jenipapo: linhas; tinta: texto sobre cores claras.
+ * Tokens de marca, paleta Musgo editorial (verde da região). Escuro por padrão; html.claro liga o modo claro.
+ * noite: fundo; mata: superfícies; papel: texto; musgo: ação; igarapé: estado e dados;
+ * tucumã: prêmios; várzea: profundidade em ilustrações; jenipapo: linhas; tinta: texto sobre cores claras.
  * .escuro força o tema escuro num trecho (ex.: hero do Tupã sobre a floresta).
  */
 :root,
 .escuro {
-  --noite: oklch(0.155 0.03 265);
-  --mata: oklch(0.205 0.035 265);
-  --papel: oklch(0.945 0.012 260);
-  --acai: oklch(0.72 0.15 290);
-  --rio: oklch(0.82 0.11 210);
-  --tucuma: oklch(0.84 0.13 80);
-  --igapo: oklch(0.38 0.14 285);
-  --jenipapo: oklch(0.31 0.035 265);
-  --tinta: oklch(0.2 0.03 265);
-  --muted-foreground: oklch(0.76 0.025 260);
-  --secondary: oklch(0.26 0.035 265);
-  --muted: oklch(0.24 0.035 265);
+  --noite: #14170f;
+  --mata: #1e2318;
+  --papel: #ece9dc;
+  --musgo: #b5c96a;
+  --igarape: #8fc5b5;
+  --tucuma: #e6c06b;
+  --varzea: #46552a;
+  --jenipapo: #30362a;
+  --tinta: #1c2014;
+  --muted-foreground: #b3b09e;
+  --secondary: #262c1e;
+  --muted: #232820;
 }
 
 html.claro {
-  --noite: oklch(0.975 0.006 250);
-  --mata: oklch(0.945 0.012 255);
-  --papel: oklch(0.2 0.03 265);
-  --acai: oklch(0.5 0.17 290);
-  --rio: oklch(0.5 0.1 215);
-  --igapo: oklch(0.62 0.13 285);
-  --jenipapo: oklch(0.86 0.015 260);
-  --muted-foreground: oklch(0.44 0.03 262);
-  --secondary: oklch(0.92 0.014 258);
-  --muted: oklch(0.93 0.012 258);
+  --noite: #f3f0e4;
+  --mata: #e8e3d1;
+  --papel: #262b1c;
+  --musgo: #4f6219;
+  --igarape: #2e6f62;
+  --varzea: #8a9a5b;
+  --jenipapo: #d6cfb7;
+  --muted-foreground: #585b48;
+  --secondary: #e4dfcb;
+  --muted: #e9e4d2;
   color-scheme: light;
 }
 
 html.claro .escuro {
-  --noite: oklch(0.155 0.03 265);
-  --mata: oklch(0.205 0.035 265);
-  --papel: oklch(0.945 0.012 260);
-  --acai: oklch(0.72 0.15 290);
-  --rio: oklch(0.82 0.11 210);
-  --jenipapo: oklch(0.31 0.035 265);
-  --muted-foreground: oklch(0.76 0.025 260);
+  --noite: #14170f;
+  --mata: #1e2318;
+  --papel: #ece9dc;
+  --musgo: #b5c96a;
+  --igarape: #8fc5b5;
+  --jenipapo: #30362a;
+  --muted-foreground: #b3b09e;
   color-scheme: dark;
 }
 
@@ -106,7 +106,7 @@ html.claro {
   --card-foreground: var(--papel);
   --popover: var(--mata);
   --popover-foreground: var(--papel);
-  --primary: var(--acai);
+  --primary: var(--musgo);
   --primary-foreground: var(--noite);
   --secondary-foreground: var(--papel);
   --accent: var(--secondary);
@@ -114,7 +114,7 @@ html.claro {
   --destructive: oklch(0.65 0.2 22);
   --border: color-mix(in oklch, var(--papel) 13%, transparent);
   --input: color-mix(in oklch, var(--papel) 18%, transparent);
-  --ring: var(--acai);
+  --ring: var(--musgo);
   --radius: 0.75rem;
 }
 
@@ -143,14 +143,14 @@ html.claro {
     text-wrap: pretty;
   }
   ::selection {
-    background: var(--acai);
+    background: var(--musgo);
     color: var(--noite);
   }
   button:not(:disabled), [role="button"]:not(:disabled) {
     cursor: pointer;
   }
   :focus-visible {
-    outline: 2px solid var(--acai);
+    outline: 2px solid var(--musgo);
     outline-offset: 3px;
   }
 }

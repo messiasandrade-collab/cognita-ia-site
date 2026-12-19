@@ -14,10 +14,10 @@ const cores = [
   { nome: "Noite", token: "--noite", uso: "Fundo do site" },
   { nome: "Mata", token: "--mata", uso: "Superfícies e cartões" },
   { nome: "Papel", token: "--papel", uso: "Texto principal" },
-  { nome: "Açaí", token: "--acai", uso: "Ações e destaque" },
-  { nome: "Rio", token: "--rio", uso: "Estado e dados" },
+  { nome: "Musgo", token: "--musgo", uso: "Ações e destaque" },
+  { nome: "Igarapé", token: "--igarape", uso: "Estado e dados" },
   { nome: "Tucumã", token: "--tucuma", uso: "Prêmios" },
-  { nome: "Igapó", token: "--igapo", uso: "Profundidade" },
+  { nome: "Várzea", token: "--varzea", uso: "Profundidade" },
   { nome: "Jenipapo", token: "--jenipapo", uso: "Linhas e divisórias" },
 ]
 
@@ -58,7 +58,7 @@ export default function Marca() {
                 <LogoMark className="size-12" />
               </span>
             </div>
-            <div className="grid aspect-video place-items-center rounded-2xl border bg-acai text-noite">
+            <div className="grid aspect-video place-items-center rounded-2xl border bg-musgo text-noite">
               <LogoMark className="size-12 [&_circle]:fill-noite" />
             </div>
           </div>
@@ -103,10 +103,10 @@ export default function Marca() {
             <Button variant="outline" className="h-11 rounded-full bg-transparent px-5">
               Ação secundária
             </Button>
-            <Badge variant="outline" className="h-6 rounded-full border-acai/40 px-2.5 font-mono text-[11px] text-acai">
+            <Badge variant="outline" className="h-6 rounded-full border-musgo/40 px-2.5 font-mono text-[11px] text-musgo">
               Em desenvolvimento
             </Badge>
-            <Badge variant="outline" className="h-6 rounded-full border-rio/40 px-2.5 font-mono text-[11px] text-rio">
+            <Badge variant="outline" className="h-6 rounded-full border-igarape/40 px-2.5 font-mono text-[11px] text-igarape">
               Comunidade ativa
             </Badge>
           </div>

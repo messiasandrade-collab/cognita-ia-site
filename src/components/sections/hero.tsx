@@ -35,7 +35,7 @@ function Destino({ reduce }: { reduce: boolean | null }) {
           animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
           exit={{ y: "-100%", opacity: 0, filter: "blur(6px)" }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="col-start-1 row-start-1 font-acento font-normal text-acai italic"
+          className="col-start-1 row-start-1 font-acento font-normal text-musgo italic"
         >
           {destinos[i]}
         </motion.span>

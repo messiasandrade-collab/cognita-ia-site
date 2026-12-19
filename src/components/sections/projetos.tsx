@@ -7,8 +7,8 @@ import { cn } from "@/lib/utils"
 
 // Classes estáticas por cor para o Tailwind encontrar no build.
 export const acento = {
-  acai: { texto: "text-acai", borda: "border-acai/40", fundo: "bg-acai", hover: "hover:border-acai/60" },
-  rio: { texto: "text-rio", borda: "border-rio/40", fundo: "bg-rio", hover: "hover:border-rio/60" },
+  musgo: { texto: "text-musgo", borda: "border-musgo/40", fundo: "bg-musgo", hover: "hover:border-musgo/60" },
+  igarape: { texto: "text-igarape", borda: "border-igarape/40", fundo: "bg-igarape", hover: "hover:border-igarape/60" },
   tucuma: { texto: "text-tucuma", borda: "border-tucuma/40", fundo: "bg-tucuma", hover: "hover:border-tucuma/60" },
 }
 
@@ -106,7 +106,7 @@ export function Projetos() {
 
           <Link
             href={site.enviarIdeia}
-            className="flex flex-col justify-between gap-8 rounded-3xl border border-dashed border-papel/25 p-7 transition-colors duration-150 ease-out hover:border-acai hover:bg-acai/5 md:col-span-2 md:p-8"
+            className="flex flex-col justify-between gap-8 rounded-3xl border border-dashed border-papel/25 p-7 transition-colors duration-150 ease-out hover:border-musgo hover:bg-musgo/5 md:col-span-2 md:p-8"
           >
             <div>
               <h3 className="text-2xl font-semibold md:text-3xl">O próximo pode ser o seu.</h3>

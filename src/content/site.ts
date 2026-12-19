@@ -36,7 +36,7 @@ export type Projeto = {
   destaque?: string
   tags: string[]
   // Cor de acento do projeto: um dos tokens da paleta.
-  cor: "acai" | "rio" | "tucuma"
+  cor: "musgo" | "igarape" | "tucuma"
   imagem: { src: string; alt: string }
   // Fundo do topo da página do projeto. Sem ele, usa a imagem.
   capa?: string
