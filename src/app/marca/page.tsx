@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
-import { Logo, LogoCompleto, LogoMark } from "@/components/brand/logo"
+import { Logo, LogoMark } from "@/components/brand/logo"
+import { LogoMontando } from "@/components/brand/logo-montando"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 
@@ -58,7 +59,10 @@ export default function Marca() {
         <Bloco titulo="Logo">
           <div className="grid gap-6 md:grid-cols-3">
             <div className="grid aspect-video place-items-center rounded-2xl border bg-noite text-papel">
-              <LogoCompleto className="size-36" title="Símbolo Cognita Labs, versão completa" />
+              <LogoMontando
+                className="size-36 cursor-pointer"
+                title="Símbolo Cognita Labs se montando (clique para repetir)"
+              />
             </div>
             <div className="grid aspect-video place-items-center rounded-2xl border bg-noite">
               <Logo className="scale-150" />

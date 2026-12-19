@@ -40,32 +40,46 @@ export function LogoMark(props: Props) {
   )
 }
 
+/** Traços da versão completa, na ordem em que a logo se monta (usados também pelo LogoMontando). */
+export const simboloCompleto = {
+  cerebro: "M36 9C30 6 23 8 21 13C15 12 10 17 11 23C6 26 6 34 10 38C8 44 12 50 18 50C21 55 28 57 36 55",
+  letra: "M43.1 23.6A11 11 0 1 0 43.1 40.4",
+  sinapses: [
+    { traco: "M26.5 26.5L21.5 23.6", no: [20.2, 22.9] },
+    { traco: "M25 32H19.5", no: [18, 32] },
+    { traco: "M26.5 37.5L21.5 40.4", no: [20.2, 41.1] },
+  ],
+  trilhas: [
+    { traco: "M36 9H45L49 13H52.5", fim: [55.6, 13], tipo: "faisca" },
+    { traco: "M43.1 23.6L46 20.7H50", fim: [52.6, 20.7], tipo: "no" },
+    { traco: "M43.1 40.4L46 43.3H50", fim: [52.6, 43.3], tipo: "no" },
+    { traco: "M36 55H45L49 51H52.5", fim: [55.6, 51], tipo: "anel" },
+  ],
+  semente: [36, 32],
+} as const
+
 /** Versão completa, com sinapses e trilhas: para 64 px ou mais (página da marca, materiais, redes). */
 export function LogoCompleto(props: Props) {
+  const s = simboloCompleto
   return (
     <Svg {...props}>
-      <path
-        d="M36 9C30 6 23 8 21 13C15 12 10 17 11 23C6 26 6 34 10 38C8 44 12 50 18 50C21 55 28 57 36 55"
-        stroke="currentColor"
-        strokeWidth="3.4"
-      />
-      <path d="M43.1 23.6A11 11 0 1 0 43.1 40.4" stroke="currentColor" strokeWidth="3.4" />
+      <path d={s.cerebro} stroke="currentColor" strokeWidth="3.4" />
+      <path d={s.letra} stroke="currentColor" strokeWidth="3.4" />
       <g stroke="var(--musgo)" strokeWidth="2.2">
-        <path d="M26.5 26.5L21.5 23.6" />
-        <path d="M25 32H19.5" />
-        <path d="M26.5 37.5L21.5 40.4" />
-        <path d="M36 9H45L49 13H52.5" />
-        <path d="M36 55H45L49 51H52.5" />
-        <path d="M43.1 23.6L46 20.7H50" />
-        <path d="M43.1 40.4L46 43.3H50" />
+        {[...s.sinapses, ...s.trilhas].map((t) => (
+          <path key={t.traco} d={t.traco} />
+        ))}
       </g>
       <g fill="var(--musgo)">
-        <circle cx="20.2" cy="22.9" r="2.4" />
-        <circle cx="18" cy="32" r="2.4" />
-        <circle cx="20.2" cy="41.1" r="2.4" />
-        <circle cx="52.6" cy="20.7" r="2.2" />
-        <circle cx="52.6" cy="43.3" r="2.2" />
-        <circle cx="36" cy="32" r="3.6" />
+        {s.sinapses.map(({ no: [cx, cy] }) => (
+          <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="2.4" />
+        ))}
+        {s.trilhas
+          .filter((t) => t.tipo === "no")
+          .map(({ fim: [cx, cy] }) => (
+            <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="2.2" />
+          ))}
+        <circle cx={s.semente[0]} cy={s.semente[1]} r="3.6" />
       </g>
       <circle cx="55.6" cy="13" r="3.1" fill="var(--igarape)" />
       <circle cx="55.6" cy="51" r="2.6" stroke="var(--musgo)" strokeWidth="2" />
