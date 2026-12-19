@@ -1,0 +1,31 @@
+import Link from "next/link"
+import { dataCurta, type Post } from "@/lib/api"
+
+export function CardPost({ post }: { post: Post }) {
+  return (
+    <article className="flex flex-col overflow-hidden rounded-3xl border bg-card transition-colors duration-150 ease-out hover:border-musgo/60">
+      {post.capaUrl && (
+        // eslint-disable-next-line @next/next/no-img-element -- capa vem de URL externa informada no painel
+        <img src={post.capaUrl} alt="" className="aspect-[16/9] w-full object-cover" loading="lazy" />
+      )}
+      <div className="flex flex-1 flex-col gap-3 p-6">
+        <span className="font-mono text-xs text-muted-foreground">{dataCurta(post.publicadoEm)}</span>
+        <h3 className="text-xl font-semibold">
+          <Link href={`/novidades/ler?slug=${post.slug}`} className="after:absolute after:inset-0 hover:underline">
+            {post.titulo}
+          </Link>
+        </h3>
+        {post.resumo && <p className="text-muted-foreground">{post.resumo}</p>}
+        {post.tags.length > 0 && (
+          <ul className="mt-auto flex flex-wrap gap-2" aria-label="Temas">
+            {post.tags.map((t) => (
+              <li key={t} className="rounded-full border bg-secondary/60 px-3 py-1 text-xs">
+                {t}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </article>
+  )
+}
