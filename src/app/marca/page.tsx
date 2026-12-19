@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
-import { Logo, LogoMark } from "@/components/brand/logo"
+import { Logo, LogoCompleto, LogoMark } from "@/components/brand/logo"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 
@@ -19,6 +19,13 @@ const cores = [
   { nome: "Tucumã", token: "--tucuma", uso: "Prêmios" },
   { nome: "Várzea", token: "--varzea", uso: "Profundidade" },
   { nome: "Jenipapo", token: "--jenipapo", uso: "Linhas e divisórias" },
+]
+
+const downloads = [
+  { rotulo: "Símbolo, fundo escuro (SVG)", arquivo: "cognita-simbolo-escuro.svg" },
+  { rotulo: "Símbolo, fundo claro (SVG)", arquivo: "cognita-simbolo-claro.svg" },
+  { rotulo: "Compacto, fundo escuro (SVG)", arquivo: "cognita-simbolo-compacto-escuro.svg" },
+  { rotulo: "Compacto, fundo claro (SVG)", arquivo: "cognita-simbolo-compacto-claro.svg" },
 ]
 
 const tipos = [
@@ -50,22 +57,37 @@ export default function Marca() {
 
         <Bloco titulo="Logo">
           <div className="grid gap-6 md:grid-cols-3">
+            <div className="grid aspect-video place-items-center rounded-2xl border bg-noite text-papel">
+              <LogoCompleto className="size-36" title="Símbolo Cognita Labs, versão completa" />
+            </div>
             <div className="grid aspect-video place-items-center rounded-2xl border bg-noite">
               <Logo className="scale-150" />
             </div>
-            <div className="grid aspect-video place-items-center rounded-2xl border bg-papel text-noite">
-              <span className="inline-flex items-center gap-2.5 text-noite">
-                <LogoMark className="size-12" />
-              </span>
-            </div>
-            <div className="grid aspect-video place-items-center rounded-2xl border bg-musgo text-noite">
-              <LogoMark className="size-12 [&_circle]:fill-noite" />
+            <div className="flex aspect-video items-center justify-center gap-6 rounded-2xl border bg-noite text-papel">
+              <LogoMark className="size-16" />
+              <LogoMark className="size-8" />
+              <LogoMark className="size-4" />
             </div>
           </div>
-          <p className="mt-6 max-w-2xl text-muted-foreground">
-            A órbita aberta em forma de C é o laboratório. A semente no centro é a ideia. A faísca na ponta é o projeto
-            saindo para o mundo. Mantenha um respiro de pelo menos metade da altura do símbolo em volta dele.
-          </p>
+          <div className="mt-6 grid max-w-3xl gap-4 text-muted-foreground">
+            <p>
+              O símbolo parte da logo que o laboratório já usava: meio cérebro formando o C, com trilhas de circuito
+              saindo para a direita. A semente no centro é a ideia; a faísca na ponta da trilha é o projeto indo para o
+              mundo. A versão completa vale de 64 px para cima; abaixo disso, use a compacta.
+            </p>
+            <p>Mantenha um respiro de pelo menos metade da altura do símbolo em volta dele.</p>
+          </div>
+          <ul className="mt-6 flex flex-wrap gap-3">
+            {downloads.map((d) => (
+              <li key={d.arquivo}>
+                <Button asChild variant="outline" className="rounded-full bg-transparent">
+                  <a href={`/marca/${d.arquivo}`} download>
+                    {d.rotulo}
+                  </a>
+                </Button>
+              </li>
+            ))}
+          </ul>
         </Bloco>
 
         <Bloco titulo="Cores">
