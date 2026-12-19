@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
   // As imagens do site são arquivos próprios; capas de posts vêm do ImgBB (URL externa, sem otimização).
   images: { unoptimized: true },
   poweredByHeader: false,
+  experimental: {
+    // Upload de imagem do painel passa por Server Action: 5 MB do arquivo (limite da API) + folga do multipart.
+    serverActions: { bodySizeLimit: "5.2mb" },
+  },
   turbopack: {
     rules: {
       "*.css": {

@@ -7,20 +7,28 @@ import { Galeria } from "@/components/sections/galeria"
 import { UltimasNovidades } from "@/components/sections/ultimas-novidades"
 import { Parceiros, Participar } from "@/components/sections/participar"
 import { Chamada } from "@/components/sections/chamada"
+import { projetos } from "@/content/site"
+import { eventosDoSite, textosDaPagina } from "@/server/conteudo"
 
-export default function Home() {
+export default async function Home() {
+  // Eventos e textos vêm da API (com cache); sem API, os JSON do repositório.
+  const [eventos, textos] = await Promise.all([eventosDoSite(), textosDaPagina()])
+  const fotos = [...projetos.map((p) => p.imagem), ...eventos.map((e) => e.foto)].filter(
+    (f, i, todas) => todas.findIndex((o) => o.src === f.src) === i,
+  )
+
   return (
     <>
       <SiteHeader />
       <main>
-        <Hero />
+        <Hero textos={textos} fotos={fotos} />
         <Projetos />
         <UltimasNovidades />
         <Caminhada />
-        <Galeria />
+        <Galeria eventos={eventos} />
         <Participar />
         <Parceiros />
-        <Chamada />
+        <Chamada textos={textos} />
       </main>
       <SiteFooter />
     </>

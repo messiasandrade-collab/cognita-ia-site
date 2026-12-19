@@ -35,15 +35,7 @@ export function CampoTexto({
 }
 
 /** Aviso do painel: título curto em negrito e, abaixo, o que aconteceu ou o que fazer. */
-export function Aviso({
-  tipo,
-  titulo,
-  children,
-}: {
-  tipo: "erro" | "ok"
-  titulo?: string
-  children: React.ReactNode
-}) {
+export function Aviso({ tipo, titulo, children }: { tipo: "erro" | "ok"; titulo?: string; children: React.ReactNode }) {
   const Icone = tipo === "erro" ? CircleAlert : CircleCheck
   return (
     <div

@@ -3,10 +3,23 @@
 import { revalidatePath, updateTag } from "next/cache"
 import { redirect } from "next/navigation"
 import { z } from "zod"
-import { chamarApi } from "@/server/api"
+import { chamarApi, ErroApi } from "@/server/api"
 import { comUsuario, comoResultado, type Resultado } from "@/server/acao"
 import { TAGS } from "@/server/conteudo"
-import { envio, metadadosDoi, post, publicacao, sessao, statusEnvio, usuario, type Papel } from "@/server/esquemas"
+import {
+  envio,
+  evento,
+  imagemEnviada,
+  metadadosDoi,
+  post,
+  publicacao,
+  sessao,
+  statusEnvio,
+  textosPagina,
+  usuario,
+  type Papel,
+} from "@/server/esquemas"
+import { CHAVES, LIMITES } from "@/lib/pagina-inicial"
 import { apagarSessao, criarSessao } from "@/server/sessao"
 
 // Ações do painel. Todas rodam no servidor, falam com a API com o token do cookie HttpOnly
@@ -157,5 +170,79 @@ export async function avaliarEnvio(dados: z.input<typeof avaliacao>) {
     const salvo = await chamarApi(`/api/admin/envios/${id}`, { metodo: "PATCH", corpo, token, esquema: envio })
     revalidatePath(PAINEL)
     return salvo
+  })
+}
+
+// ---------- Eventos ----------
+
+const dadosEvento = z.object({
+  titulo: z.string().trim().min(1).max(200),
+  data: z.iso.date(),
+  local: z.string().max(200),
+  fotoUrl: z.string().max(500),
+  fotoAlt: z.string().max(300),
+  projetoSlug: z.string().max(100),
+  publicado: z.boolean(),
+})
+export type DadosEvento = z.input<typeof dadosEvento>
+
+function atualizarEventos() {
+  updateTag(TAGS.eventos)
+  revalidatePath("/")
+  revalidatePath(PAINEL)
+}
+
+export async function salvarEvento(id: string | null, dados: DadosEvento) {
+  return comUsuario(async ({ token }) => {
+    const corpo = dadosEvento.parse(dados)
+    const salvo = id
+      ? await chamarApi(`/api/admin/eventos/${z.uuid().parse(id)}`, { metodo: "PUT", corpo, token, esquema: evento })
+      : await chamarApi("/api/admin/eventos", { metodo: "POST", corpo, token, esquema: evento })
+    atualizarEventos()
+    return salvo
+  })
+}
+
+export async function removerEvento(id: string) {
+  return comUsuario(async ({ token }) => {
+    await chamarApi(`/api/admin/eventos/${z.uuid().parse(id)}`, { metodo: "DELETE", token })
+    atualizarEventos()
+  })
+}
+
+// ---------- Imagens (ImgBB, via API) ----------
+
+const LIMITE_IMAGEM = 5 * 1024 * 1024
+
+/** Recebe o arquivo do formulário e repassa para a API, que valida e hospeda no ImgBB. Devolve a URL pública. */
+export async function enviarImagem(form: FormData) {
+  return comUsuario(async ({ token }) => {
+    const arquivo = form.get("arquivo")
+    if (!(arquivo instanceof File) || arquivo.size === 0) throw new ErroApi(400, "Escolha uma imagem para enviar.")
+    if (arquivo.size > LIMITE_IMAGEM)
+      throw new ErroApi(413, "A imagem passa de 5 MB. Reduza o tamanho e tente de novo.")
+    const corpo = new FormData()
+    corpo.append("arquivo", arquivo, arquivo.name)
+    const { url } = await chamarApi("/api/admin/imagens", { metodo: "POST", corpo, token, esquema: imagemEnviada })
+    return url
+  })
+}
+
+// ---------- Página inicial (só admin; a API confere o papel) ----------
+
+const textosEditados = z.object(
+  Object.fromEntries(CHAVES.map((c) => [c, z.string().max(LIMITES[c])])) as Record<
+    (typeof CHAVES)[number],
+    z.ZodString
+  >,
+)
+
+export async function salvarTextosPagina(textos: Record<string, string>) {
+  return comUsuario(async ({ token }) => {
+    const corpo = { textos: textosEditados.parse(textos) }
+    const salvo = await chamarApi("/api/admin/pagina-inicial", { metodo: "PUT", corpo, token, esquema: textosPagina })
+    updateTag(TAGS.paginaInicial)
+    revalidatePath("/")
+    return salvo.textos
   })
 }

@@ -11,12 +11,12 @@ import {
   CarouselPrevious,
   type CarouselApi,
 } from "@/components/ui/carousel"
-import { eventos } from "@/content/site"
+import type { Evento } from "@/content/site"
 
 // Quanto a foto encolhe ao se afastar do centro.
 const FORCA = 0.42
 
-export function Galeria() {
+export function Galeria({ eventos }: { eventos: Evento[] }) {
   const [api, setApi] = useState<CarouselApi>()
   const [atual, setAtual] = useState(0)
   const reduce = useReducedMotion()
@@ -31,7 +31,7 @@ export function Galeria() {
       alvo.style.transform = `scale(${0.86 + 0.14 * t})`
       alvo.style.opacity = String(0.45 + 0.55 * t)
     })
-  }, [api, reduce])
+  }, [api, reduce, eventos.length])
 
   useEffect(() => {
     if (!api) return
@@ -59,7 +59,7 @@ export function Galeria() {
 
         <CarouselContent className="mt-12 -ml-4">
           {eventos.map((e, i) => (
-            <CarouselItem key={e.foto.src} className="basis-[84%] pl-4 md:basis-[58%]">
+            <CarouselItem key={`${e.foto.src}-${i}`} className="basis-[84%] pl-4 md:basis-[58%]">
               <figure
                 data-tween
                 className="overflow-hidden rounded-3xl border bg-card transition-[box-shadow] will-change-transform"

@@ -7,12 +7,22 @@ import { Publicacoes } from "@/components/admin/publicacoes"
 import { Usuarios } from "@/components/admin/usuarios"
 import { Conta } from "@/components/admin/conta"
 import { Envios } from "@/components/admin/envios"
+import { Eventos } from "@/components/admin/eventos"
+import { PaginaInicial } from "@/components/admin/pagina-inicial"
 import { sair } from "@/app/admin/actions"
-import type { Envio, Post, Publicacao, Usuario } from "@/server/esquemas"
+import type { Envio, Evento, Post, Publicacao, Usuario } from "@/server/esquemas"
 
-type Props = { eu: Usuario; posts: Post[]; publicacoes: Publicacao[]; equipe: Usuario[]; envios: Envio[] }
+type Props = {
+  eu: Usuario
+  posts: Post[]
+  publicacoes: Publicacao[]
+  equipe: Usuario[]
+  envios: Envio[]
+  eventos: Evento[]
+  textos: Record<string, string>
+}
 
-export function Painel({ eu, posts, publicacoes, equipe, envios }: Props) {
+export function Painel({ eu, posts, publicacoes, equipe, envios, eventos, textos }: Props) {
   const novos = envios.filter((e) => e.status === "NOVO").length
   const admin = eu.papel === "ADMIN"
   return (
@@ -42,6 +52,8 @@ export function Painel({ eu, posts, publicacoes, equipe, envios }: Props) {
           </TabsTrigger>
           <TabsTrigger value="novidades">Novidades</TabsTrigger>
           <TabsTrigger value="publicacoes">Publicações</TabsTrigger>
+          <TabsTrigger value="eventos">Eventos</TabsTrigger>
+          {admin && <TabsTrigger value="pagina">Página inicial</TabsTrigger>}
           {admin && <TabsTrigger value="usuarios">Usuários</TabsTrigger>}
           <TabsTrigger value="conta">Minha conta</TabsTrigger>
         </TabsList>
@@ -54,6 +66,14 @@ export function Painel({ eu, posts, publicacoes, equipe, envios }: Props) {
         <TabsContent value="publicacoes" className="pt-8">
           <Publicacoes lista={publicacoes} />
         </TabsContent>
+        <TabsContent value="eventos" className="pt-8">
+          <Eventos eu={eu} lista={eventos} />
+        </TabsContent>
+        {admin && (
+          <TabsContent value="pagina" className="pt-8">
+            <PaginaInicial personalizados={textos} />
+          </TabsContent>
+        )}
         {admin && (
           <TabsContent value="usuarios" className="pt-8">
             <Usuarios eu={eu} equipe={equipe} />
