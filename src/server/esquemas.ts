@@ -90,6 +90,21 @@ export const envio = z.object({
   atualizadoEm: z.string(),
 })
 
+const contagem = z.object({ nome: z.string(), total: z.number() })
+
+/** Estatísticas de acesso (só de quem aceitou no aviso de privacidade). */
+export const resumoMetricas = z.object({
+  dias: z.number(),
+  visitas: z.number(),
+  visitantes: z.number(),
+  aceitaram: z.number(),
+  recusaram: z.number(),
+  porDia: z.array(z.object({ dia: z.string(), visitas: z.number(), visitantes: z.number() })),
+  paginas: z.array(contagem),
+  origens: z.array(contagem),
+  dispositivos: z.array(contagem),
+})
+
 export const imagemEnviada = z.object({ url: z.string() })
 
 /** Erro no formato problem+json (RFC 9457) devolvido pela API. */
@@ -109,3 +124,4 @@ export type Pagina<T> = { itens: T[]; pagina: number; tamanho: number; total: nu
 export type Evento = z.infer<typeof evento>
 export type Envio = z.infer<typeof envio>
 export type StatusEnvio = z.infer<typeof statusEnvio>
+export type ResumoMetricas = z.infer<typeof resumoMetricas>

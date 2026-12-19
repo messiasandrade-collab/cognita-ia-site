@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils"
 import { site } from "@/content/site"
 import { scriptTema } from "@/components/tema-toggle"
 import { AvisoPrivacidade } from "@/components/aviso-privacidade"
+import { ContadorVisitas } from "@/components/contador-visitas"
 
 const instrumentSans = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument-sans" })
 const instrumentSerif = Instrument_Serif({
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-svh">
         {children}
         <AvisoPrivacidade />
+        <ContadorVisitas />
       </body>
     </html>
   )
