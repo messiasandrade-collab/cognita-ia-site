@@ -56,7 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: scriptTema }} />
       </head>
-      <body className="min-h-svh">
+      <body className="flex min-h-svh flex-col">
         {children}
         <AvisoPrivacidade />
         <ContadorVisitas />

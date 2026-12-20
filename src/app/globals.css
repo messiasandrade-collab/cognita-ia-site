@@ -142,6 +142,10 @@ html.claro {
   * {
     @apply border-border outline-ring/50;
   }
+  /* Rodapé sempre no fim da tela: o <main> de cada página ocupa o espaço que sobra no body (coluna flex). */
+  body > main {
+    @apply w-full flex-auto;
+  }
   html {
     @apply font-sans;
     scroll-behavior: smooth;
