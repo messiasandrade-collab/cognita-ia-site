@@ -106,7 +106,7 @@ export function CampoData({
           >
             <CalendarDays data-icon="inline-start" />
             {data
-              ? data.toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" })
+              ? data.toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" })
               : "Escolha a data"}
           </Button>
         </PopoverTrigger>

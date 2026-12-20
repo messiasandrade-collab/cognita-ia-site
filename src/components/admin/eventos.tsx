@@ -1,12 +1,14 @@
 "use client"
 
-import Image from "next/image"
 import { useRef, useState, useTransition } from "react"
-import { ImageUp } from "lucide-react"
+import { ImageUp, Plus } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
-import { Aviso, Campo, CampoData, CampoSelecao } from "@/components/admin/campos"
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { Switch } from "@/components/ui/switch"
+import { Aviso, Campo, CampoData, CampoSelecao } from "@/components/admin/campos"
+import { TabelaDados, type Coluna } from "@/components/admin/tabela-dados"
 import { enviarImagem, removerEvento, salvarEvento, type DadosEvento } from "@/app/admin/actions"
 import { projetos } from "@/content/site"
 import { CartaoEvento } from "@/components/sections/cartao-evento"
@@ -24,16 +26,46 @@ const vazio: DadosEvento = {
   publicado: true,
 }
 
-/** Galeria de eventos da página inicial. Só aparecem no site os publicados e com foto. */
+type Aviso = { tipo: "erro" | "ok"; texto: string } | null
+
+/** Miniatura que avisa quando a foto não carrega (ex.: fotos antigas no ImgBB, que não abre no Brasil). */
+function Miniatura({ src, className }: { src: string | null; className?: string }) {
+  const [falhou, setFalhou] = useState<string | null>(null)
+  const quebrada = src !== null && falhou === src
+  return (
+    <div className={cn("relative aspect-[16/10] shrink-0 overflow-hidden rounded-lg border bg-noite/60", className)}>
+      {src && !quebrada ? (
+        // eslint-disable-next-line @next/next/no-img-element -- foto do próprio servidor ou URL externa ainda não validada
+        <img src={src} alt="" onError={() => setFalhou(src)} className="size-full object-cover" />
+      ) : (
+        <span className="grid size-full place-items-center px-1 text-center text-[11px] leading-tight text-muted-foreground">
+          {quebrada ? "Foto indisponível" : "Sem foto"}
+        </span>
+      )}
+    </div>
+  )
+}
+
+/** Galeria de eventos da página inicial: tabela para achar e organizar, painel lateral para criar e editar. */
 export function Eventos({ eu, lista }: { eu: Usuario; lista: Evento[] }) {
+  const [aberto, setAberto] = useState(false)
   const [editando, setEditando] = useState<string | null>(null)
   const [form, setForm] = useState<DadosEvento>(vazio)
-  const [aviso, setAviso] = useState<{ tipo: "erro" | "ok"; texto: string } | null>(null)
+  const [aviso, setAviso] = useState<Aviso>(null)
+  const [avisoLista, setAvisoLista] = useState<Aviso>(null)
   const [pendente, iniciar] = useTransition()
   const [enviandoFoto, iniciarFoto] = useTransition()
   const arquivo = useRef<HTMLInputElement>(null)
 
   const muda = (parcial: Partial<DadosEvento>) => setForm((f) => ({ ...f, ...parcial }))
+  const podeMexer = (e: Evento) => eu.papel === "ADMIN" || e.registradoPor === eu.id
+
+  function novo() {
+    setEditando(null)
+    setForm(vazio)
+    setAviso(null)
+    setAberto(true)
+  }
 
   function editar(e: Evento) {
     setEditando(e.id)
@@ -47,15 +79,12 @@ export function Eventos({ eu, lista }: { eu: Usuario; lista: Evento[] }) {
       publicado: e.publicado,
     })
     setAviso(null)
-  }
-
-  function limpar() {
-    setEditando(null)
-    setForm(vazio)
+    setAberto(true)
   }
 
   function escolherFoto(ev: React.ChangeEvent<HTMLInputElement>) {
     const f = ev.target.files?.[0]
+    ev.target.value = ""
     if (!f) return
     const dados = new FormData()
     dados.append("arquivo", f)
@@ -65,7 +94,6 @@ export function Eventos({ eu, lista }: { eu: Usuario; lista: Evento[] }) {
       muda({ fotoUrl: r.dados })
       setAviso(null)
     })
-    ev.target.value = ""
   }
 
   function salvar(ev: React.FormEvent) {
@@ -73,12 +101,12 @@ export function Eventos({ eu, lista }: { eu: Usuario; lista: Evento[] }) {
     iniciar(async () => {
       const r = await salvarEvento(editando, form)
       if (!r.ok) return setAviso({ tipo: "erro", texto: r.erro })
-      setAviso({
+      setAberto(false)
+      setAvisoLista({
         tipo: "ok",
         texto:
           form.publicado && form.fotoUrl ? "Evento salvo e visível na galeria." : "Evento salvo (fora da galeria).",
       })
-      limpar()
     })
   }
 
@@ -86,159 +114,184 @@ export function Eventos({ eu, lista }: { eu: Usuario; lista: Evento[] }) {
     if (!confirm(`Remover o evento "${e.titulo}"?`)) return
     iniciar(async () => {
       const r = await removerEvento(e.id)
-      if (!r.ok) setAviso({ tipo: "erro", texto: r.erro })
-      else if (editando === e.id) limpar()
+      setAvisoLista(r.ok ? { tipo: "ok", texto: "Evento removido." } : { tipo: "erro", texto: r.erro })
     })
   }
 
-  const podeMexer = (e: Evento) => eu.papel === "ADMIN" || e.registradoPor === eu.id
+  const colunas: Coluna<Evento>[] = [
+    {
+      titulo: "Evento",
+      ordenar: (e) => e.titulo,
+      celula: (e) => (
+        <div className="flex items-center gap-3">
+          <Miniatura src={e.fotoUrl} className="w-20" />
+          <div className="min-w-0">
+            <p className="truncate font-medium">{e.titulo}</p>
+            {e.local && <p className="truncate text-sm text-muted-foreground">{e.local}</p>}
+          </div>
+        </div>
+      ),
+    },
+    {
+      titulo: "Data",
+      className: "w-36",
+      ordenar: (e) => e.data,
+      celula: (e) => <span className="font-mono text-xs">{diaCurto(e.data)}</span>,
+    },
+    {
+      titulo: "Na galeria",
+      className: "w-40",
+      ordenar: (e) => (e.publicado && e.fotoUrl ? 0 : 1),
+      celula: (e) =>
+        e.publicado && e.fotoUrl ? (
+          <Badge>Publicado</Badge>
+        ) : (
+          <Badge variant="secondary">{e.publicado ? "Sem foto" : "Oculto"}</Badge>
+        ),
+    },
+    {
+      titulo: "Ações",
+      className: "w-44 text-right",
+      celula: (e) =>
+        podeMexer(e) && (
+          <div className="flex justify-end gap-1">
+            <Button variant="ghost" size="sm" onClick={() => editar(e)}>
+              Editar
+            </Button>
+            <Button variant="ghost" size="sm" disabled={pendente} onClick={() => remover(e)}>
+              Remover
+            </Button>
+          </div>
+        ),
+    },
+  ]
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr]">
-      <form onSubmit={salvar} className="flex flex-col gap-5">
-        <h2 className="text-2xl font-semibold">{editando ? "Editar evento" : "Novo evento"}</h2>
-        <Campo
-          id="ev-titulo"
-          rotulo="Título"
-          value={form.titulo}
-          onChange={(e) => muda({ titulo: e.target.value })}
-          required
-        />
-        <div className="grid gap-5 sm:grid-cols-2">
-          <CampoData id="ev-data" rotulo="Data" valor={form.data} aoMudar={(data) => muda({ data })} obrigatorio />
-          <Campo
-            id="ev-local"
-            rotulo="Local"
-            placeholder="Ex.: Online, Auditório da Fametro"
-            value={form.local}
-            onChange={(e) => muda({ local: e.target.value })}
-          />
-        </div>
-        <CampoSelecao
-          id="ev-projeto"
-          rotulo="Projeto ligado (opcional)"
-          valor={form.projetoSlug}
-          aoMudar={(projetoSlug) => muda({ projetoSlug })}
-          opcoes={[{ valor: "", rotulo: "Nenhum" }, ...projetos.map((p) => ({ valor: p.slug, rotulo: p.nome }))]}
-        />
+    <div className="flex flex-col gap-4">
+      {avisoLista && <Aviso tipo={avisoLista.tipo}>{avisoLista.texto}</Aviso>}
+      <TabelaDados
+        linhas={lista}
+        colunas={colunas}
+        chave={(e) => e.id}
+        textoBusca={(e) => `${e.titulo} ${e.local ?? ""} ${diaCurto(e.data)}`}
+        rotuloBusca="Buscar por título, local ou data"
+        vazio="Nenhum evento cadastrado. Enquanto isso, a galeria mostra os eventos que já estavam no site."
+        acoes={
+          <Button className="h-10 rounded-full" onClick={novo}>
+            <Plus data-icon="inline-start" />
+            Novo evento
+          </Button>
+        }
+      />
 
-        <fieldset className="flex flex-col gap-3">
-          <legend className="mb-2 text-sm font-medium">Foto</legend>
-          <div className="flex items-center gap-4">
-            <div className="relative aspect-[16/10] w-40 shrink-0 overflow-hidden rounded-xl border bg-noite/60">
-              {form.fotoUrl ? (
-                <Image src={form.fotoUrl} alt="" fill sizes="160px" className="object-cover" />
-              ) : (
-                <span className="grid h-full place-items-center text-xs text-muted-foreground">Sem foto</span>
-              )}
-            </div>
-            <div className="flex flex-col gap-2">
-              <input
-                ref={arquivo}
-                type="file"
-                accept="image/png,image/jpeg,image/webp,image/gif"
-                onChange={escolherFoto}
-                className="sr-only"
-                id="ev-arquivo"
+      <Sheet open={aberto} onOpenChange={setAberto}>
+        <SheetContent className="w-full overflow-y-auto sm:max-w-xl">
+          <SheetHeader>
+            <SheetTitle>{editando ? "Editar evento" : "Novo evento"}</SheetTitle>
+            <SheetDescription>Só aparecem na galeria os eventos publicados e com foto.</SheetDescription>
+          </SheetHeader>
+          <form onSubmit={salvar} className="flex flex-col gap-5 px-4 pb-8">
+            <Campo
+              id="ev-titulo"
+              rotulo="Título"
+              value={form.titulo}
+              onChange={(e) => muda({ titulo: e.target.value })}
+              required
+            />
+            <div className="grid gap-5 sm:grid-cols-2">
+              <CampoData id="ev-data" rotulo="Data" valor={form.data} aoMudar={(data) => muda({ data })} obrigatorio />
+              <Campo
+                id="ev-local"
+                rotulo="Local"
+                placeholder="Ex.: Online, Auditório da Fametro"
+                value={form.local}
+                onChange={(e) => muda({ local: e.target.value })}
               />
+            </div>
+            <CampoSelecao
+              id="ev-projeto"
+              rotulo="Projeto ligado (opcional)"
+              valor={form.projetoSlug}
+              aoMudar={(projetoSlug) => muda({ projetoSlug })}
+              opcoes={[{ valor: "", rotulo: "Nenhum" }, ...projetos.map((p) => ({ valor: p.slug, rotulo: p.nome }))]}
+            />
+
+            <fieldset className="flex flex-col gap-3">
+              <legend className="mb-2 text-sm font-medium">Foto</legend>
+              <div className="flex items-center gap-4">
+                <Miniatura src={form.fotoUrl || null} className="w-40" />
+                <div className="flex flex-col gap-2">
+                  <input
+                    ref={arquivo}
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp,image/gif"
+                    onChange={escolherFoto}
+                    className="sr-only"
+                    aria-label="Escolher foto do evento"
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    disabled={enviandoFoto}
+                    onClick={() => arquivo.current?.click()}
+                    className="rounded-full bg-transparent"
+                  >
+                    <ImageUp data-icon="inline-start" />
+                    {enviandoFoto ? "Enviando..." : form.fotoUrl ? "Trocar foto" : "Enviar foto"}
+                  </Button>
+                  <p className="text-xs text-muted-foreground">PNG, JPEG, WebP ou GIF até 5 MB.</p>
+                </div>
+              </div>
+              {form.fotoUrl && (
+                <Campo
+                  id="ev-alt"
+                  rotulo="Descreva a foto em uma frase"
+                  placeholder="Ex.: Equipe com o troféu de 2º lugar no Desafio Bemol"
+                  value={form.fotoAlt}
+                  onChange={(e) => muda({ fotoAlt: e.target.value })}
+                  required
+                />
+              )}
+            </fieldset>
+            <div className="flex items-center gap-3">
+              <Switch id="ev-publicado" checked={form.publicado} onCheckedChange={(publicado) => muda({ publicado })} />
+              <Label htmlFor="ev-publicado">Mostrar na galeria da página inicial</Label>
+            </div>
+
+            {aviso && <Aviso tipo={aviso.tipo}>{aviso.texto}</Aviso>}
+            <div className="flex gap-3">
+              <Button type="submit" disabled={pendente || enviandoFoto} className="h-11 rounded-full px-6">
+                {pendente ? "Salvando..." : editando ? "Salvar alterações" : "Criar evento"}
+              </Button>
               <Button
                 type="button"
                 variant="outline"
-                disabled={enviandoFoto}
-                onClick={() => arquivo.current?.click()}
-                className="rounded-full bg-transparent"
+                onClick={() => setAberto(false)}
+                className="h-11 rounded-full bg-transparent"
               >
-                <ImageUp aria-hidden="true" />
-                {enviandoFoto ? "Enviando..." : form.fotoUrl ? "Trocar foto" : "Enviar foto"}
+                Cancelar
               </Button>
-              <p className="text-xs text-muted-foreground">PNG, JPEG, WebP ou GIF até 5 MB.</p>
             </div>
-          </div>
-          {form.fotoUrl && (
-            <Campo
-              id="ev-alt"
-              rotulo="Descreva a foto em uma frase"
-              placeholder="Ex.: Equipe com o troféu de 2º lugar no Desafio Bemol"
-              value={form.fotoAlt}
-              onChange={(e) => muda({ fotoAlt: e.target.value })}
-              required
-            />
-          )}
-        </fieldset>
-        <div className="flex items-center gap-3">
-          <Switch id="ev-publicado" checked={form.publicado} onCheckedChange={(publicado) => muda({ publicado })} />
-          <Label htmlFor="ev-publicado">Mostrar na galeria da página inicial</Label>
-        </div>
 
-        {aviso && <Aviso tipo={aviso.tipo}>{aviso.texto}</Aviso>}
-        <div className="flex gap-3">
-          <Button type="submit" disabled={pendente || enviandoFoto} className="h-11 rounded-full px-6">
-            {pendente ? "Salvando..." : editando ? "Salvar alterações" : "Criar evento"}
-          </Button>
-          {editando && (
-            <Button type="button" variant="outline" onClick={limpar} className="h-11 rounded-full bg-transparent">
-              Cancelar
-            </Button>
-          )}
-        </div>
-      </form>
-
-      <div className="flex flex-col gap-10">
-        <section aria-label="Prévia na galeria" className="flex flex-col gap-3">
-          <p className="text-sm text-muted-foreground">
-            Prévia na galeria{" "}
-            {!form.publicado ? "(oculto: não vai aparecer)" : !form.fotoUrl ? "(sem foto: não vai aparecer)" : ""}
-          </p>
-          <div className={cn(!(form.publicado && form.fotoUrl) && "opacity-50")}>
-            <CartaoEvento
-              evento={{
-                titulo: form.titulo || "Título do evento",
-                quando: form.data ? diaCurto(form.data) : "data",
-                onde: form.local,
-                foto: { src: form.fotoUrl, alt: form.fotoAlt },
-              }}
-            />
-          </div>
-        </section>
-        <section aria-labelledby="ev-lista" className="flex flex-col gap-4">
-          <h2 id="ev-lista" className="text-2xl font-semibold">
-            Eventos
-          </h2>
-          {lista.length === 0 ? (
-            <p className="text-muted-foreground">
-              Nenhum evento cadastrado. Enquanto isso, a galeria mostra os eventos que já estavam no site.
-            </p>
-          ) : (
-            <ul className="flex flex-col gap-3">
-              {lista.map((e) => (
-                <li key={e.id} className="flex items-center gap-4 rounded-2xl border p-3">
-                  <div className="relative aspect-[16/10] w-24 shrink-0 overflow-hidden rounded-lg bg-noite/60">
-                    {e.fotoUrl && <Image src={e.fotoUrl} alt="" fill sizes="96px" className="object-cover" />}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-medium">{e.titulo}</p>
-                    <p className="text-sm text-muted-foreground">
-                      {diaCurto(e.data)}
-                      {e.local && ` · ${e.local}`}
-                      {!e.publicado ? " · oculto" : !e.fotoUrl ? " · sem foto, fora da galeria" : ""}
-                    </p>
-                  </div>
-                  {podeMexer(e) && (
-                    <div className="flex gap-2">
-                      <Button variant="ghost" size="sm" onClick={() => editar(e)}>
-                        Editar
-                      </Button>
-                      <Button variant="ghost" size="sm" disabled={pendente} onClick={() => remover(e)}>
-                        Remover
-                      </Button>
-                    </div>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      </div>
+            <section aria-label="Prévia na galeria" className="mt-4 flex flex-col gap-3 border-t pt-6">
+              <p className="text-sm text-muted-foreground">
+                Prévia na galeria{" "}
+                {!form.publicado ? "(oculto: não vai aparecer)" : !form.fotoUrl ? "(sem foto: não vai aparecer)" : ""}
+              </p>
+              <div className={cn(!(form.publicado && form.fotoUrl) && "opacity-50")}>
+                <CartaoEvento
+                  evento={{
+                    titulo: form.titulo || "Título do evento",
+                    quando: form.data ? diaCurto(form.data) : "data",
+                    onde: form.local,
+                    foto: { src: form.fotoUrl, alt: form.fotoAlt },
+                  }}
+                />
+              </div>
+            </section>
+          </form>
+        </SheetContent>
+      </Sheet>
     </div>
   )
 }

@@ -152,7 +152,12 @@ export async function alterarUsuario(idInformado: number, mudanca: { papel: Pape
   })
 }
 
-const fotoNova = z.union([z.url({ protocol: /^https$/ }), z.literal("")])
+// URL https ou caminho de imagem enviada pelo painel ("/imagens/<uuid>.<ext>"); vazio volta ao Gravatar.
+const fotoNova = z.union([
+  z.url({ protocol: /^https$/ }),
+  z.string().regex(/^\/imagens\/[0-9a-f-]{36}\.(png|jpg|gif|webp)$/),
+  z.literal(""),
+])
 
 /** Foto da própria pessoa: URL do ImgBB, ou vazio para voltar ao Gravatar. */
 export async function trocarFoto(url: string) {
