@@ -1,6 +1,7 @@
 import {
   BookOpen,
   CalendarDays,
+  FolderKanban,
   Inbox,
   LayoutDashboard,
   LayoutTemplate,
@@ -36,6 +37,7 @@ export const navegacao: GrupoNavegacao[] = [
   {
     titulo: "Site",
     itens: [
+      { titulo: "Projetos", href: "/admin/projetos", icone: FolderKanban },
       { titulo: "Novidades", href: "/admin/novidades", icone: Newspaper },
       { titulo: "Publicações", href: "/admin/publicacoes", icone: BookOpen },
       { titulo: "Eventos", href: "/admin/eventos", icone: CalendarDays },

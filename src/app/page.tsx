@@ -7,22 +7,24 @@ import { Galeria } from "@/components/sections/galeria"
 import { UltimasNovidades } from "@/components/sections/ultimas-novidades"
 import { Parceiros, Participar } from "@/components/sections/participar"
 import { Chamada } from "@/components/sections/chamada"
-import { projetos } from "@/content/site"
-import { eventosDoSite, textosDaPagina } from "@/server/conteudo"
+import { eventosDoSite, projetosDoSite, textosDaPagina } from "@/server/conteudo"
 
 export default async function Home() {
   // Eventos e textos vêm da API (com cache); sem API, os JSON do repositório.
-  const [eventos, textos] = await Promise.all([eventosDoSite(), textosDaPagina()])
-  const fotos = [...projetos.map((p) => p.imagem), ...eventos.map((e) => e.foto)].filter(
-    (f, i, todas) => todas.findIndex((o) => o.src === f.src) === i,
-  )
+  const [eventos, textos, projetos] = await Promise.all([eventosDoSite(), textosDaPagina(), projetosDoSite()])
+  const fotos = [...projetos.map((p) => p.imagem), ...eventos.map((e) => e.foto)]
+    .filter(
+      // a ilustração padrão de projeto sem foto não entra na faixa de fotos
+      (f) => !f.src.endsWith(".svg"),
+    )
+    .filter((f, i, todas) => todas.findIndex((o) => o.src === f.src) === i)
 
   return (
     <>
       <SiteHeader />
       <main>
         <Hero textos={textos} fotos={fotos} />
-        <Projetos />
+        <Projetos projetos={projetos} />
         <UltimasNovidades />
         <Caminhada />
         <Galeria eventos={eventos} />

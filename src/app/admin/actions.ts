@@ -12,6 +12,7 @@ import {
   imagemEnviada,
   metadadosDoi,
   post,
+  projeto,
   publicacao,
   sessao,
   statusEnvio,
@@ -264,5 +265,59 @@ export async function salvarTextosPagina(textos: Record<string, string>) {
     updateTag(TAGS.paginaInicial)
     revalidatePath("/")
     return salvo.textos
+  })
+}
+
+// ---------- Projetos ----------
+
+const dadosProjeto = z.object({
+  nome: z.string().trim().min(1).max(120),
+  subtitulo: z.string().max(160),
+  resumo: z.string().max(600),
+  status: z.enum(["EM_DESENVOLVIMENTO", "COMUNIDADE_ATIVA", "CONCLUIDO"]),
+  area: z.string().max(80),
+  destaque: z.string().max(120),
+  tags: z.array(z.string().max(40)).max(12),
+  cor: z.enum(["musgo", "igarape", "tucuma"]),
+  imagemUrl: z.string().max(500),
+  imagemAlt: z.string().max(300),
+  sobre: z.array(z.string().max(2000)).max(12),
+  frentes: z.array(z.object({ titulo: z.string().max(120), texto: z.string().max(600) })).max(8),
+  links: z.array(z.object({ rotulo: z.string().max(80), href: z.string().max(500) })).max(8),
+  publicado: z.boolean(),
+})
+export type DadosProjeto = z.input<typeof dadosProjeto>
+
+function atualizarProjetos() {
+  updateTag(TAGS.projetos)
+  revalidatePath("/")
+  revalidatePath(PAINEL, "layout")
+}
+
+export async function salvarProjeto(id: string | null, dados: DadosProjeto) {
+  return comUsuario(async ({ token }) => {
+    const corpo = dadosProjeto.parse(dados)
+    const salvo = id
+      ? await chamarApi(`/api/admin/projetos/${z.uuid().parse(id)}`, { metodo: "PUT", corpo, token, esquema: projeto })
+      : await chamarApi("/api/admin/projetos", { metodo: "POST", corpo, token, esquema: projeto })
+    atualizarProjetos()
+    return salvo
+  })
+}
+
+/** Atalho do formulário de evento: cria o projeto como rascunho, só com o nome, e devolve o endereço. */
+export async function criarRascunhoProjeto(nome: string) {
+  return comUsuario(async ({ token }) => {
+    const corpo = { nome: z.string().trim().min(1).max(120).parse(nome) }
+    const salvo = await chamarApi("/api/admin/projetos/rascunho", { metodo: "POST", corpo, token, esquema: projeto })
+    revalidatePath(PAINEL, "layout")
+    return { slug: salvo.slug, nome: salvo.nome }
+  })
+}
+
+export async function removerProjeto(id: string) {
+  return comUsuario(async ({ token }) => {
+    await chamarApi(`/api/admin/projetos/${z.uuid().parse(id)}`, { metodo: "DELETE", token })
+    atualizarProjetos()
   })
 }

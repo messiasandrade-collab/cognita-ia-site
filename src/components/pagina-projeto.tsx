@@ -5,10 +5,9 @@ import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { Badge } from "@/components/ui/badge"
 import { StatusBadge } from "@/components/sections/projetos"
-import { eventos, site, type Projeto } from "@/content/site"
+import { site, type Evento, type Projeto } from "@/content/site"
 
-export function PaginaProjeto({ projeto }: { projeto: Projeto }) {
-  const fotos = eventos.filter((e) => e.projeto === projeto.slug)
+export function PaginaProjeto({ projeto, fotos }: { projeto: Projeto; fotos: Evento[] }) {
   const capa = projeto.capa ?? projeto.imagem.src
 
   return (

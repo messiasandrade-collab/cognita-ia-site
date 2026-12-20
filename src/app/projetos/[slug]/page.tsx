@@ -1,17 +1,12 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { PaginaProjeto } from "@/components/pagina-projeto"
-import { projetos } from "@/content/site"
+import { eventosDoSite, projetoDoSite } from "@/server/conteudo"
 
-export const dynamicParams = false
-
-export function generateStaticParams() {
-  return projetos.map((p) => ({ slug: p.slug }))
-}
-
+// Projetos do JSON e do painel: a página é montada na visita (projetos novos aparecem sem novo deploy).
 export async function generateMetadata({ params }: PageProps<"/projetos/[slug]">): Promise<Metadata> {
   const { slug } = await params
-  const projeto = projetos.find((p) => p.slug === slug)
+  const projeto = await projetoDoSite(slug)
   if (!projeto) return {}
   return {
     title: projeto.nome,
@@ -22,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/projetos/[slug]">
 
 export default async function Page({ params }: PageProps<"/projetos/[slug]">) {
   const { slug } = await params
-  const projeto = projetos.find((p) => p.slug === slug)
+  const [projeto, eventos] = await Promise.all([projetoDoSite(slug), eventosDoSite()])
   if (!projeto) notFound()
-  return <PaginaProjeto projeto={projeto} />
+  return <PaginaProjeto projeto={projeto} fotos={eventos.filter((e) => e.projeto === projeto.slug)} />
 }

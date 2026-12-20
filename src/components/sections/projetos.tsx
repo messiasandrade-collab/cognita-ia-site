@@ -2,7 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRightIcon } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
-import { projetos, site, statusLabel, type Projeto } from "@/content/site"
+import { site, statusLabel, type Projeto } from "@/content/site"
 import { cn } from "@/lib/utils"
 
 // Classes estáticas por cor para o Tailwind encontrar no build.
@@ -25,7 +25,7 @@ export function StatusBadge({ projeto }: { projeto: Projeto }) {
   )
 }
 
-function CardProjeto({ projeto, grande }: { projeto: Projeto; grande: boolean }) {
+export function CardProjeto({ projeto, grande }: { projeto: Projeto; grande: boolean }) {
   const cor = acento[projeto.cor]
   const externo = projeto.links[0]
   return (
@@ -101,7 +101,7 @@ function CardProjeto({ projeto, grande }: { projeto: Projeto; grande: boolean })
   )
 }
 
-export function Projetos() {
+export function Projetos({ projetos }: { projetos: Projeto[] }) {
   return (
     <section id="projetos" className="scroll-mt-20 py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-6 md:px-10">

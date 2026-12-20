@@ -9,8 +9,8 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "
 import { Switch } from "@/components/ui/switch"
 import { Aviso, Campo, CampoData, CampoSelecao } from "@/components/admin/campos"
 import { TabelaDados, type Coluna } from "@/components/admin/tabela-dados"
-import { enviarImagem, removerEvento, salvarEvento, type DadosEvento } from "@/app/admin/actions"
-import { projetos } from "@/content/site"
+import { Miniatura } from "@/components/admin/miniatura"
+import { criarRascunhoProjeto, enviarImagem, removerEvento, salvarEvento, type DadosEvento } from "@/app/admin/actions"
 import { CartaoEvento } from "@/components/sections/cartao-evento"
 import { diaCurto } from "@/lib/formato"
 import { cn } from "@/lib/utils"
@@ -27,27 +27,12 @@ const vazio: DadosEvento = {
 }
 
 type Aviso = { tipo: "erro" | "ok"; texto: string } | null
+type Opcao = { valor: string; rotulo: string }
 
-/** Miniatura que avisa quando a foto não carrega (ex.: fotos antigas no ImgBB, que não abre no Brasil). */
-function Miniatura({ src, className }: { src: string | null; className?: string }) {
-  const [falhou, setFalhou] = useState<string | null>(null)
-  const quebrada = src !== null && falhou === src
-  return (
-    <div className={cn("relative aspect-[16/10] shrink-0 overflow-hidden rounded-lg border bg-noite/60", className)}>
-      {src && !quebrada ? (
-        // eslint-disable-next-line @next/next/no-img-element -- foto do próprio servidor ou URL externa ainda não validada
-        <img src={src} alt="" onError={() => setFalhou(src)} className="size-full object-cover" />
-      ) : (
-        <span className="grid size-full place-items-center px-1 text-center text-[11px] leading-tight text-muted-foreground">
-          {quebrada ? "Foto indisponível" : "Sem foto"}
-        </span>
-      )}
-    </div>
-  )
-}
+const NOVO = "__novo__"
 
 /** Galeria de eventos da página inicial: tabela para achar e organizar, painel lateral para criar e editar. */
-export function Eventos({ eu, lista }: { eu: Usuario; lista: Evento[] }) {
+export function Eventos({ eu, lista, projetos }: { eu: Usuario; lista: Evento[]; projetos: Opcao[] }) {
   const [aberto, setAberto] = useState(false)
   const [editando, setEditando] = useState<string | null>(null)
   const [form, setForm] = useState<DadosEvento>(vazio)
@@ -56,6 +41,34 @@ export function Eventos({ eu, lista }: { eu: Usuario; lista: Evento[] }) {
   const [pendente, iniciar] = useTransition()
   const [enviandoFoto, iniciarFoto] = useTransition()
   const arquivo = useRef<HTMLInputElement>(null)
+  const [criados, setCriados] = useState<Opcao[]>([])
+  const [novoProjeto, setNovoProjeto] = useState<string | null>(null)
+  const [criandoProjeto, iniciarProjeto] = useTransition()
+  const opcoesProjeto = [
+    { valor: "", rotulo: "Nenhum" },
+    ...projetos,
+    ...criados,
+    { valor: NOVO, rotulo: "+ Criar novo projeto" },
+  ]
+
+  function escolherProjeto(valor: string) {
+    if (valor === NOVO) return setNovoProjeto("")
+    setNovoProjeto(null)
+    muda({ projetoSlug: valor })
+  }
+
+  function criarProjeto() {
+    const nome = novoProjeto?.trim()
+    if (!nome) return
+    iniciarProjeto(async () => {
+      const r = await criarRascunhoProjeto(nome)
+      if (!r.ok) return setAviso({ tipo: "erro", texto: r.erro })
+      setCriados((c) => [...c, { valor: r.dados.slug, rotulo: `${r.dados.nome} (rascunho)` }])
+      muda({ projetoSlug: r.dados.slug })
+      setNovoProjeto(null)
+      setAviso({ tipo: "ok", texto: "Projeto criado como rascunho. Complete-o em Projetos para aparecer na vitrine." })
+    })
+  }
 
   const muda = (parcial: Partial<DadosEvento>) => setForm((f) => ({ ...f, ...parcial }))
   const podeMexer = (e: Evento) => eu.papel === "ADMIN" || e.registradoPor === eu.id
@@ -63,6 +76,7 @@ export function Eventos({ eu, lista }: { eu: Usuario; lista: Evento[] }) {
   function novo() {
     setEditando(null)
     setForm(vazio)
+    setNovoProjeto(null)
     setAviso(null)
     setAberto(true)
   }
@@ -78,6 +92,7 @@ export function Eventos({ eu, lista }: { eu: Usuario; lista: Evento[] }) {
       projetoSlug: e.projetoSlug ?? "",
       publicado: e.publicado,
     })
+    setNovoProjeto(null)
     setAviso(null)
     setAberto(true)
   }
@@ -208,13 +223,45 @@ export function Eventos({ eu, lista }: { eu: Usuario; lista: Evento[] }) {
                 onChange={(e) => muda({ local: e.target.value })}
               />
             </div>
-            <CampoSelecao
-              id="ev-projeto"
-              rotulo="Projeto ligado (opcional)"
-              valor={form.projetoSlug}
-              aoMudar={(projetoSlug) => muda({ projetoSlug })}
-              opcoes={[{ valor: "", rotulo: "Nenhum" }, ...projetos.map((p) => ({ valor: p.slug, rotulo: p.nome }))]}
-            />
+            <div className="flex flex-col gap-3">
+              <CampoSelecao
+                id="ev-projeto"
+                rotulo="Projeto ligado (opcional)"
+                valor={novoProjeto !== null ? NOVO : form.projetoSlug}
+                aoMudar={escolherProjeto}
+                opcoes={opcoesProjeto}
+              />
+              {novoProjeto !== null && (
+                <div className="flex items-end gap-2">
+                  <Campo
+                    id="ev-novo-projeto"
+                    rotulo="Nome do novo projeto"
+                    placeholder="Ex.: Mapa de queimadas"
+                    value={novoProjeto}
+                    onChange={(e) => setNovoProjeto(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault()
+                        criarProjeto()
+                      }
+                    }}
+                    className="flex-1"
+                    autoFocus
+                  />
+                  <Button
+                    type="button"
+                    disabled={criandoProjeto || !novoProjeto.trim()}
+                    onClick={criarProjeto}
+                    className="h-10 rounded-full"
+                  >
+                    {criandoProjeto ? "Criando..." : "Criar"}
+                  </Button>
+                  <Button type="button" variant="ghost" onClick={() => setNovoProjeto(null)} className="h-10">
+                    Cancelar
+                  </Button>
+                </div>
+              )}
+            </div>
 
             <fieldset className="flex flex-col gap-3">
               <legend className="mb-2 text-sm font-medium">Foto</legend>

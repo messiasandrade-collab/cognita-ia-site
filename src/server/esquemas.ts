@@ -109,6 +109,30 @@ export const resumoMetricas = z.object({
   sistemas: z.array(contagem),
 })
 
+export const statusProjeto = z.enum(["EM_DESENVOLVIMENTO", "COMUNIDADE_ATIVA", "CONCLUIDO"])
+
+/** Projeto da vitrine cadastrado pelo painel. */
+export const projeto = z.object({
+  id: z.string(),
+  slug: z.string(),
+  nome: z.string(),
+  subtitulo: z.string().nullable(),
+  resumo: z.string().nullable(),
+  status: statusProjeto,
+  area: z.string().nullable(),
+  destaque: z.string().nullable(),
+  tags: z.array(z.string()),
+  cor: z.enum(["musgo", "igarape", "tucuma"]),
+  imagemUrl: z.string().nullable(),
+  imagemAlt: z.string().nullable(),
+  sobre: z.array(z.string()),
+  frentes: z.array(z.object({ titulo: z.string(), texto: z.string().nullable() })),
+  links: z.array(z.object({ rotulo: z.string(), href: z.string() })),
+  publicado: z.boolean(),
+  registradoPor: z.number(),
+  atualizadoEm: z.string(),
+})
+
 export const imagemEnviada = z.object({ url: z.string() })
 
 /** Erro no formato problem+json (RFC 9457) devolvido pela API. */
@@ -129,3 +153,5 @@ export type Evento = z.infer<typeof evento>
 export type Envio = z.infer<typeof envio>
 export type StatusEnvio = z.infer<typeof statusEnvio>
 export type ResumoMetricas = z.infer<typeof resumoMetricas>
+export type ProjetoApi = z.infer<typeof projeto>
+export type StatusProjetoApi = z.infer<typeof statusProjeto>

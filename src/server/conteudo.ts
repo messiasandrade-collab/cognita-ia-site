@@ -6,13 +6,20 @@ import {
   evento,
   pagina,
   post,
+  projeto,
   publicacao,
   textosPagina,
   type Pagina,
   type Post,
+  type ProjetoApi,
   type Publicacao,
 } from "@/server/esquemas"
-import { eventos as eventosDoJson, type Evento as EventoSite } from "@/content/site"
+import {
+  eventos as eventosDoJson,
+  projetos as projetosDoJson,
+  type Evento as EventoSite,
+  type Projeto as ProjetoSite,
+} from "@/content/site"
 import { comPadrao, textosPadrao, type Textos } from "@/lib/pagina-inicial"
 import { diaCurto } from "@/lib/formato"
 import { z } from "zod"
@@ -25,6 +32,7 @@ export const TAGS = {
   publicacoes: "publicacoes",
   eventos: "eventos",
   paginaInicial: "pagina-inicial",
+  projetos: "projetos",
 } as const
 const CACHE_SEGUNDOS = 300
 
@@ -100,4 +108,54 @@ export async function textosDaPagina(): Promise<Textos> {
   } catch {
     return textosPadrao
   }
+}
+
+const statusDoSite = {
+  EM_DESENVOLVIMENTO: "em-desenvolvimento",
+  COMUNIDADE_ATIVA: "comunidade-ativa",
+  CONCLUIDO: "concluido",
+} as const
+
+/** Projeto da API no formato que as páginas já usam (o mesmo dos projetos do JSON). */
+export function paraProjetoDoSite(p: ProjetoApi): ProjetoSite {
+  return {
+    slug: p.slug,
+    nome: p.nome,
+    subtitulo: p.subtitulo ?? "",
+    resumo: p.resumo ?? "",
+    status: statusDoSite[p.status],
+    area: p.area ?? "",
+    destaque: p.destaque ?? undefined,
+    tags: p.tags,
+    cor: p.cor,
+    imagem: { src: p.imagemUrl ?? "/img/floresta.svg", alt: p.imagemAlt ?? "" },
+    sobre: p.sobre,
+    frentes: p.frentes.map((f) => ({ titulo: f.titulo, texto: f.texto ?? "" })),
+    links: p.links,
+  }
+}
+
+/**
+ * Vitrine: projetos do JSON + publicados no painel. Mesmo endereço nos dois, vale o do painel
+ * (assim um projeto antigo pode ser migrado para o painel sem mudar o link). Sem API, só o JSON.
+ */
+export async function projetosDoSite(): Promise<ProjetoSite[]> {
+  await connection()
+  if (!apiConfigurada()) return projetosDoJson
+  try {
+    const daApi = (
+      await chamarApi("/api/public/projetos", {
+        esquema: z.array(projeto),
+        cache: { segundos: CACHE_SEGUNDOS, tags: [TAGS.projetos] },
+      })
+    ).map(paraProjetoDoSite)
+    const slugs = new Set(daApi.map((p) => p.slug))
+    return [...projetosDoJson.filter((p) => !slugs.has(p.slug)), ...daApi]
+  } catch {
+    return projetosDoJson
+  }
+}
+
+export async function projetoDoSite(slug: string): Promise<ProjetoSite | null> {
+  return (await projetosDoSite()).find((p) => p.slug === slug) ?? null
 }
