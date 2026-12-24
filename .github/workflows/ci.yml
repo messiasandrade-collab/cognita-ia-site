@@ -3,8 +3,7 @@ name: CI/CD
 on:
   pull_request:
   push:
-    # feat/8-back-office: publica em homologação até o PR 9 entrar na main. Tirar no merge.
-    branches: [main, feat/8-back-office]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
