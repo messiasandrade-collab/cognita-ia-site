@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: producao
-      url: https://147-15-32-99.sslip.io
+      url: https://cognita-ia.com
     env:
       IMAGEM: ghcr.io/${{ github.repository_owner }}/cognita-ia-site
     steps:
@@ -39,21 +39,15 @@ jobs:
       # Mesma imagem testada em homologação: só ganha a tag :prd, sem build novo.
       - name: Marcar imagem como :prd
         run: docker buildx imagetools create --tag "$IMAGEM:prd" "$IMAGEM:${{ inputs.versao }}"
+      # A chave só consegue rodar o publicar-site na VM (forced command); o token vai pela entrada padrão.
       - name: Atualizar site na VM (prd)
-        uses: appleboy/ssh-action@v1.2.5
         env:
-          GHCR_USUARIO: ${{ github.actor }}
+          VM_CHAVE_SSH: ${{ secrets.VM_CHAVE_SSH }}
+          VM_KNOWN_HOSTS: ${{ secrets.VM_KNOWN_HOSTS }}
+          VM_DESTINO: ${{ secrets.VM_USUARIO }}@${{ secrets.VM_HOST }}
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          host: ${{ secrets.VM_HOST }}
-          username: ${{ secrets.VM_USUARIO }}
-          key: ${{ secrets.VM_CHAVE_SSH }}
-          envs: GHCR_USUARIO,GHCR_TOKEN
-          script: |
-            set -e
-            cd ~/cognita/prd
-            echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USUARIO" --password-stdin
-            docker compose pull site
-            docker compose up -d --wait --wait-timeout 180 site
-            docker logout ghcr.io
-            docker image prune -f
+        run: |
+          install -m 700 -d ~/.ssh
+          (umask 077; echo "$VM_CHAVE_SSH" > ~/.ssh/deploy)
+          echo "$VM_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          echo "$GHCR_TOKEN" | ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o BatchMode=yes "$VM_DESTINO" "prd $GITHUB_ACTOR"

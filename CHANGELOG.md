@@ -6,6 +6,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Alterado
 
+- Site no domínio definitivo: `cognita-ia.com` (produção) e `hml.cognita-ia.com` (homologação), na VM.
+- Deploy pelo GitHub Actions com uma chave que só consegue publicar o site; a branch do back-office publica em homologação até o merge.
 - Site passa a rodar como servidor Next (standalone) em Docker no Dokploy, com o Dockerfile oficial da Vercel (ADR 0001).
 - Painel e páginas públicas sem chamadas à API no navegador: camada de dados em `src/server` (server-only, zod), Server Actions e sessão em cookie HttpOnly.
 - `/novidades/[slug]` como rota real, com metadados para compartilhamento.
