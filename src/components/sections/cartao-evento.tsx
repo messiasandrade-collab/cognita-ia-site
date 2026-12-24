@@ -1,4 +1,4 @@
-import Image from "next/image"
+import { Foto } from "@/components/foto"
 import type { Evento } from "@/content/site"
 
 /** Cartão de evento da galeria. A home e a prévia do painel usam o mesmo componente. */
@@ -10,7 +10,7 @@ export function CartaoEvento({ evento: e, prioridade = false }: { evento: Evento
     >
       <div className="relative aspect-[16/10] bg-noite/60">
         {e.foto.src && (
-          <Image
+          <Foto
             src={e.foto.src}
             alt={e.foto.alt}
             fill

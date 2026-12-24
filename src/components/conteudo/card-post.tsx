@@ -12,7 +12,7 @@ export function CardPost({ post }: { post: Post }) {
       <div className="flex flex-1 flex-col gap-3 p-6">
         <span className="font-mono text-xs text-muted-foreground">{dataCurta(post.publicadoEm)}</span>
         <h3 className="text-xl font-semibold">
-          <Link href={`/novidades/${post.slug}/`} className="after:absolute after:inset-0 hover:underline">
+          <Link prefetch href={`/novidades/${post.slug}/`} className="after:absolute after:inset-0 hover:underline">
             {post.titulo}
           </Link>
         </h3>

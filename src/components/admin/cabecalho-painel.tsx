@@ -1,7 +1,6 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname } from "next/navigation"
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
@@ -15,12 +14,13 @@ import {
 import { Separator } from "@/components/ui/separator"
 import { useSidebar } from "@/components/ui/sidebar"
 import { itemAtivo } from "@/config/navegacao"
+import { useTelaAtual } from "@/components/admin/navegando"
 
 /** Topo fixo do painel: botão da sidebar (o ícone mostra o que o clique faz) e onde a pessoa está. */
 export function CabecalhoPainel() {
   const { open, openMobile, isMobile, toggleSidebar } = useSidebar()
   const aberta = isMobile ? openMobile : open
-  const atual = itemAtivo(usePathname())
+  const atual = itemAtivo(useTelaAtual())
   const naRaiz = !atual || atual.href === "/admin"
 
   return (

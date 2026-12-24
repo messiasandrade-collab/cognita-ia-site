@@ -1,7 +1,6 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname } from "next/navigation"
 import { ChevronsUpDown, ExternalLink, LogOut, UserRound } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
@@ -28,6 +27,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar"
 import { LogoMark } from "@/components/brand/logo"
+import { useIrPara, useTelaAtual } from "@/components/admin/navegando"
 import { itemAtivo, navegacaoPara } from "@/config/navegacao"
 import { sair } from "@/app/admin/actions"
 import type { Usuario } from "@/server/esquemas"
@@ -40,11 +40,12 @@ const item =
 type Props = { eu: Usuario; avatar: string; contadores?: Record<string, number> }
 
 export function MenuLateral({ eu, avatar, contadores = {} }: Props) {
-  const caminho = usePathname()
+  const caminho = useTelaAtual()
   const grupos = navegacaoPara(eu.papel)
   const ativo = itemAtivo(caminho, grupos)
   const { isMobile, setOpenMobile } = useSidebar()
   const fecharNoCelular = () => isMobile && setOpenMobile(false)
+  const irPara = useIrPara()
 
   return (
     <Sidebar collapsible="icon" variant="inset">
@@ -52,7 +53,7 @@ export function MenuLateral({ eu, avatar, contadores = {} }: Props) {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild tooltip="Cognita Labs">
-              <Link href="/admin/" onClick={fecharNoCelular}>
+              <Link href="/admin/" onClick={fecharNoCelular} onNavigate={() => irPara("/admin")}>
                 <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-noite">
                   <LogoMark className="size-6! text-papel" />
                 </span>
@@ -78,7 +79,13 @@ export function MenuLateral({ eu, avatar, contadores = {} }: Props) {
                 return (
                   <SidebarMenuItem key={i.href}>
                     <SidebarMenuButton asChild isActive={atual} tooltip={i.titulo} className={item}>
-                      <Link href={`${i.href}/`} aria-current={atual ? "page" : undefined} onClick={fecharNoCelular}>
+                      <Link
+                        href={`${i.href}/`}
+                        prefetch
+                        aria-current={atual ? "page" : undefined}
+                        onClick={fecharNoCelular}
+                        onNavigate={() => irPara(i.href)}
+                      >
                         <i.icone />
                         <span>{i.titulo}</span>
                       </Link>

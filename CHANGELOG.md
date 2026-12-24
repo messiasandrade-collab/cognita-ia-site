@@ -6,6 +6,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Alterado
 
+- Painel abre na hora: as telas do menu são pré-carregadas por inteiro e, se o servidor demorar, o esqueleto da tela aparece no clique.
+- Fotos do site e do painel saem em WebP no tamanho da tela; só as duas fontes do topo são pré-carregadas; quem comprime é o Caddy (zstd).
+- Estatística de visita responde antes de gravar.
 - Site no domínio definitivo: `cognita-ia.com` (produção) e `hml.cognita-ia.com` (homologação), na VM.
 - Deploy pelo GitHub Actions com uma chave que só consegue publicar o site; a `main` publica em homologação e o botão "Promover para produção" leva para produção.
 - Site passa a rodar como servidor Next (standalone) em Docker no Dokploy, com o Dockerfile oficial da Vercel (ADR 0001).

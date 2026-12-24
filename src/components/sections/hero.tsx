@@ -1,6 +1,6 @@
 "use client"
 
-import Image from "next/image"
+import { Foto } from "@/components/foto"
 import Link from "next/link"
 import { useRef } from "react"
 import useEmblaCarousel from "embla-carousel-react"
@@ -74,7 +74,7 @@ export function Hero({ textos, fotos }: { textos: Textos; fotos: Foto[] }) {
             {faixa.map((f, i) => (
               <div key={`${f.src}-${i}`} className="min-w-0 shrink-0 basis-[70%] pl-4 sm:basis-[42%] md:basis-[30%]">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border bg-mata">
-                  <Image
+                  <Foto
                     src={f.src}
                     alt={i < fotos.length ? f.alt : ""}
                     aria-hidden={i >= fotos.length || undefined}

@@ -14,6 +14,7 @@ export async function UltimasNovidades() {
           <h2 className="text-4xl font-semibold md:text-6xl">Novidades</h2>
           <Link
             href="/novidades/"
+            prefetch
             className="text-muted-foreground underline-offset-4 hover:text-papel hover:underline"
           >
             Todas as novidades

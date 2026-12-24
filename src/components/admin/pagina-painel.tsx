@@ -9,7 +9,7 @@ export function PaginaPainel({
   children,
 }: {
   titulo: string
-  descricao?: string
+  descricao?: React.ReactNode
   acao?: React.ReactNode
   children: React.ReactNode
 }) {
@@ -18,7 +18,7 @@ export function PaginaPainel({
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
         <div className="flex flex-col gap-1">
           <h1 className="text-2xl font-semibold md:text-3xl">{titulo}</h1>
-          {descricao && <p className="max-w-2xl text-muted-foreground">{descricao}</p>}
+          {descricao && <div className="max-w-2xl text-muted-foreground">{descricao}</div>}
         </div>
         {acao && <div className="flex flex-wrap gap-2">{acao}</div>}
       </div>

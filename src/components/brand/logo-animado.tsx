@@ -96,6 +96,10 @@ export function LogoAnimado({ className }: { className?: string }) {
       }
       await pular()
       return true
+    } catch (e) {
+      // Trocou de página no meio da animação: não há mais logo para animar.
+      if (escopo.current) throw e
+      return false
     } finally {
       rodando.current = false
     }

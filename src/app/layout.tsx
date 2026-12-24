@@ -7,15 +7,17 @@ import { scriptTema } from "@/components/tema-toggle"
 import { AvisoPrivacidade } from "@/components/aviso-privacidade"
 import { ContadorVisitas } from "@/components/contador-visitas"
 
+// Só as duas fontes do topo da página são pré-carregadas; as de detalhe (serifada e mono) entram depois, sem segurar o texto.
 const instrumentSans = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument-sans" })
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
   style: ["normal", "italic"],
   variable: "--font-instrument-serif",
+  preload: false,
 })
 const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage" })
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" })
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", preload: false })
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

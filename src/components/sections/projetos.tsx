@@ -1,4 +1,4 @@
-import Image from "next/image"
+import { Foto } from "@/components/foto"
 import Link from "next/link"
 import { ArrowUpRightIcon } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
@@ -42,7 +42,7 @@ export function CardProjeto({ projeto, grande }: { projeto: Projeto; grande: boo
           grande ? "aspect-[4/3] md:aspect-auto md:min-h-[460px]" : "aspect-[16/9]",
         )}
       >
-        <Image
+        <Foto
           src={projeto.imagem.src}
           alt={projeto.imagem.alt}
           fill
@@ -79,6 +79,7 @@ export function CardProjeto({ projeto, grande }: { projeto: Projeto; grande: boo
         <div className={cn("mt-auto flex flex-wrap gap-2", grande && "md:mt-4")}>
           <Link
             href={`/projetos/${projeto.slug}`}
+            prefetch
             className="inline-flex h-11 items-center rounded-full bg-papel px-5 text-sm font-medium text-noite transition-opacity hover:opacity-90"
           >
             Ver projeto

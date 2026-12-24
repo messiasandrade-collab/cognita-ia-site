@@ -1,4 +1,4 @@
-import Image from "next/image"
+import { Foto } from "@/components/foto"
 import Link from "next/link"
 import { ArrowUpRightIcon } from "lucide-react"
 import { SiteHeader } from "@/components/site-header"
@@ -97,7 +97,7 @@ export function PaginaProjeto({ projeto, fotos }: { projeto: Projeto; fotos: Eve
                 {fotos.map((e) => (
                   <figure key={e.foto.src} className="overflow-hidden rounded-3xl border bg-card">
                     <div className="relative aspect-[16/10]">
-                      <Image
+                      <Foto
                         src={e.foto.src}
                         alt={e.foto.alt}
                         fill

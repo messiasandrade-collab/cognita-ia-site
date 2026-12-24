@@ -1,6 +1,7 @@
 "use server"
 
 import { headers } from "next/headers"
+import { after } from "next/server"
 import { z } from "zod"
 import { chamarApi } from "@/server/api"
 import { navegadorDe, sistemaDe } from "@/lib/agente"
@@ -19,14 +20,14 @@ export async function registrarVisita(dados: z.input<typeof visita>) {
   const lido = visita.safeParse(dados)
   if (!lido.success) return
   const ua = (await headers()).get("user-agent") ?? ""
-  await chamarApi("/api/public/visitas", {
-    metodo: "POST",
-    corpo: { ...lido.data, navegador: navegadorDe(ua), sistema: sistemaDe(ua) },
-  }).catch(() => undefined)
+  gravarDepois("/api/public/visitas", { ...lido.data, navegador: navegadorDe(ua), sistema: sistemaDe(ua) })
 }
 
 export async function registrarConsentimento(aceitou: boolean) {
-  await chamarApi("/api/public/consentimentos", { metodo: "POST", corpo: { aceitou: aceitou === true } }).catch(
-    () => undefined,
-  )
+  gravarDepois("/api/public/consentimentos", { aceitou: aceitou === true })
+}
+
+/** Responde na hora e grava depois: ninguém espera o banco por causa de estatística. */
+function gravarDepois(caminho: string, corpo: unknown) {
+  after(() => chamarApi(caminho, { metodo: "POST", corpo }).catch(() => undefined))
 }
