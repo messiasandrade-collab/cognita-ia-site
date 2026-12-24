@@ -20,6 +20,7 @@ test.describe("fluxo do editor", () => {
     const titulo = `Teste automático ${Date.now()}`
 
     await page.goto("/admin/entrar/")
+    await page.getByRole("button", { name: "Só o essencial" }).click()
     await page.getByLabel("E-mail").fill(process.env.E2E_EMAIL!)
     await page.getByLabel("Senha").fill(process.env.E2E_SENHA!)
     await page.getByRole("button", { name: "Entrar" }).click()
@@ -29,7 +30,7 @@ test.describe("fluxo do editor", () => {
     const sessao = (await page.context().cookies()).find((c) => c.name === "cognita_sessao")
     expect(sessao?.httpOnly).toBe(true)
 
-    await page.getByRole("link", { name: "Novidades" }).click()
+    await page.getByRole("link", { name: "Novidades", exact: true }).click()
     await expect(page).toHaveURL(/\/admin\/novidades\/$/)
     await page.getByRole("button", { name: "Nova novidade" }).click()
     await page.getByLabel("Título").fill(titulo)
