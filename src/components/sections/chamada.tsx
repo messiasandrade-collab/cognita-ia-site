@@ -5,9 +5,11 @@ import { useRef } from "react"
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import { Button } from "@/components/ui/button"
 import { site } from "@/content/site"
+import { TextoChamada } from "@/components/sections/textos-home"
+import type { Textos } from "@/lib/pagina-inicial"
 
 // No fim da página, a luz da ideia cresce no fundo conforme a pessoa se aproxima.
-export function Chamada() {
+export function Chamada({ textos }: { textos: Textos }) {
   const ref = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] })
@@ -29,10 +31,7 @@ export function Chamada() {
         className="absolute bottom-0 left-1/2 -z-10 size-28 -translate-x-1/2 translate-y-1/2 rounded-full bg-igarape blur-2xl"
       />
       <div className="mx-auto max-w-4xl px-6 text-center md:px-10">
-        <h2 className="text-5xl leading-[0.95] font-semibold md:text-7xl">Tem uma ideia fora da curva?</h2>
-        <p className="mx-auto mt-6 max-w-lg text-lg text-muted-foreground">
-          Conte para a gente. A equipe do laboratório lê cada envio e responde por e-mail.
-        </p>
+        <TextoChamada textos={textos} />
         <Button asChild size="lg" className="mt-10 h-12 rounded-full px-7 text-base">
           <Link href={site.enviarIdeia}>Enviar minha ideia</Link>
         </Button>

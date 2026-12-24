@@ -1,14 +1,7 @@
 "use client"
 
 import { useRef, useState } from "react"
-import {
-  AnimatePresence,
-  motion,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-} from "motion/react"
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "motion/react"
 import { etapas } from "@/content/site"
 import { cn } from "@/lib/utils"
 
@@ -43,7 +36,16 @@ function Pessoa({ v }: { v: number }) {
         <line x1="0" y1="-62" x2="0" y2="-38" transform={`rotate(${braco} 0 -62)`} />
       </g>
       <rect x="-16" y="-66" width="12" height="22" rx="4" fill="var(--musgo)" />
-      <line x1="0" y1="-62" x2="0" y2="-38" stroke="var(--papel)" strokeWidth="7" strokeLinecap="round" transform={`rotate(${-braco} 0 -62)`} />
+      <line
+        x1="0"
+        y1="-62"
+        x2="0"
+        y2="-38"
+        stroke="var(--papel)"
+        strokeWidth="7"
+        strokeLinecap="round"
+        transform={`rotate(${-braco} 0 -62)`}
+      />
       <circle cx="0" cy="-80" r="10" fill="var(--papel)" />
     </g>
   )
@@ -94,9 +96,7 @@ export function Caminhada() {
   const [ativa, setAtiva] = useState(0)
 
   useMotionValueEvent(p, "change", (x) => setV(Math.min(1, Math.max(0, x))))
-  useMotionValueEvent(scrollYProgress, "change", (x) =>
-    setAtiva(Math.min(ultima, Math.max(0, Math.round(x * ultima))))
-  )
+  useMotionValueEvent(scrollYProgress, "change", (x) => setAtiva(Math.min(ultima, Math.max(0, Math.round(x * ultima)))))
 
   if (reduce) {
     return (
@@ -150,8 +150,22 @@ export function Caminhada() {
           </div>
 
           <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 max-h-[58svh] w-full overflow-visible" aria-hidden="true">
-            <path d={TRILHA} fill="none" stroke="var(--jenipapo)" strokeWidth="3" strokeDasharray="2 12" strokeLinecap="round" />
-            <motion.path d={TRILHA} fill="none" stroke="var(--musgo)" strokeWidth="4" strokeLinecap="round" style={{ pathLength: p }} />
+            <path
+              d={TRILHA}
+              fill="none"
+              stroke="var(--jenipapo)"
+              strokeWidth="3"
+              strokeDasharray="2 12"
+              strokeLinecap="round"
+            />
+            <motion.path
+              d={TRILHA}
+              fill="none"
+              stroke="var(--musgo)"
+              strokeWidth="4"
+              strokeLinecap="round"
+              style={{ pathLength: p }}
+            />
 
             {etapas.map((e, i) => {
               const m = ponto(i / ultima)
@@ -166,7 +180,7 @@ export function Caminhada() {
                     stroke={feita ? "var(--musgo)" : "var(--papel)"}
                     strokeOpacity={feita ? 1 : 0.4}
                     strokeWidth="2.5"
-                    className="duration-150 ease-out [transition-property:r,fill,stroke]"
+                    className="[transition-property:r,fill,stroke] duration-150 ease-out"
                   />
                   <text
                     x={m.x}
@@ -174,7 +188,7 @@ export function Caminhada() {
                     textAnchor="middle"
                     className={cn(
                       "font-mono text-[20px] transition-colors duration-150 ease-out",
-                      feita ? "fill-papel" : "fill-muted-foreground"
+                      feita ? "fill-papel" : "fill-muted-foreground",
                     )}
                   >
                     {e.curto}

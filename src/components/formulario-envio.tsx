@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { site } from "@/content/site"
 import { cn } from "@/lib/utils"
+import { registrarEnvio } from "@/app/enviar/actions"
 
 const tipos = [
   { valor: "ideia", rotulo: "Ideia", dica: "Ainda no papel" },
@@ -26,7 +27,7 @@ export function FormularioEnvio() {
   const daUrl = useSyncExternalStore(
     () => () => {},
     () => new URLSearchParams(window.location.search).get("tipo"),
-    () => null
+    () => null,
   )
   const [escolha, setTipo] = useState<Tipo | null>(null)
   const tipo: Tipo = escolha ?? (daUrl === "projeto" || daUrl === "parceria" ? daUrl : "ideia")
@@ -36,11 +37,24 @@ export function FormularioEnvio() {
 
   async function enviar(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    const dados = Object.fromEntries(new FormData(e.currentTarget))
+    const dados = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>
     const rotulo = tipos.find((t) => t.valor === tipo)?.rotulo
     setEstado("enviando")
-    try {
-      const r = await fetch(`https://formsubmit.co/ajax/${site.email}`, {
+    // Dois destinos independentes: o back-office (curadoria) e o e-mail do laboratório.
+    // Só mostra erro se os dois falharem; se um chegar, a equipe já recebeu.
+    const [noPainel, porEmail] = await Promise.allSettled([
+      registrarEnvio({
+        tipo,
+        nome: dados.nome,
+        email: dados.email,
+        vinculo: dados.vinculo,
+        titulo: dados.titulo,
+        descricao: dados.descricao,
+        estagio: dados.estagio,
+        link: dados.links,
+        _honey: dados._honey,
+      }).then((r) => r.ok),
+      fetch(`https://formsubmit.co/ajax/${site.email}`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
@@ -50,12 +64,10 @@ export function FormularioEnvio() {
           _replyto: dados.email,
           _template: "table",
         }),
-      })
-      const json = await r.json().catch(() => ({}))
-      setEstado(r.ok && json.success !== "false" ? "enviado" : "erro")
-    } catch {
-      setEstado("erro")
-    }
+      }).then(async (r) => r.ok && (await r.json().catch(() => ({}))).success !== "false"),
+    ])
+    const chegou = [noPainel, porEmail].some((r) => r.status === "fulfilled" && r.value)
+    setEstado(chegou ? "enviado" : "erro")
   }
 
   if (estado === "enviado") {
@@ -65,7 +77,11 @@ export function FormularioEnvio() {
         <p className="mt-3 max-w-lg text-muted-foreground">
           A equipe do laboratório vai ler e responder no e-mail que você informou.
         </p>
-        <Button variant="outline" className="mt-8 h-11 rounded-full bg-transparent px-5" onClick={() => setEstado("pronto")}>
+        <Button
+          variant="outline"
+          className="mt-8 h-11 rounded-full bg-transparent px-5"
+          onClick={() => setEstado("pronto")}
+        >
           Enviar outra
         </Button>
       </div>
@@ -82,7 +98,7 @@ export function FormularioEnvio() {
               key={t.valor}
               className={cn(
                 "cursor-pointer rounded-2xl border p-4 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-musgo",
-                tipo === t.valor ? "border-musgo bg-musgo/10" : "hover:border-papel/30"
+                tipo === t.valor ? "border-musgo bg-musgo/10" : "hover:border-papel/30",
               )}
             >
               <input
@@ -107,7 +123,15 @@ export function FormularioEnvio() {
         </div>
         <div className="flex flex-col gap-2">
           <Label htmlFor="email">E-mail</Label>
-          <Input id="email" name="email" type="email" required autoComplete="email" placeholder="voce@email.com" className={campo} />
+          <Input
+            id="email"
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+            placeholder="voce@email.com"
+            className={campo}
+          />
         </div>
         <div className="flex flex-col gap-2 sm:col-span-2">
           <Label htmlFor="vinculo">{parceria ? "Empresa ou instituição" : "Curso e período"}</Label>
@@ -162,9 +186,14 @@ export function FormularioEnvio() {
         </p>
       )}
 
-      <Button type="submit" disabled={estado === "enviando"} className="h-12 self-start rounded-full px-7 text-base">
-        {estado === "enviando" ? "Enviando..." : parceria ? "Enviar proposta" : "Enviar para o laboratório"}
-      </Button>
+      <div className="flex flex-col gap-3">
+        <Button type="submit" disabled={estado === "enviando"} className="h-12 self-start rounded-full px-7 text-base">
+          {estado === "enviando" ? "Enviando..." : parceria ? "Enviar proposta" : "Enviar para o laboratório"}
+        </Button>
+        <p className="max-w-lg text-sm text-muted-foreground">
+          Seu nome e e-mail ficam guardados com a equipe do laboratório só para responder a este envio.
+        </p>
+      </div>
     </form>
   )
 }

@@ -5,10 +5,9 @@ import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { Badge } from "@/components/ui/badge"
 import { StatusBadge } from "@/components/sections/projetos"
-import { eventos, site, type Projeto } from "@/content/site"
+import { site, type Evento, type Projeto } from "@/content/site"
 
-export function PaginaProjeto({ projeto }: { projeto: Projeto }) {
-  const fotos = eventos.filter((e) => e.projeto === projeto.slug)
+export function PaginaProjeto({ projeto, fotos }: { projeto: Projeto; fotos: Evento[] }) {
   const capa = projeto.capa ?? projeto.imagem.src
 
   return (
@@ -19,12 +18,17 @@ export function PaginaProjeto({ projeto }: { projeto: Projeto }) {
           className="escuro relative isolate flex min-h-[85svh] items-end overflow-hidden bg-cover bg-center"
           style={{ backgroundImage: `url(${capa})` }}
         >
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-noite/70 via-noite/30 to-noite" />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-gradient-to-b from-noite/70 via-noite/30 to-noite"
+          />
           <div className="mx-auto w-full max-w-6xl px-6 pt-32 pb-16 md:px-10">
             <div className="flex flex-wrap items-center gap-2">
               <StatusBadge projeto={projeto} />
               {projeto.destaque && (
-                <Badge className="h-6 rounded-full border-0 bg-tucuma px-2.5 text-[11px] text-tinta">{projeto.destaque}</Badge>
+                <Badge className="h-6 rounded-full border-0 bg-tucuma px-2.5 text-[11px] text-tinta">
+                  {projeto.destaque}
+                </Badge>
               )}
             </div>
             <h1 className="mt-6 text-5xl leading-[0.92] font-semibold md:text-8xl">{projeto.nome}</h1>
@@ -93,7 +97,13 @@ export function PaginaProjeto({ projeto }: { projeto: Projeto }) {
                 {fotos.map((e) => (
                   <figure key={e.foto.src} className="overflow-hidden rounded-3xl border bg-card">
                     <div className="relative aspect-[16/10]">
-                      <Image src={e.foto.src} alt={e.foto.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+                      <Image
+                        src={e.foto.src}
+                        alt={e.foto.alt}
+                        fill
+                        sizes="(min-width: 768px) 50vw, 100vw"
+                        className="object-cover"
+                      />
                     </div>
                     <figcaption className="p-5">
                       <p className="font-medium">{e.titulo}</p>

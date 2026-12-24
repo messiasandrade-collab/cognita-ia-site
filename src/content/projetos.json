@@ -7,11 +7,7 @@
     "status": "em-desenvolvimento",
     "area": "IA ambiental",
     "destaque": "2º lugar no Desafio Bemol",
-    "tags": [
-      "Satélites",
-      "IA no navegador",
-      "Ciência cidadã"
-    ],
+    "tags": ["Satélites", "IA no navegador", "Ciência cidadã"],
     "cor": "musgo",
     "imagem": {
       "src": "/img/tupa-equipe-bemol.jpg",
@@ -49,11 +45,7 @@
     "resumo": "Comunidade de estudantes que aprendem nuvem e inteligência artificial construindo, com encontros práticos e gratuitos junto às comunidades de tecnologia de Manaus.",
     "status": "comunidade-ativa",
     "area": "Nuvem e comunidade",
-    "tags": [
-      "AWS",
-      "Certificações",
-      "Encontros gratuitos"
-    ],
+    "tags": ["AWS", "Certificações", "Encontros gratuitos"],
     "cor": "igarape",
     "imagem": {
       "src": "/img/aws-sbg-auditorio.jpg",

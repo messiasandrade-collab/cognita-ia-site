@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { MenuIcon } from "lucide-react"
+import { MenuIcon, UserRoundIcon } from "lucide-react"
 import { useMotionValueEvent, useScroll } from "motion/react"
 import { LogoAnimado } from "@/components/brand/logo-animado"
 import { Button } from "@/components/ui/button"
@@ -13,11 +13,25 @@ import { cn } from "@/lib/utils"
 
 const links = [
   { href: "/#projetos", label: "Projetos" },
-  { href: "/#como-funciona", label: "Como funciona" },
+  { href: "/novidades/", label: "Novidades" },
+  { href: "/publicacoes/", label: "Publicações" },
   { href: "/#eventos", label: "Eventos" },
   { href: "/#participar", label: "Participar" },
-  { href: "/#parceiros", label: "Parceiros" },
 ]
+
+/** Entrada da equipe no painel. O painel cuida do login. */
+function BotaoEquipe() {
+  return (
+    <Link
+      href="/admin/"
+      aria-label="Área da equipe"
+      title="Área da equipe"
+      className="grid size-9 place-items-center rounded-full border text-papel transition-colors hover:bg-secondary"
+    >
+      <UserRoundIcon className="size-4" aria-hidden="true" />
+    </Link>
+  )
+}
 
 export function SiteHeader() {
   const { scrollY } = useScroll()
@@ -29,7 +43,7 @@ export function SiteHeader() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300",
         "bg-noite/75 backdrop-blur-md",
-        solid ? "border-border" : "border-transparent"
+        solid ? "border-border" : "border-transparent",
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:px-10">
@@ -48,38 +62,36 @@ export function SiteHeader() {
             </Link>
           ))}
           <TemaToggle />
+          <BotaoEquipe />
           <Button asChild size="sm" className="rounded-full px-4">
-            <Link href={site.enviarIdeia}>
-              Enviar ideia
-            </Link>
+            <Link href={site.enviarIdeia}>Enviar ideia</Link>
           </Button>
         </nav>
 
         <div className="flex items-center gap-2 md:hidden">
           <TemaToggle />
+          <BotaoEquipe />
 
-        <Sheet>
-          <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="md:hidden" aria-label="Abrir menu">
-              <MenuIcon />
-            </Button>
-          </SheetTrigger>
-          <SheetContent side="right" className="bg-noite">
-            <SheetTitle className="sr-only">Menu</SheetTitle>
-            <nav aria-label="Menu móvel" className="mt-16 flex flex-col gap-6 px-6">
-              {links.map((l) => (
-                <Link key={l.href} href={l.href} className="font-heading text-2xl">
-                  {l.label}
-                </Link>
-              ))}
-              <Button asChild className="mt-4 h-11 rounded-full">
-                <Link href={site.enviarIdeia}>
-                  Enviar ideia
-                </Link>
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon" className="md:hidden" aria-label="Abrir menu">
+                <MenuIcon />
               </Button>
-            </nav>
-          </SheetContent>
-        </Sheet>
+            </SheetTrigger>
+            <SheetContent side="right" className="bg-noite">
+              <SheetTitle className="sr-only">Menu</SheetTitle>
+              <nav aria-label="Menu móvel" className="mt-16 flex flex-col gap-6 px-6">
+                {links.map((l) => (
+                  <Link key={l.href} href={l.href} className="font-heading text-2xl">
+                    {l.label}
+                  </Link>
+                ))}
+                <Button asChild className="mt-4 h-11 rounded-full">
+                  <Link href={site.enviarIdeia}>Enviar ideia</Link>
+                </Button>
+              </nav>
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
     </header>

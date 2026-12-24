@@ -19,23 +19,24 @@ Uma órbita aberta em forma de C (o laboratório), a semente no centro (a ideia)
 
 ## Cores
 
-| Token | Uso | Escuro | Claro |
-|---|---|---|---|
-| `--noite` | Fundo | `#14170f` | `#f3f0e4` |
-| `--mata` | Superfícies e cartões | `#1e2318` | `#e8e3d1` |
-| `--papel` | Texto principal | `#ece9dc` | `#262b1c` |
-| `--musgo` | Ações, destaque, foco | `#b5c96a` | `#4f6219` |
-| `--igarape` | Estado e dados | `#8fc5b5` | `#2e6f62` |
-| `--tucuma` | Prêmios | `#e6c06b` | igual |
-| `--varzea` | Profundidade em ilustrações | `#46552a` | `#8a9a5b` |
-| `--jenipapo` | Linhas e divisórias | `#30362a` | `#d6cfb7` |
-| `--tinta` | Texto sobre cores claras (ex.: tucumã) | `#1c2014` | igual |
+| Token        | Uso                                    | Escuro    | Claro     |
+| ------------ | -------------------------------------- | --------- | --------- |
+| `--noite`    | Fundo                                  | `#14170f` | `#f3f0e4` |
+| `--mata`     | Superfícies e cartões                  | `#1e2318` | `#e8e3d1` |
+| `--papel`    | Texto principal                        | `#ece9dc` | `#262b1c` |
+| `--musgo`    | Ações, destaque, foco                  | `#b5c96a` | `#4f6219` |
+| `--igarape`  | Estado e dados                         | `#8fc5b5` | `#2e6f62` |
+| `--tucuma`   | Prêmios                                | `#e6c06b` | igual     |
+| `--varzea`   | Profundidade em ilustrações            | `#46552a` | `#8a9a5b` |
+| `--jenipapo` | Linhas e divisórias                    | `#30362a` | `#d6cfb7` |
+| `--tinta`    | Texto sobre cores claras (ex.: tucumã) | `#1c2014` | igual     |
 
 O modo claro troca os valores em `html.claro`. A classe `.escuro` força o tema escuro num trecho, como no topo das páginas de projeto, que fica sobre uma foto.
 
 As variáveis do shadcn/ui (`--background`, `--primary`, `--border`...) apontam para esses tokens, então todo componente novo já nasce na marca. No Tailwind: `bg-noite`, `text-musgo`, `border-igarape/40` etc.
 
 Regras:
+
 - Musgo só em ação (botões, links principais) e em um destaque por tela.
 - Igarapé só para estado real vindo de dado (ex.: "Comunidade ativa").
 - Menor contraste medido: igarapé sobre mata no tema claro, 4,58:1 (AA).
@@ -43,12 +44,12 @@ Regras:
 
 ## Tipografia
 
-| Família | Uso | Classe |
-|---|---|---|
-| Bricolage Grotesque | Títulos | `font-heading` |
-| Instrument Sans | Texto e interface | `font-sans` |
+| Família                  | Uso                              | Classe               |
+| ------------------------ | -------------------------------- | -------------------- |
+| Bricolage Grotesque      | Títulos                          | `font-heading`       |
+| Instrument Sans          | Texto e interface                | `font-sans`          |
 | Instrument Serif itálico | Uma palavra de destaque por tela | `font-acento italic` |
-| JetBrains Mono | Status, datas, dados | `font-mono` |
+| JetBrains Mono           | Status, datas, dados             | `font-mono`          |
 
 O Inter saiu por ser a fonte padrão de quase todo site gerado por IA. O serifado itálico é o toque cinematográfico: use em uma palavra, nunca em frases inteiras.
 
