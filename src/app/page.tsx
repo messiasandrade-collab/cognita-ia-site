@@ -7,11 +7,16 @@ import { Galeria } from "@/components/sections/galeria"
 import { UltimasNovidades } from "@/components/sections/ultimas-novidades"
 import { Parceiros, Participar } from "@/components/sections/participar"
 import { Chamada } from "@/components/sections/chamada"
-import { eventosDoSite, projetosDoSite, textosDaPagina } from "@/server/conteudo"
+import { eventosDoSite, novidades, projetosDoSite, textosDaPagina } from "@/server/conteudo"
 
 export default async function Home() {
-  // Eventos e textos vêm da API (com cache); sem API, os JSON do repositório.
-  const [eventos, textos, projetos] = await Promise.all([eventosDoSite(), textosDaPagina(), projetosDoSite()])
+  // Eventos, textos, projetos e últimas novidades entram em paralelo (sem waterfall sequencial).
+  const [eventos, textos, projetos, posts] = await Promise.all([
+    eventosDoSite(),
+    textosDaPagina(),
+    projetosDoSite(),
+    novidades(0, 3).catch(() => null),
+  ])
   const fotos = [...projetos.map((p) => p.imagem), ...eventos.map((e) => e.foto)]
     .filter(
       // a ilustração padrão de projeto sem foto não entra na faixa de fotos
@@ -25,7 +30,7 @@ export default async function Home() {
       <main>
         <Hero textos={textos} fotos={fotos} />
         <Projetos projetos={projetos} />
-        <UltimasNovidades />
+        <UltimasNovidades pagina={posts} />
         <Caminhada />
         <Galeria eventos={eventos} />
         <Participar />

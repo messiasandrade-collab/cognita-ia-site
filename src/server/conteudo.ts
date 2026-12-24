@@ -1,4 +1,5 @@
 import "server-only"
+import { cache } from "react"
 import { connection } from "next/server"
 import { chamarApi, ErroApi } from "@/server/api"
 import { apiConfigurada } from "@/server/config"
@@ -36,16 +37,16 @@ export const TAGS = {
 } as const
 const CACHE_SEGUNDOS = 300
 
-export async function novidades(numero = 0, tamanho = 12): Promise<Pagina<Post> | null> {
+export const novidades = cache(async (numero = 0, tamanho = 12): Promise<Pagina<Post> | null> => {
   await connection()
   if (!apiConfigurada()) return null
   return chamarApi(`/api/public/posts?pagina=${numero}&tamanho=${tamanho}`, {
     esquema: pagina(post),
     cache: { segundos: CACHE_SEGUNDOS, tags: [TAGS.posts] },
   })
-}
+})
 
-export async function novidade(slug: string): Promise<Post | null> {
+export const novidade = cache(async (slug: string): Promise<Post | null> => {
   await connection()
   if (!apiConfigurada()) return null
   try {
@@ -57,22 +58,22 @@ export async function novidade(slug: string): Promise<Post | null> {
     if (e instanceof ErroApi && e.status === 404) return null
     throw e
   }
-}
+})
 
-export async function publicacoes(): Promise<Publicacao[] | null> {
+export const publicacoes = cache(async (): Promise<Publicacao[] | null> => {
   await connection()
   if (!apiConfigurada()) return null
   return chamarApi("/api/public/publicacoes", {
     esquema: z.array(publicacao),
     cache: { segundos: CACHE_SEGUNDOS, tags: [TAGS.publicacoes] },
   })
-}
+})
 
 /**
  * Eventos da galeria. Vêm da API (só os publicados e com foto); se a API estiver fora do ar
  * ou ainda não tiver nenhum, a galeria usa o JSON do repositório e nunca fica vazia.
  */
-export async function eventosDoSite(): Promise<EventoSite[]> {
+export const eventosDoSite = cache(async (): Promise<EventoSite[]> => {
   await connection()
   if (!apiConfigurada()) return eventosDoJson
   try {
@@ -93,10 +94,10 @@ export async function eventosDoSite(): Promise<EventoSite[]> {
   } catch {
     return eventosDoJson
   }
-}
+})
 
 /** Textos da página inicial: padrão do JSON + o que o admin personalizou. */
-export async function textosDaPagina(): Promise<Textos> {
+export const textosDaPagina = cache(async (): Promise<Textos> => {
   await connection()
   if (!apiConfigurada()) return textosPadrao
   try {
@@ -108,7 +109,7 @@ export async function textosDaPagina(): Promise<Textos> {
   } catch {
     return textosPadrao
   }
-}
+})
 
 const statusDoSite = {
   EM_DESENVOLVIMENTO: "em-desenvolvimento",
@@ -139,7 +140,7 @@ export function paraProjetoDoSite(p: ProjetoApi): ProjetoSite {
  * Vitrine: projetos do JSON + publicados no painel. Mesmo endereço nos dois, vale o do painel
  * (assim um projeto antigo pode ser migrado para o painel sem mudar o link). Sem API, só o JSON.
  */
-export async function projetosDoSite(): Promise<ProjetoSite[]> {
+export const projetosDoSite = cache(async (): Promise<ProjetoSite[]> => {
   await connection()
   if (!apiConfigurada()) return projetosDoJson
   try {
@@ -154,8 +155,8 @@ export async function projetosDoSite(): Promise<ProjetoSite[]> {
   } catch {
     return projetosDoJson
   }
-}
+})
 
-export async function projetoDoSite(slug: string): Promise<ProjetoSite | null> {
+export const projetoDoSite = cache(async (slug: string): Promise<ProjetoSite | null> => {
   return (await projetosDoSite()).find((p) => p.slug === slug) ?? null
-}
+})

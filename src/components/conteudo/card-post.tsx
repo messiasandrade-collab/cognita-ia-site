@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { Foto } from "@/components/foto"
 import { dataCurta } from "@/lib/formato"
 import type { Post } from "@/server/esquemas"
 
@@ -6,8 +7,9 @@ export function CardPost({ post }: { post: Post }) {
   return (
     <article className="flex flex-col overflow-hidden rounded-3xl border bg-card transition-colors duration-150 ease-out hover:border-musgo/60">
       {post.capaUrl && (
-        // eslint-disable-next-line @next/next/no-img-element -- capa vem de URL externa informada no painel
-        <img src={post.capaUrl} alt="" className="aspect-[16/9] w-full object-cover" loading="lazy" />
+        <div className="relative aspect-[16/9] w-full overflow-hidden bg-noite/60">
+          <Foto src={post.capaUrl} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+        </div>
       )}
       <div className="flex flex-1 flex-col gap-3 p-6">
         <span className="font-mono text-xs text-muted-foreground">{dataCurta(post.publicadoEm)}</span>

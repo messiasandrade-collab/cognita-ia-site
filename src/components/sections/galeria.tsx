@@ -60,7 +60,7 @@ export function Galeria({ eventos }: { eventos: Evento[] }) {
         <CarouselContent className="mt-12 -ml-4">
           {eventos.map((e, i) => (
             <CarouselItem key={`${e.foto.src}-${i}`} className="basis-[84%] pl-4 md:basis-[58%]">
-              <CartaoEvento evento={e} prioridade={i === 0} />
+              <CartaoEvento evento={e} />
             </CarouselItem>
           ))}
         </CarouselContent>

@@ -4,16 +4,20 @@ import { Eventos } from "@/components/admin/eventos"
 import { chamarApi } from "@/server/api"
 import { projetos as projetosDoJson } from "@/content/site"
 import { evento, projeto } from "@/server/esquemas"
-import { exigirUsuario } from "@/server/sessao"
+import { carregarComSessao } from "@/server/sessao"
 
 export const metadata = { title: "Eventos" }
 
 export default async function PaginaEventos() {
-  const { usuario: eu, token } = await exigirUsuario()
-  const [lista, cadastrados] = await Promise.all([
-    chamarApi("/api/admin/eventos", { token, esquema: z.array(evento) }),
-    chamarApi("/api/admin/projetos", { token, esquema: z.array(projeto) }),
-  ])
+  const {
+    usuario: eu,
+    dados: [lista, cadastrados],
+  } = await carregarComSessao((token) =>
+    Promise.all([
+      chamarApi("/api/admin/eventos", { token, esquema: z.array(evento) }),
+      chamarApi("/api/admin/projetos", { token, esquema: z.array(projeto) }),
+    ]),
+  )
   // Projetos do site (JSON) + os do painel, inclusive rascunhos; o do painel vale se o slug repetir.
   const doPainel = new Set(cadastrados.map((p) => p.slug))
   const projetos = [

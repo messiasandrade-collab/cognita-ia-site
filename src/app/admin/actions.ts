@@ -66,7 +66,7 @@ export type DadosPost = z.infer<typeof dadosPost>
 
 export async function salvarPost(id: string | null, dados: DadosPost, publicar: boolean) {
   return comUsuario(async ({ token }) => {
-    const corpo = dadosPost.parse(dados)
+    const corpo = { ...dadosPost.parse(dados), publicar }
     const salvo = id
       ? await chamarApi(`/api/admin/posts/${id}`, { metodo: "PUT", corpo, token, esquema: post })
       : await chamarApi("/api/admin/posts", { metodo: "POST", corpo, token, esquema: post })

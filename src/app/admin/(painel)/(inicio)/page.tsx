@@ -4,7 +4,7 @@ import { GraficoVisitas, ListaContagem } from "@/components/admin/grafico-visita
 import { PaginaPainel } from "@/components/admin/pagina-painel"
 import { chamarApi } from "@/server/api"
 import { envio, evento, pagina, post, publicacao, resumoMetricas } from "@/server/esquemas"
-import { exigirUsuario } from "@/server/sessao"
+import { carregarComSessao } from "@/server/sessao"
 
 export const metadata = { title: "Visão geral" }
 
@@ -37,14 +37,18 @@ function Indicador({
 }
 
 export default async function VisaoGeral() {
-  const { usuario: eu, token } = await exigirUsuario()
-  const [envios, posts, publicacoes, eventos, metricas] = await Promise.all([
-    chamarApi("/api/admin/envios", { token, esquema: z.array(envio) }),
-    chamarApi("/api/admin/posts?pagina=0&tamanho=1", { token, esquema: pagina(post) }),
-    chamarApi("/api/admin/publicacoes", { token, esquema: z.array(publicacao) }),
-    chamarApi("/api/admin/eventos", { token, esquema: z.array(evento) }),
-    chamarApi("/api/admin/metricas?dias=30", { token, esquema: resumoMetricas }).catch(() => null),
-  ])
+  const {
+    usuario: eu,
+    dados: [envios, posts, publicacoes, eventos, metricas],
+  } = await carregarComSessao((token) =>
+    Promise.all([
+      chamarApi("/api/admin/envios", { token, esquema: z.array(envio) }),
+      chamarApi("/api/admin/posts?pagina=0&tamanho=1", { token, esquema: pagina(post) }),
+      chamarApi("/api/admin/publicacoes", { token, esquema: z.array(publicacao) }),
+      chamarApi("/api/admin/eventos", { token, esquema: z.array(evento) }),
+      chamarApi("/api/admin/metricas?dias=30", { token, esquema: resumoMetricas }).catch(() => null),
+    ]),
+  )
   const escolhas = metricas ? metricas.aceitaram + metricas.recusaram : 0
   const taxa = escolhas ? Math.round((metricas!.aceitaram / escolhas) * 100) : null
   const numero = (n: number) => n.toLocaleString("pt-BR")
