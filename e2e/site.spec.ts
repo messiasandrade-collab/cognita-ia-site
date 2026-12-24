@@ -8,6 +8,13 @@ test("página inicial e 404 do próprio site", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText("não existe")
 })
 
+test("endereço que não existe responde 404 de verdade", async ({ request }) => {
+  // Um loading.tsx acima destas páginas faria a resposta começar antes do notFound() e sair com 200.
+  for (const caminho of ["/projetos/nao-existe/", "/novidades/nao-existe/", "/nao-existe/"]) {
+    expect((await request.get(caminho)).status(), caminho).toBe(404)
+  }
+})
+
 test("painel exige login", async ({ page }) => {
   await page.goto("/admin/")
   await expect(page).toHaveURL(/\/admin\/entrar\/$/)

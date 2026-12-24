@@ -4,6 +4,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### Corrigido
+
+- Projeto ou novidade que não existe volta a responder 404 (o skeleton nessas páginas fazia sair 200).
+
 ### Alterado
 
 - Eliminados waterfalls na página inicial (`UltimasNovidades` no `Promise.all` da Home) e em todas as telas do painel (validação de sessão em paralelo com os dados via `carregarComSessao`), deduplicação de leituras públicas com `React.cache()`, criação e publicação de novidade numa única chamada à API, `prefetch` no menu principal e `loading.tsx` nas rotas públicas dinâmicas.
