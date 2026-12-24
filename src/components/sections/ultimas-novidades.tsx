@@ -1,10 +1,11 @@
 import Link from "next/link"
 import { CardPost } from "@/components/conteudo/card-post"
 import { novidades } from "@/server/conteudo"
+import type { Pagina, Post } from "@/server/esquemas"
 
 /** Três últimas novidades na página inicial (Server Component). Sem API ou sem posts, a seção não aparece. */
-export async function UltimasNovidades() {
-  const pagina = await novidades(0, 3).catch(() => null)
+export async function UltimasNovidades({ pagina: recebida }: { pagina?: Pagina<Post> | null } = {}) {
+  const pagina = recebida !== undefined ? recebida : await novidades(0, 3).catch(() => null)
   if (!pagina || pagina.itens.length === 0) return null
 
   return (

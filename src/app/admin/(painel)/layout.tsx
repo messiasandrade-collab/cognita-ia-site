@@ -10,21 +10,25 @@ import { ConteudoPainel, NavegacaoPainel } from "@/components/admin/navegando"
 import { chamarApi } from "@/server/api"
 import { envio } from "@/server/esquemas"
 import { avatarDe } from "@/server/avatar"
-import { exigirUsuario } from "@/server/sessao"
+import { carregarComSessao } from "@/server/sessao"
 
 export const metadata: Metadata = {
   title: { default: "Painel", template: "%s | Painel" },
   robots: { index: false, follow: false },
 }
 
-// Toda página do painel passa por aqui: sem sessão, exigirUsuario() manda para /admin/entrar/.
-// Cada página chama exigirUsuario() de novo (o layout não protege sozinho: doc de autenticação do Next).
+// Toda página do painel passa por aqui: sem sessão, carregarComSessao() manda para /admin/entrar/.
+// Cada página confere a sessão de novo (o layout não protege sozinho: doc de autenticação do Next).
 export default async function LayoutPainel({ children }: LayoutProps<"/admin">) {
-  const { usuario: eu, token } = await exigirUsuario()
-  const [novos, guardado] = await Promise.all([
-    chamarApi("/api/admin/envios?status=NOVO", { token, esquema: z.array(envio) }).catch(() => []),
-    cookies(),
-  ])
+  const {
+    usuario: eu,
+    dados: [novos, guardado],
+  } = await carregarComSessao((token) =>
+    Promise.all([
+      chamarApi("/api/admin/envios?status=NOVO", { token, esquema: z.array(envio) }).catch(() => []),
+      cookies(),
+    ]),
+  )
   // Estado da sidebar (aberta ou só ícones) fica no cookie que o próprio componente grava.
   const aberta = guardado.get("sidebar_state")?.value !== "false"
 

@@ -3,6 +3,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
+import { Foto } from "@/components/foto"
 import { Markdown } from "@/components/conteudo/markdown"
 import { dataCurta } from "@/lib/formato"
 import { novidade } from "@/server/conteudo"
@@ -38,8 +39,17 @@ export default async function LerNovidade({ params }: PageProps<"/novidades/[slu
           <h1 className="mt-3 text-4xl leading-tight font-semibold md:text-6xl">{post.titulo}</h1>
           {post.resumo && <p className="mt-6 text-xl text-muted-foreground">{post.resumo}</p>}
           {post.capaUrl && (
-            // eslint-disable-next-line @next/next/no-img-element -- capa hospedada fora (ImgBB)
-            <img src={post.capaUrl} alt="" className="mt-10 aspect-[16/9] w-full rounded-3xl border object-cover" />
+            <div className="relative mt-10 aspect-[16/9] w-full overflow-hidden rounded-3xl border bg-noite/60">
+              <Foto
+                src={post.capaUrl}
+                alt=""
+                fill
+                priority
+                fetchPriority="high"
+                sizes="(min-width: 768px) 720px, 100vw"
+                className="object-cover"
+              />
+            </div>
           )}
           <div className="mt-10">
             <Markdown texto={post.corpo ?? ""} />

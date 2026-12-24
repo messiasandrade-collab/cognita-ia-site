@@ -6,6 +6,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Alterado
 
+- Eliminados waterfalls na página inicial (`UltimasNovidades` no `Promise.all` da Home) e em todas as telas do painel (validação de sessão em paralelo com os dados via `carregarComSessao`), deduplicação de leituras públicas com `React.cache()`, criação e publicação de novidade numa única chamada à API, `prefetch` no menu principal e `loading.tsx` nas rotas públicas dinâmicas.
+- Imagens otimizadas em WebP também nas capas de `/projetos/[slug]` (trocando CSS `background-image` por `<Foto>` com `fetchpriority="high"`), capas de `/novidades/[slug]`, `CardPost` e miniaturas do painel (96w), com prioridade LCP ajustada no Hero (2 primeiros slides em alta prioridade, slides fora da tela em baixa e `Galeria` abaixo da dobra sem disputa).
 - Painel abre na hora: as telas do menu são pré-carregadas por inteiro e, se o servidor demorar, o esqueleto da tela aparece no clique.
 - Fotos do site e do painel saem em WebP no tamanho da tela; só as duas fontes do topo são pré-carregadas; quem comprime é o Caddy (zstd).
 - Estatística de visita responde antes de gravar.

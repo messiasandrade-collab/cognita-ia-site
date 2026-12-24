@@ -14,10 +14,8 @@ export function PaginaProjeto({ projeto, fotos }: { projeto: Projeto; fotos: Eve
     <>
       <SiteHeader />
       <main>
-        <section
-          className="escuro relative isolate flex min-h-[85svh] items-end overflow-hidden bg-cover bg-center"
-          style={{ backgroundImage: `url(${capa})` }}
-        >
+        <section className="escuro relative isolate flex min-h-[85svh] items-end overflow-hidden bg-noite">
+          <Foto src={capa} alt="" fill priority fetchPriority="high" sizes="100vw" className="-z-20 object-cover" />
           <div
             aria-hidden="true"
             className="absolute inset-0 -z-10 bg-gradient-to-b from-noite/70 via-noite/30 to-noite"

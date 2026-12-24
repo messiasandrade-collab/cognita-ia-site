@@ -56,6 +56,7 @@ export function SiteHeader() {
             <Link
               key={l.href}
               href={l.href}
+              prefetch={l.href.startsWith("/#") ? undefined : true}
               className="text-sm text-muted-foreground transition-colors hover:text-papel"
             >
               {l.label}

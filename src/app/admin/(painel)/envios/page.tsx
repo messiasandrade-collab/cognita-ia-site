@@ -3,13 +3,14 @@ import { PaginaPainel } from "@/components/admin/pagina-painel"
 import { Envios } from "@/components/admin/envios"
 import { chamarApi } from "@/server/api"
 import { envio } from "@/server/esquemas"
-import { exigirUsuario } from "@/server/sessao"
+import { carregarComSessao } from "@/server/sessao"
 
 export const metadata = { title: "Envios" }
 
 export default async function PaginaEnvios() {
-  const { token } = await exigirUsuario()
-  const lista = await chamarApi("/api/admin/envios", { token, esquema: z.array(envio) })
+  const { dados: lista } = await carregarComSessao((token) =>
+    chamarApi("/api/admin/envios", { token, esquema: z.array(envio) }),
+  )
   return (
     <PaginaPainel
       titulo="Envios"

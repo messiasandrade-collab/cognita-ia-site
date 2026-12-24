@@ -50,3 +50,27 @@ export async function exigirUsuario(): Promise<{ usuario: Usuario; token: string
   if (!usuario || !token) redirect("/admin/entrar/")
   return { usuario, token }
 }
+
+/**
+ * Confere o login e carrega os dados da tela em paralelo, evitando duas viagens sequenciais à API.
+ * Sem cookie redireciona antes de chamar qualquer rota; se o token caducou ou não é admin, redireciona
+ * sem vazar erro da chamada paralela.
+ */
+export async function carregarComSessao<T>(
+  buscar: (token: string) => Promise<T>,
+  opcoes?: { apenasAdmin?: boolean },
+): Promise<{ usuario: Usuario; token: string; dados: T }> {
+  const token = await tokenDaSessao()
+  if (!token) redirect("/admin/entrar/")
+  const [usuario, resultado] = await Promise.all([
+    usuarioLogado(),
+    buscar(token).then(
+      (dados) => ({ ok: true as const, dados }),
+      (erro: unknown) => ({ ok: false as const, erro }),
+    ),
+  ])
+  if (!usuario) redirect("/admin/entrar/")
+  if (opcoes?.apenasAdmin && usuario.papel !== "ADMIN") redirect("/admin/")
+  if (!resultado.ok) throw resultado.erro
+  return { usuario, token, dados: resultado.dados }
+}

@@ -79,7 +79,8 @@ export function Hero({ textos, fotos }: { textos: Textos; fotos: Foto[] }) {
                     alt={i < fotos.length ? f.alt : ""}
                     aria-hidden={i >= fotos.length || undefined}
                     fill
-                    priority={i < 3}
+                    priority={i < 2}
+                    fetchPriority={i < 2 ? "high" : i >= 3 ? "low" : undefined}
                     sizes="(min-width: 768px) 30vw, (min-width: 640px) 42vw, 70vw"
                     className="object-cover"
                     draggable={false}
