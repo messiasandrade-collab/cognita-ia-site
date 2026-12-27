@@ -4,11 +4,23 @@ import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { CardPost } from "@/components/conteudo/card-post"
 import { Estado } from "@/components/conteudo/estado"
+import { JsonLd, jsonLdBreadcrumbs } from "@/lib/seo"
 import { novidades } from "@/server/conteudo"
 
 export const metadata: Metadata = {
   title: "Novidades",
   description: "O que o Cognita Labs está fazendo: eventos, conquistas e chamadas para equipes.",
+  alternates: { canonical: "/novidades/" },
+  openGraph: {
+    url: "/novidades/",
+    title: "Novidades | Cognita Labs",
+    description: "O que o Cognita Labs está fazendo: eventos, conquistas e chamadas para equipes.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Novidades | Cognita Labs",
+    description: "O que o Cognita Labs está fazendo: eventos, conquistas e chamadas para equipes.",
+  },
 }
 
 const TAMANHO = 9
@@ -20,6 +32,12 @@ export default async function Novidades({ searchParams }: PageProps<"/novidades"
 
   return (
     <>
+      <JsonLd
+        dados={jsonLdBreadcrumbs([
+          { nome: "Início", caminho: "/" },
+          { nome: "Novidades", caminho: "/novidades/" },
+        ])}
+      />
       <SiteHeader />
       <main className="mx-auto max-w-6xl px-6 pt-32 pb-24 md:px-10">
         <h1 className="text-5xl font-semibold md:text-7xl">Novidades</h1>
@@ -36,9 +54,7 @@ export default async function Novidades({ searchParams }: PageProps<"/novidades"
           ) : (
             <div className="grid gap-5 md:grid-cols-3">
               {pagina.itens.map((p) => (
-                <div key={p.id} className="relative">
-                  <CardPost post={p} />
-                </div>
+                <CardPost key={p.id} post={p} nivel="h2" />
               ))}
             </div>
           )}

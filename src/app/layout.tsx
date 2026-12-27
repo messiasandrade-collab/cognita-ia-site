@@ -26,16 +26,36 @@ export const metadata: Metadata = {
     template: "%s | Cognita Labs",
   },
   description: site.descricao,
+  keywords: [
+    "Cognita Labs",
+    "hub de inovação",
+    "inteligência artificial",
+    "Manaus",
+    "Amazônia",
+    "Fametro",
+    "pesquisa aplicada",
+    "startups",
+  ],
+  authors: [{ name: site.nome, url: `${site.url}/` }],
+  creator: site.nome,
+  publisher: site.nome,
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    url: site.url,
+    url: "/",
     siteName: site.nome,
     title: "Cognita Labs: hub de inovação aberto",
     description: site.descricao,
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "Cognita Labs, hub de inovação aberto" }],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: {
+    card: "summary_large_image",
+    title: "Cognita Labs: hub de inovação aberto",
+    description: site.descricao,
+    images: ["/og.png"],
+  },
 }
 
 export const viewport: Viewport = {

@@ -5,8 +5,10 @@ import type { NextConfig } from "next"
 const nextConfig: NextConfig = {
   output: "standalone",
   trailingSlash: true,
-  // Fotos do site (public/img) e do painel (/imagens) saem em WebP no tamanho da tela. URL externa passa direto (ver Foto).
+  // Fotos do site (public/img) e do painel (/imagens) saem em AVIF/WebP no tamanho da tela. URL externa passa direto (ver Foto).
   images: {
+    formats: ["image/avif", "image/webp"],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384, 448],
     localPatterns: [{ pathname: "/img/**" }, { pathname: "/imagens/**" }],
     minimumCacheTTL: 60 * 60 * 24 * 7,
   },

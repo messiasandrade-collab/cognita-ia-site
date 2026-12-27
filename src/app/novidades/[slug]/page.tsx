@@ -6,18 +6,32 @@ import { SiteFooter } from "@/components/site-footer"
 import { Foto } from "@/components/foto"
 import { Markdown } from "@/components/conteudo/markdown"
 import { dataCurta } from "@/lib/formato"
+import { JsonLd, jsonLdArtigo, jsonLdBreadcrumbs } from "@/lib/seo"
 import { novidade } from "@/server/conteudo"
 
 export async function generateMetadata({ params }: PageProps<"/novidades/[slug]">): Promise<Metadata> {
   const post = await novidade((await params).slug).catch(() => null)
-  if (!post) return { title: "Novidade" }
+  if (!post) return { title: "Novidade", robots: { index: false, follow: false } }
+  const caminho = `/novidades/${post.slug}/`
+  const descricao = post.resumo ?? `Novidade publicada pelo Cognita Labs: ${post.titulo}.`
   return {
     title: post.titulo,
-    description: post.resumo ?? undefined,
+    description: descricao,
+    alternates: { canonical: caminho },
     openGraph: {
       type: "article",
+      url: caminho,
       title: post.titulo,
-      description: post.resumo ?? undefined,
+      description: descricao,
+      publishedTime: post.publicadoEm ?? undefined,
+      modifiedTime: post.atualizadoEm,
+      tags: post.tags.length > 0 ? post.tags : undefined,
+      images: post.capaUrl ? [{ url: post.capaUrl, alt: post.titulo }] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.titulo,
+      description: descricao,
       images: post.capaUrl ? [post.capaUrl] : undefined,
     },
   }
@@ -29,6 +43,16 @@ export default async function LerNovidade({ params }: PageProps<"/novidades/[slu
 
   return (
     <>
+      <JsonLd
+        dados={[
+          jsonLdArtigo(post),
+          jsonLdBreadcrumbs([
+            { nome: "Início", caminho: "/" },
+            { nome: "Novidades", caminho: "/novidades/" },
+            { nome: post.titulo, caminho: `/novidades/${post.slug}/` },
+          ]),
+        ]}
+      />
       <SiteHeader />
       <main className="mx-auto max-w-3xl px-6 pt-32 pb-24 md:px-10">
         <article>

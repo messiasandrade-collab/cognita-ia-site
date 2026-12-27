@@ -46,7 +46,11 @@ export function CardProjeto({ projeto, grande }: { projeto: Projeto; grande: boo
           src={projeto.imagem.src}
           alt={projeto.imagem.alt}
           fill
-          sizes={grande ? "(min-width: 768px) 60vw, 100vw" : "(min-width: 768px) 66vw, 100vw"}
+          sizes={
+            grande
+              ? "(min-width: 1152px) 608px, (min-width: 768px) 55vw, 92vw"
+              : "(min-width: 1152px) 710px, (min-width: 768px) 62vw, 92vw"
+          }
           className="object-cover"
         />
         <div
@@ -78,7 +82,7 @@ export function CardProjeto({ projeto, grande }: { projeto: Projeto; grande: boo
         </ul>
         <div className={cn("mt-auto flex flex-wrap gap-2", grande && "md:mt-4")}>
           <Link
-            href={`/projetos/${projeto.slug}`}
+            href={`/projetos/${projeto.slug}/`}
             prefetch
             className="inline-flex h-11 items-center rounded-full bg-papel px-5 text-sm font-medium text-noite transition-opacity hover:opacity-90"
           >

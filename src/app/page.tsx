@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { Hero } from "@/components/sections/hero"
@@ -7,7 +8,12 @@ import { Galeria } from "@/components/sections/galeria"
 import { UltimasNovidades } from "@/components/sections/ultimas-novidades"
 import { Parceiros, Participar } from "@/components/sections/participar"
 import { Chamada } from "@/components/sections/chamada"
+import { JsonLd, jsonLdOrganizacao, jsonLdSite } from "@/lib/seo"
 import { eventosDoSite, novidades, projetosDoSite, textosDaPagina } from "@/server/conteudo"
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+}
 
 export default async function Home() {
   // Eventos, textos, projetos e últimas novidades entram em paralelo (sem waterfall sequencial).
@@ -26,6 +32,7 @@ export default async function Home() {
 
   return (
     <>
+      <JsonLd dados={[jsonLdOrganizacao(), jsonLdSite()]} />
       <SiteHeader />
       <main>
         <Hero textos={textos} fotos={fotos} />

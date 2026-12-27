@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/button"
 export const metadata: Metadata = {
   title: "Marca e design system",
   description: "Logo, cores, tipografia e componentes do Cognita Labs.",
+  alternates: { canonical: "/marca/" },
+  robots: { index: false, follow: true },
 }
 
 const cores = [

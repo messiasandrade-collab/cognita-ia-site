@@ -4,7 +4,10 @@ import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { Button } from "@/components/ui/button"
 
-export const metadata: Metadata = { title: "Página não encontrada" }
+export const metadata: Metadata = {
+  title: "Página não encontrada",
+  robots: { index: false, follow: false },
+}
 
 // Vira o 404.html do export estático; o Nginx (e o GitHub Pages) servem esta página para endereços que não existem.
 export default function NaoEncontrada() {

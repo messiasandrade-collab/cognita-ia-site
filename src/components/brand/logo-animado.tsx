@@ -1,32 +1,54 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import { useAnimate, useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
 
-const ease = [0.22, 1, 0.36, 1] as const
-const desenho = [0.65, 0, 0.35, 1] as const
+const EASE = "cubic-bezier(0.22, 1, 0.36, 1)"
+const DESENHO = "cubic-bezier(0.65, 0, 0.35, 1)"
 
-// Mesmos traços do LogoMark (versão compacta), aqui com marcações para animar cada parte.
+// Mesmos traços do LogoMark (versão compacta), aqui com marcações para animar cada parte via Web Animations API
+// (sem carregar motion/react no cabeçalho compartilhado por todas as páginas).
 const CEREBRO =
   "M38 8C31 4.5 23 7 21 12.5C14.5 11.5 9 17 10 23.5C4.5 27 4.5 36 9.5 39.5C7.5 46 12 52 18.5 52C21.5 57.5 30 59.5 38 56"
 const LETRA = "M44.4 22.4A12.5 12.5 0 1 0 44.4 41.6"
 const TRILHA = "M38 8H46.5L51 12.5"
 
+function animarEl(el: Element | null, frames: Keyframe[], opcoes: KeyframeAnimationOptions): Promise<Animation | void> {
+  if (!el || typeof el.animate !== "function") return Promise.resolve()
+  const a = el.animate(frames, { fill: "forwards", ...opcoes })
+  return a.finished.catch(() => undefined)
+}
+
+function desenharTraco(el: SVGPathElement | null, duration: number, delay = 0) {
+  if (!el) return Promise.resolve()
+  const tam = el.getTotalLength()
+  el.style.strokeDasharray = `${tam}`
+  return animarEl(
+    el,
+    [
+      { strokeDashoffset: tam, opacity: 0 },
+      { strokeDashoffset: 0, opacity: 1 },
+    ],
+    { duration, delay, easing: DESENHO },
+  )
+}
+
 /**
- * Wordmark animado. Na primeira visita o símbolo se monta (cérebro e C se desenham, a trilha corre,
- * a semente surge); quando a faísca acende na ponta da trilha, ela se solta e vai pulando até o "i"
- * de cognita (homenagem ao Luxo Jr. da Pixar), amassa a letra e vira o pingo dele.
+ * Wordmark animado. Na primeira visita (quando a thread principal fica livre) o símbolo se monta e a faísca
+ * pula até o "i" de cognita (homenagem ao Luxo Jr. da Pixar), amassando a letra e virando o pingo dele.
  * No hover a faísca volta ao símbolo e pula de novo. Com "reduzir movimento", mostra o estado final.
  */
 export function LogoAnimado({ className }: { className?: string }) {
-  const [escopo, animar] = useAnimate()
-  const reduce = useReducedMotion()
+  const escopo = useRef<HTMLSpanElement>(null)
   const rodando = useRef(false)
+
+  function prefereMenosMovimento() {
+    return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  }
 
   /** Distância (em px) da faísca no símbolo até o lugar do pingo no "i". */
   function deslocamento() {
-    const raiz = escopo.current as HTMLElement | null
+    const raiz = escopo.current
     const faisca = raiz?.querySelector("[data-faisca]")?.getBoundingClientRect()
     const pingo = raiz?.querySelector("[data-pingo]")?.getBoundingClientRect()
     if (!faisca || !pingo) return null
@@ -37,96 +59,152 @@ export function LogoAnimado({ className }: { className?: string }) {
   }
 
   async function montar() {
-    await animar("[data-traco]", { pathLength: [0, 0], opacity: 0 }, { duration: 0 })
-    await animar("[data-semente], [data-faisca]", { scale: 0, opacity: 1 }, { duration: 0 })
-    await animar("[data-pingo]", { opacity: 0 }, { duration: 0 })
+    const raiz = escopo.current
+    if (!raiz) return
+    const cerebro = raiz.querySelector<SVGPathElement>("[data-traco=cerebro]")
+    const letra = raiz.querySelector<SVGPathElement>("[data-traco=letra]")
+    const trilha = raiz.querySelector<SVGPathElement>("[data-traco=trilha]")
+    const semente = raiz.querySelector("[data-semente]")
+    const faisca = raiz.querySelector("[data-faisca]")
+    const pingo = raiz.querySelector("[data-pingo]")
+
+    for (const p of [cerebro, letra, trilha]) {
+      if (!p) continue
+      const tam = p.getTotalLength()
+      p.style.strokeDasharray = `${tam}`
+      p.style.strokeDashoffset = `${tam}`
+    }
     await Promise.all([
-      animar("[data-traco=cerebro]", { pathLength: [0, 1], opacity: 1 }, { duration: 0.9, ease: desenho }),
-      animar("[data-traco=letra]", { pathLength: [0, 1], opacity: 1 }, { duration: 0.6, delay: 0.35, ease: desenho }),
-      animar("[data-semente]", { scale: [0, 1.35, 1] }, { duration: 0.45, delay: 0.85 }),
+      animarEl(semente, [{ transform: "scale(0)", opacity: 1 }], { duration: 0 }),
+      animarEl(faisca, [{ transform: "scale(0)", opacity: 1 }], { duration: 0 }),
+      animarEl(pingo, [{ opacity: 0 }], { duration: 0 }),
     ])
-    await animar("[data-traco=trilha]", { pathLength: [0, 1], opacity: 1 }, { duration: 0.35, ease: desenho })
-    await animar("[data-faisca]", { scale: [0, 1.4, 1] }, { duration: 0.35 })
+    await Promise.all([
+      desenharTraco(cerebro, 900),
+      desenharTraco(letra, 600, 350),
+      animarEl(
+        semente,
+        [{ transform: "scale(0)" }, { transform: "scale(1.35)", offset: 0.65 }, { transform: "scale(1)" }],
+        { duration: 450, delay: 850, easing: EASE },
+      ),
+    ])
+    await desenharTraco(trilha, 350)
+    await animarEl(
+      faisca,
+      [{ transform: "scale(0)" }, { transform: "scale(1.4)", offset: 0.65 }, { transform: "scale(1)" }],
+      { duration: 350, easing: EASE },
+    )
   }
 
   async function pular() {
+    const raiz = escopo.current
     const d = deslocamento()
-    if (!d) return
-    // A faísca sai do símbolo e quem viaja é o pingo, partindo exatamente de onde ela estava.
-    await animar("[data-pingo]", { x: d.x, y: d.y, opacity: 1, scaleX: 1, scaleY: 1 }, { duration: 0 })
-    await animar("[data-faisca]", { opacity: 0 }, { duration: 0.05 })
-    // Três pulos até o "i", cada um mais baixo, com amassar e esticar.
+    if (!raiz || !d) return
+    const pingo = raiz.querySelector("[data-pingo]")
+    const faisca = raiz.querySelector("[data-faisca]")
+    const letraI = raiz.querySelector("[data-letra-i]")
+
+    await animarEl(pingo, [{ transform: `translate(${d.x}px, ${d.y}px) scale(1, 1)`, opacity: 1 }], { duration: 0 })
+    await animarEl(faisca, [{ opacity: 0 }], { duration: 50 })
+
     const passos = [0.66, 0.3, 0]
     const alturas = [-14, -10, -6]
+    let atualX = d.x
+    let atualY = d.y
     for (const [i, resto] of passos.entries()) {
-      const destino = { x: d.x * resto, y: d.y * resto }
-      await animar("[data-pingo]", { scaleY: 0.7, scaleX: 1.25 }, { duration: 0.07 })
-      await animar(
-        "[data-pingo]",
-        {
-          x: destino.x,
-          y: [null, Math.min(d.y * resto, 0) + alturas[i], destino.y],
-          scaleY: [1.25, 1.1, 1],
-          scaleX: [0.85, 0.95, 1],
-        },
-        { duration: 0.32, ease: "easeOut" },
+      const destX = d.x * resto
+      const destY = d.y * resto
+      const picoY = Math.min(destY, 0) + alturas[i]
+      await animarEl(pingo, [{ transform: `translate(${atualX}px, ${atualY}px) scale(1.25, 0.7)` }], { duration: 70 })
+      await animarEl(
+        pingo,
+        [
+          { transform: `translate(${atualX}px, ${atualY}px) scale(0.85, 1.25)` },
+          { transform: `translate(${(atualX + destX) / 2}px, ${picoY}px) scale(0.95, 1.1)`, offset: 0.5 },
+          { transform: `translate(${destX}px, ${destY}px) scale(1, 1)` },
+        ],
+        { duration: 320, easing: "ease-out" },
       )
+      atualX = destX
+      atualY = destY
     }
-    // Pouso em cima do "i": a letra amassa e volta.
+
     await Promise.all([
-      animar("[data-letra-i]", { scaleY: [1, 0.78, 1.06, 1] }, { duration: 0.42, ease }),
-      animar(
-        "[data-pingo]",
-        { y: [0, 3, -1, 0], scaleY: [1, 0.6, 1.1, 1], scaleX: [1, 1.3, 0.95, 1] },
-        { duration: 0.42, ease },
+      animarEl(
+        letraI,
+        [
+          { transform: "scaleY(1)" },
+          { transform: "scaleY(0.78)", offset: 0.35 },
+          { transform: "scaleY(1.06)", offset: 0.7 },
+          { transform: "scaleY(1)" },
+        ],
+        { duration: 420, easing: EASE },
+      ),
+      animarEl(
+        pingo,
+        [
+          { transform: "translate(0px, 0px) scale(1, 1)" },
+          { transform: "translate(0px, 3px) scale(1.3, 0.6)", offset: 0.35 },
+          { transform: "translate(0px, -1px) scale(0.95, 1.1)", offset: 0.7 },
+          { transform: "translate(0px, 0px) scale(1, 1)" },
+        ],
+        { duration: 420, easing: EASE },
       ),
     ])
   }
 
   async function sequencia(completa: boolean) {
-    if (reduce || rodando.current) return false
+    if (prefereMenosMovimento() || rodando.current || !escopo.current) return false
     rodando.current = true
     try {
       if (completa) {
         await montar()
       } else {
-        // Hover: a faísca volta a acender na ponta da trilha antes de pular de novo.
-        await animar("[data-pingo]", { opacity: 0 }, { duration: 0.1 })
-        await animar("[data-faisca]", { opacity: 1, scale: [0, 1.4, 1] }, { duration: 0.3 })
+        const pingo = escopo.current.querySelector("[data-pingo]")
+        const faisca = escopo.current.querySelector("[data-faisca]")
+        await animarEl(pingo, [{ opacity: 0 }], { duration: 100 })
+        await animarEl(
+          faisca,
+          [
+            { opacity: 1, transform: "scale(0)" },
+            { opacity: 1, transform: "scale(1.4)", offset: 0.65 },
+            { opacity: 1, transform: "scale(1)" },
+          ],
+          { duration: 300, easing: EASE },
+        )
       }
       await pular()
       return true
-    } catch (e) {
-      // Trocou de página no meio da animação: não há mais logo para animar.
-      if (escopo.current) throw e
-      return false
     } finally {
       rodando.current = false
     }
   }
 
   useEffect(() => {
-    if (reduce) return
+    if (prefereMenosMovimento()) return
     try {
       if (sessionStorage.getItem("logo-montou")) return
     } catch {}
-    // A marca de "já montou" só é gravada no fim: se o React desmontar no meio (Strict Mode em dev),
-    // o useAnimate cancela as animações e a próxima montagem roda a sequência inteira de novo.
-    void sequencia(true).then((terminou) => {
-      if (!terminou) return
-      try {
-        sessionStorage.setItem("logo-montou", "1")
-      } catch {}
-    })
+    // Adia a animação de entrada para depois do carregamento inicial, sem disputar main thread com LCP/TBT.
+    const timer = setTimeout(() => {
+      void sequencia(true).then((terminou) => {
+        if (!terminou) return
+        try {
+          sessionStorage.setItem("logo-montou", "1")
+        } catch {}
+      })
+    }, 1800)
     return () => {
+      clearTimeout(timer)
       rodando.current = false
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reduce])
+  }, [])
 
   return (
     <span
       ref={escopo}
+      aria-hidden="true"
       onPointerEnter={() => void sequencia(false)}
       className={cn("inline-flex items-center gap-2.5 text-papel", className)}
     >
@@ -168,7 +246,6 @@ export function LogoAnimado({ className }: { className?: string }) {
           </span>
           <span
             data-pingo
-            aria-hidden="true"
             className="absolute top-[-0.02em] left-1/2 -ml-[0.11em] block size-[0.22em] rounded-full bg-igarape"
           />
         </span>

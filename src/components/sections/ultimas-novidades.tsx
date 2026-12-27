@@ -23,9 +23,7 @@ export async function UltimasNovidades({ pagina: recebida }: { pagina?: Pagina<P
         </div>
         <div className="grid gap-5 md:grid-cols-3">
           {pagina.itens.map((p) => (
-            <div key={p.id} className="relative">
-              <CardPost post={p} />
-            </div>
+            <CardPost key={p.id} post={p} />
           ))}
         </div>
       </div>

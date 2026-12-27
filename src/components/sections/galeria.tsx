@@ -1,7 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useState } from "react"
-import { useReducedMotion } from "motion/react"
+import { usePrefereMenosMovimento } from "@/lib/movimento"
 import {
   Carousel,
   CarouselContent,
@@ -19,7 +19,7 @@ const FORCA = 0.42
 export function Galeria({ eventos }: { eventos: Evento[] }) {
   const [api, setApi] = useState<CarouselApi>()
   const [atual, setAtual] = useState(0)
-  const reduce = useReducedMotion()
+  const reduce = usePrefereMenosMovimento()
 
   const tween = useCallback(() => {
     if (!api || reduce) return
