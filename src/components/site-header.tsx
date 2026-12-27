@@ -1,9 +1,8 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { MenuIcon, UserRoundIcon } from "lucide-react"
-import { useMotionValueEvent, useScroll } from "motion/react"
 import { LogoAnimado } from "@/components/brand/logo-animado"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
@@ -34,9 +33,14 @@ function BotaoEquipe() {
 }
 
 export function SiteHeader() {
-  const { scrollY } = useScroll()
   const [solid, setSolid] = useState(false)
-  useMotionValueEvent(scrollY, "change", (v) => setSolid(v > 40))
+
+  useEffect(() => {
+    const atualizar = () => setSolid(window.scrollY > 40)
+    atualizar()
+    window.addEventListener("scroll", atualizar, { passive: true })
+    return () => window.removeEventListener("scroll", atualizar)
+  }, [])
 
   return (
     <header
@@ -47,7 +51,8 @@ export function SiteHeader() {
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:px-10">
-        <Link href="/" aria-label="Cognita Labs, página inicial">
+        <Link href="/">
+          <span className="sr-only">Cognita Labs, página inicial</span>
           <LogoAnimado />
         </Link>
 

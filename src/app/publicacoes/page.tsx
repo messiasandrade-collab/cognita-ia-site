@@ -3,11 +3,23 @@ import { ArrowUpRightIcon } from "lucide-react"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { Estado } from "@/components/conteudo/estado"
+import { JsonLd, jsonLdBreadcrumbs, jsonLdPublicacoes } from "@/lib/seo"
 import { publicacoes } from "@/server/conteudo"
 
 export const metadata: Metadata = {
   title: "Publicações",
   description: "Artigos científicos do Cognita Labs, com link para o DOI.",
+  alternates: { canonical: "/publicacoes/" },
+  openGraph: {
+    url: "/publicacoes/",
+    title: "Publicações | Cognita Labs",
+    description: "Artigos científicos do Cognita Labs, com link para o DOI.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Publicações | Cognita Labs",
+    description: "Artigos científicos do Cognita Labs, com link para o DOI.",
+  },
 }
 
 export default async function Publicacoes() {
@@ -15,6 +27,15 @@ export default async function Publicacoes() {
 
   return (
     <>
+      <JsonLd
+        dados={[
+          jsonLdPublicacoes(lista ?? []),
+          jsonLdBreadcrumbs([
+            { nome: "Início", caminho: "/" },
+            { nome: "Publicações", caminho: "/publicacoes/" },
+          ]),
+        ]}
+      />
       <SiteHeader />
       <main className="mx-auto max-w-6xl px-6 pt-32 pb-24 md:px-10">
         <h1 className="text-5xl font-semibold md:text-7xl">Publicações</h1>

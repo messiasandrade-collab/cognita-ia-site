@@ -186,6 +186,36 @@ html.claro {
   }
 }
 
+/* Seções abaixo da dobra: evita layout/pintura até se aproximar da tela (mantendo espaço estimado para evitar saltos). */
+.secao-adiada {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 480px;
+}
+
+.rodape-adiado {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 120px;
+}
+
+@keyframes destino-entrada {
+  from {
+    transform: translateY(35%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.destino-entrada {
+  animation: destino-entrada 0.35s var(--ease-cinema) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .destino-entrada {
+    animation: none;
+  }
+}
+
 /* Grão de filme sobre o hero: dá textura de cinema sem pesar. */
 .grain::after {
   content: "";

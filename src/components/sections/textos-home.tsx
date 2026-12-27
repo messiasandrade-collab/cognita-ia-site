@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { AnimatePresence, motion } from "motion/react"
 import { destinos, type Textos } from "@/lib/pagina-inicial"
 
 // Blocos de texto da página inicial. A home e a prévia do painel usam os mesmos componentes,
@@ -19,27 +18,37 @@ function Linhas({ texto }: { texto: string }) {
 
 function Destino({ lista, reduce }: { lista: string[]; reduce: boolean | null }) {
   const [i, setI] = useState(0)
+  const [girou, setGirou] = useState(false)
+
   useEffect(() => {
     if (reduce || lista.length < 2) return
-    const t = setInterval(() => setI((n) => (n + 1) % lista.length), 2200)
-    return () => clearInterval(t)
+    let intervalo: ReturnType<typeof setInterval> | undefined
+    // Começa a alternar depois da pintura inicial para não disputar o carregamento nem derrubar contraste na transição.
+    const inicio = setTimeout(() => {
+      setGirou(true)
+      setI((n) => (n + 1) % lista.length)
+      intervalo = setInterval(() => setI((n) => (n + 1) % lista.length), 2400)
+    }, 3500)
+    return () => {
+      clearTimeout(inicio)
+      if (intervalo) clearInterval(intervalo)
+    }
   }, [reduce, lista.length])
+
   const atual = lista[i % lista.length] ?? ""
 
   return (
     <span className="relative inline-grid overflow-hidden align-bottom">
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span
-          key={atual}
-          initial={{ y: "100%", opacity: 0, filter: "blur(6px)" }}
-          animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
-          exit={{ y: "-100%", opacity: 0, filter: "blur(6px)" }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="col-start-1 row-start-1 font-acento font-normal text-musgo italic"
-        >
-          {atual}
-        </motion.span>
-      </AnimatePresence>
+      <span
+        key={atual}
+        className={
+          girou && !reduce
+            ? "destino-entrada col-start-1 row-start-1 font-acento font-normal text-musgo italic"
+            : "col-start-1 row-start-1 font-acento font-normal text-musgo italic"
+        }
+      >
+        {atual}
+      </span>
     </span>
   )
 }

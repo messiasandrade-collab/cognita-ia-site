@@ -70,7 +70,7 @@ export function PaginaProjeto({ projeto, fotos }: { projeto: Projeto; fotos: Eve
           </div>
         </section>
 
-        <section className="border-t py-20 md:py-28">
+        <section className="secao-adiada border-t py-20 md:py-28">
           <div className="mx-auto max-w-6xl px-6 md:px-10">
             <h2 className="text-3xl font-semibold md:text-5xl">O que o projeto faz</h2>
             <div className="mt-10 grid gap-px overflow-hidden rounded-3xl border bg-border sm:grid-cols-2">
@@ -88,7 +88,7 @@ export function PaginaProjeto({ projeto, fotos }: { projeto: Projeto; fotos: Eve
         </section>
 
         {fotos.length > 0 && (
-          <section className="border-t py-20 md:py-28">
+          <section className="secao-adiada border-t py-20 md:py-28">
             <div className="mx-auto max-w-6xl px-6 md:px-10">
               <h2 className="text-3xl font-semibold md:text-5xl">Momentos</h2>
               <div className="mt-10 grid gap-5 md:grid-cols-2">
@@ -116,7 +116,7 @@ export function PaginaProjeto({ projeto, fotos }: { projeto: Projeto; fotos: Eve
           </section>
         )}
 
-        <section className="border-t py-20">
+        <section className="secao-adiada border-t py-20">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-6 md:px-10">
             <h2 className="text-3xl font-semibold">Quer ajudar ou propor algo parecido?</h2>
             <Link

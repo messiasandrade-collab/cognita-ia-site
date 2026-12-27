@@ -35,18 +35,20 @@ export function AvisoPrivacidade() {
     <div
       role="region"
       aria-label="Aviso de privacidade"
-      className="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-3xl flex-col gap-4 rounded-2xl border bg-mata/95 p-5 shadow-lg backdrop-blur md:flex-row md:items-center"
+      className="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-2xl flex-col gap-3 rounded-2xl border bg-mata/95 px-5 py-4 shadow-lg backdrop-blur md:flex-row md:items-center md:justify-between"
     >
-      <p className="text-sm text-muted-foreground">
-        Podemos contar suas visitas de forma anônima (página vista, de onde você veio e se é celular ou computador) para
-        entender o alcance do laboratório? Sem cookies de terceiros e sem guardar seu IP. O tema escolhido fica só no
-        seu navegador, e quem entra no painel recebe um cookie de sessão para o login.
+      <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
+        Contamos visitas de forma anônima (sem cookies de terceiros nem IP) para medir o alcance do laboratório.
       </p>
       <div className="flex shrink-0 gap-2">
-        <Button variant="outline" className="h-10 rounded-full bg-transparent px-4" onClick={() => escolher(false)}>
+        <Button
+          variant="outline"
+          className="h-9 rounded-full bg-transparent px-4 text-xs sm:text-sm"
+          onClick={() => escolher(false)}
+        >
           Só o essencial
         </Button>
-        <Button className="h-10 rounded-full px-5" onClick={() => escolher(true)}>
+        <Button className="h-9 rounded-full px-4 text-xs sm:text-sm" onClick={() => escolher(true)}>
           Aceitar estatísticas
         </Button>
       </div>
